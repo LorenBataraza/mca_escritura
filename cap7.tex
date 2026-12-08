@@ -2,18 +2,18 @@
 % El "Apéndice" de la nota va en apend7.tex (Detalles del MCA). Lo que en la nota
 % está entre %% (datapath del trapecio, funcionamiento interno del conformado,
 % criterio de separación, elección de parámetros) no se transcribe.
-\chapter{Implementación -- Analizador Multicanal (MCA)}
+\chapter{Implementación del Analizador Multicanal}
 \label{C:implmca}
 
 % Figuras de ESTE capítulo + las compartidas. Siempre al principio del archivo.
 \graphicspath{{figs/cap7/}{figs/comunes/}}
 
 \begin{destacado}
-En este capítulo describimos (1) las funcionalidades ofrecidas por el módulo
+En este capítulo se describen (1) las funcionalidades ofrecidas por el módulo
 MCA, (2) su método de utilización desde el PS, (3) una vista general del módulo
 a nivel de HW, (4) el análisis del tiempo muerto y de los eventos perdidos, (5)
 los métodos de recuperación del pulso y (6) los detalles de implementación de
-cada submódulo. En el apéndice se presentan la detección del solape, la primera
+cada submódulo. En el Apéndice~\ref{C:ap-mca-detalles} se presentan la detección del solape, la primera
 versión del módulo, la elección de la cantidad de canales y el mapa de
 registros. En el Cap.~\ref{C:resultados} se presentan las figuras de mérito
 medidas para este módulo.
@@ -55,7 +55,32 @@ retiró al pasar a medir varios pulsos a la vez, porque con ventanas superpuesta
 cruce de bajada es el de la señal sumada y cerraría todas juntas.
 
 %==============================================================================
-\section{Flujo de utilización del módulo}
+\section{Punto de Partida y Evolución}
+\label{S:implmca-punto-partida}
+
+El proyecto de Red Pitaya no incluye un analizador
+multicanal. Como referencia se tomó el de \emph{mcpha}~\cite{DeminMCPHA}, y la
+primera versión desarrollada en este trabajo, el MCA1
+(Sec.~\ref{S:ap-mca-mca1}), medía un pulso a la vez: una única ventana, abierta
+por un comparador Schmitt propio o por el disparo externo y cerrada por
+histéresis o por una compuerta fija, que calculaba seis \emph{features} por
+evento.
+
+Al medir a tasas altas aparecieron sus límites: un segundo
+pulso dentro de la ventana se perdía, y el comparador no podía ver un pulso
+montado sobre la cola de otro, porque la señal nunca vuelve a bajar del umbral
+entre los dos. El módulo no tenía capacidad de discriminar la superposición
+(\emph{pileup}) ni de compensarla. De ahí surgieron, en orden, las ranuras de
+medición en paralelo, que dejan abrir una ventana mientras otras miden; el
+retardo de la muestra, porque el disparo externo llega unas muestras tarde y la
+ventana perdía la subida; la compuerta fija como único cierre, porque con
+ventanas superpuestas el cruce por histéresis es el de la señal sumada; y por
+último las marcas de solape y el banco de trapecios con corrección polo-cero,
+que publica cada evento con la forma más larga que sus vecinos permiten. Las
+\emph{features} pasaron de seis a once.
+
+%==============================================================================
+\section{Flujo de Utilización del Módulo}
 \label{S:implmca-flujo}
 
 En la Fig.~\ref{f:implmca-secuencia} se presenta el flujo de utilización.
@@ -63,9 +88,9 @@ Empieza con una \textbf{fase de configuración}, con \codigo{run = 0}, que se
 realiza mediante el bus \emph{custom} de Red Pitaya. A continuación se usan los comandos de
 control de la adquisición; en la figura se presenta la secuencia limpieza,
 arranque, parada y lectura. Después de la limpieza (\codigo{CTRL.clear})
-esperamos \codigo{clear\_busy = 0}, que indica que terminó el barrido de borrado
-de los histogramas, y recién entonces arrancamos. Para leer, paramos con
-\codigo{CTRL.run = 0} y esperamos \codigo{busy = 0}. Sin esa espera los valores
+se espera \codigo{clear\_busy = 0}, que indica que terminó el barrido de borrado
+de los histogramas, y recién entonces se arranca. Para leer, se detiene la adquisición con
+\codigo{CTRL.run = 0} y se espera \codigo{busy = 0}. Sin esa espera los valores
 leídos no son estables: \codigo{run = 0} impide abrir ventanas nuevas, pero las
 que estaban abiertas terminan de medir y el publicador sigue actualizando las
 cuentas del histograma.
@@ -89,7 +114,7 @@ la del instante en que se levantó \codigo{full}. Con
 contando.
 
 %==============================================================================
-\section{Vista general del módulo}
+\section{Vista General del Módulo}
 \label{S:implmca-vista-general}
 
 En la Fig.~\ref{f:implmca-panorama} se presenta el módulo. La muestra llega con
@@ -157,11 +182,11 @@ bits.\label{f:implmca-panorama}}
 \end{figure}
 
 %==============================================================================
-\section{Análisis de eventos perdidos}
+\section{Análisis de Eventos Perdidos}
 \label{S:implmca-perdidos}
 
-Seguimos el criterio de la Sec.~\ref{S:osc-tiempo-muerto}: recorremos el
-\emph{datapath} y vemos qué hace cada etapa cuando no puede tomar un dato nuevo. Una
+Se sigue el criterio de la Sec.~\ref{S:osc-tiempo-muerto}: se recorre
+el \emph{datapath} y se analiza qué hace cada etapa cuando no puede tomar un dato nuevo. Una
 etapa \textbf{bloquea} si puede frenar a la anterior, y \textbf{descarta} si su
 entrada no tiene \emph{ready} y el dato se pierde. Cada descarte tiene su
 contador. En la Fig.~\ref{f:implmca-descarte} se presenta el \emph{datapath} del MCA
@@ -271,7 +296,7 @@ pero no cumple una condición configurada (la ventana de amplitud,
 discriminador, \codigo{cnt\_rej\_discr}). No son tiempo muerto, y no entran en
 la tabla.
 
-Con estos contadores planteamos dos balances. Valen ciclo a ciclo en el
+Con estos contadores se plantean dos balances. Valen ciclo a ciclo en el
 hardware, pero cada lectura del bus tarda unos ciclos y los contadores avanzan
 entre una y otra, así que se comprueban con la adquisición parada.
 \begin{itemize}
@@ -295,7 +320,7 @@ entre una y otra, así que se comprueban con la adquisición parada.
 \end{itemize}
 
 %==============================================================================
-\section{Partición del tiempo de adquisición}
+\section{Partición del Tiempo de Adquisición}
 \label{S:implmca-particion}
 
 El tiempo muerto es el tiempo en que el sistema no puede procesar un evento
@@ -303,7 +328,7 @@ nuevo, y el tiempo vivo es su complemento (Sec.~\ref{S:mca-tiempo-muerto}). En
 el MCA, un ciclo es \textbf{vivo} si un pulso que llegara en él abriría una
 ranura, y \textbf{muerto} si se perdería. El tiempo vivo, $T_{live}$, es la
 exposición del espectro: el tiempo durante el que el módulo pudo registrar
-pulsos. Preferimos medirlo, junto con los tiempos muertos, antes que deducirlo
+pulsos. Se prefirió medirlo, junto con los tiempos muertos, antes que deducirlo
 de un modelo. Un modelo supone cómo llegan los pulsos y cuánto dura cada período
 muerto, y cualquier diferencia entre esa suposición y la fuente real se vuelve
 un error de la corrección, que además crece con la tasa
@@ -439,7 +464,7 @@ Los modelos de tiempo muerto, que predicen estos valores a partir de la tasa y
 del largo de la ventana, se presentan en la Sec.~\ref{S:ap-mca-modelos}.
 
 %==============================================================================
-\section{Métodos de recuperación del pulso}
+\section{Métodos de Recuperación del Pulso}
 \label{S:implmca-recuperacion}
 
 El punto de partida de todos los métodos es el disparo de eventos: cada disparo
@@ -480,11 +505,11 @@ dos pulsos, un sistema lineal de $2 \times 2$ separa sus amplitudes. Se
 descartó porque es muy sensible a un error de una muestra en esa distancia, y
 porque obliga a retener el primer evento hasta que cierre el segundo.
 
-\subsection{Cálculo secuencial de estimadores}
+\subsection{Cálculo Secuencial de Estimadores}
 \label{S:implmca-secuencial}
 
 En los casos (1), (2) y (3) las muestras ingresan al MCA en forma de un flujo, y
-simplemente tenemos que actualizar el valor del estadístico de la ventana con
+simplemente hay que actualizar el valor del estadístico de la ventana con
 cada muestra nueva, hasta que la ventana termina. Esto se implementa con una
 señal de habilitación y simplifica extremadamente el flujo de datos de la
 aplicación. El desarrollo matemático formal consiste en poder expresar
@@ -512,7 +537,7 @@ La aplicación de estas propiedades requiere dos cosas:
     turno en una cola.
 \end{itemize}
 
-\subsection{Recuperación de la línea de base}
+\subsection{Recuperación de la Línea de Base}
 \label{S:implmca-linea-base}
 
 El método más ingenuo de recuperación de la línea de base sería, dada una
@@ -533,7 +558,7 @@ problemas:
     un seguimiento, y la segunda, conocer la forma del pulso.
 \end{enumerate}
 
-\subsubsection{Metodologías básicas de recuperación de la línea de base}
+\subsubsection{Metodologías Básicas de Recuperación de la Línea de Base}
 \label{S:implmca-lb-basicas}
 
 Las metodologías básicas de recuperación de la línea de base son dos: una
@@ -545,7 +570,7 @@ sigue la media de la señal:
 \end{equation}
 Es un pasabajos recursivo de un polo, la media móvil
 exponencial~\citecap{Smith1997}{19}. El seguidor es especialmente útil si
-tenemos un conformado RC. Se elige una u otra con \codigo{cfg\_bl\_auto}. El
+la señal tiene un conformado RC. Se elige una u otra con \codigo{cfg\_bl\_auto}. El
 seguidor se queda quieto mientras alguna ranura mide y durante
 \codigo{cfg\_bl\_holdoff} muestras después de cada cierre: si siguiera apenas
 cierra la compuerta, tomaría la cola y el \emph{undershoot} del pulso como base,
@@ -556,18 +581,18 @@ las quitó por dos razones: (1) por su bajo costo y (2) porque son procesamiento
 tan generales que no están especializados en ciertas formas de pulsos, como las
 que se presentan a continuación.
 
-\subsubsection{Metodologías avanzadas de recuperación de la línea de base}
+\subsubsection{Metodologías Avanzadas de Recuperación de la Línea de Base}
 \label{S:implmca-lb-avanzadas}
 
-Hasta la Sec.~\ref{S:implmca-lb-basicas} teníamos un procesamiento que (1) no tenía en cuenta
+Hasta la Sec.~\ref{S:implmca-lb-basicas} se presentó un procesamiento que (1) no tenía en cuenta
 la señal de entrada y (2) era un filtro simple. Los métodos avanzados tienen en
 cuenta la familia de los pulsos y los disparos. Hay dos familias:
 \begin{itemize}
-  \item \textbf{Corrección por modelo del pulso}: suponemos que la entrada es la
+  \item \textbf{Corrección por modelo del pulso}: se supone que la entrada es la
     superposición de varios pulsos, $f(t) = A(t) + B(t) + C(t) + \ldots$, y a lo
-    largo del tiempo estimamos cada uno, $(\hat A(t), \hat B(t), \hat C(t),
+    largo del tiempo se estima cada uno, $(\hat A(t), \hat B(t), \hat C(t),
     \ldots)$, para restarle a cada medida la cola de los anteriores. Con el
-    disparo en $t_0$ hacemos la estimación inicial de $A$, y nuestro
+    disparo en $t_0$ se hace la estimación inicial de $A$, y el
     conocimiento del conformado da el resto del pulso. Necesita un estado por
     pulso, y su error crece con el error en la distancia entre los disparos.
   \item \textbf{Corrección por filtrado}: no se descompone la señal en pulsos.
@@ -581,13 +606,13 @@ cuenta la familia de los pulsos y los disparos. Hay dos familias:
 
 Las dos familias están emparentadas: la deconvolución que usa el trapecio,
 $y[n] - a\,y[n-1]$, es la extrapolación de la cola con un predictor de una
-muestra, aplicada a toda la señal. A continuación describimos la corrección por
+muestra, aplicada a toda la señal. A continuación se describe la corrección por
 filtrado, que es la que implementa el MCA.
 
-\subsection{Utilización de trapecios en el multitrigger y en el MCA}
+\subsection{Utilización de Trapecios en el Multitrigger y en el Analizador}
 \label{S:implmca-rapido-lento}
 
-Utilizamos la conformación trapezoidal en dos etapas; esta es la arquitectura
+Se utiliza la conformación trapezoidal en dos etapas; esta es la arquitectura
 clásica de \textbf{canal rápido y canal lento} (\emph{fast} y \emph{slow
 filter}): un filtro corto para saber cuándo y cuántos pulsos hay (el trabajo de
 segmentación), y uno largo para determinar los estimadores. En el MCA es el
@@ -596,7 +621,7 @@ disparo, \codigo{mt\_pz\_trig}, de un ciclo, mientras que en el MCA se toma la
 suma de la meseta en la ventana, \codigo{F\_TRAP}. Los dos usan la misma cuenta
 y el mismo \codigo{Mq}.
 
-\subsection{Recuperación por conformación}
+\subsection{Recuperación por Conformación}
 \label{S:implmca-trapezoidal}
 
 Esta sección es el análisis del \textbf{canal lento}
@@ -604,7 +629,7 @@ Esta sección es el análisis del \textbf{canal lento}
 cada pulso, una vez que el canal rápido, el disparo del MT, dijo cuándo llegó y
 a qué distancia están sus vecinos.
 
-Si quisiéramos simplemente compensar la cola del conformado, podríamos utilizar
+Para compensar simplemente la cola del conformado, podría utilizarse
 una deconvolución de Jordanov~\cite{Jordanov1994}, que requiere únicamente dos
 muestras consecutivas del pulso:
 \begin{equation}
@@ -706,13 +731,13 @@ propiedades:
     \codigo{F\_DTNEXT}.
 \end{itemize}
 
-\subsection{Utilización del banco de trapecios}
+\subsection{Utilización del Banco de Trapecios}
 \label{S:implmca-banco}
 
-Para el conformado trapezoidal tenemos un compromiso entre la capacidad de
+En el conformado trapezoidal existe un compromiso entre la capacidad de
 discernir la separación de pulsos y la precisión de la determinación del
 estadístico; este se presenta en la Fig.~\ref{f:implmca-banco-par}. Es
-importante notar que no tenemos un conformado por ranura, sino que el
+importante notar que no hay un conformado por ranura, sino que el
 \textbf{tipo de conformado se aplica a toda la señal}. La utilización de un
 banco de conformados consiste en aplicar diferentes largos ($k$ y $m$), con la
 misma $M$.
@@ -729,12 +754,12 @@ porque \codigo{F\_DTNEXT} dice que el vecino está a 40
 muestras.\label{f:implmca-banco-par}}
 \end{figure}
 
-Es así que, cuando tenemos un disparo, calculamos los elementos para
+Es así que, ante cada disparo, se calculan los elementos para
 conformados de diferentes parámetros y, dados los disparos en la ventana,
-descartamos los anchos con superposiciones identificadas. La estimación por el
+se descartan los anchos con superposiciones identificadas. La estimación por el
 trapecio resulta del \textbf{conformado válido de mayor longitud}. En la
 Fig.~\ref{f:implmca-banco-uso} se presenta este mecanismo para conformados de
-largo 64/48, 32/24 y 8/8. Para el primer pulso no tenemos ningún otro disparo en
+largo 64/48, 32/24 y 8/8. Para el primer pulso no hay ningún otro disparo en
 las 97 muestras previas ni en las 96 posteriores al primer disparo P1, de forma
 que se decide publicar el primer trapecio (remarcado en azul oscuro). Para el
 segundo disparo, P2, hay un disparo durante la ventana posterior del banco
@@ -745,12 +770,12 @@ para el resto de los disparos.
 \centering\includegraphics{cap7_banco_uso}
 \caption[Esquema de utilización del banco de trapecios]{%
 Esquema de utilización del banco de trapecios; cada uno representa un canal
-lento de diferente largo. Presentamos los largos 64/48, 32/24 y
+lento de diferente largo. Se presentan los largos 64/48, 32/24 y
 8/8.\label{f:implmca-banco-uso}}
 \end{figure}
 
 %==============================================================================
-\section{Detalles de submódulos}
+\section{Detalles de Submódulos}
 \label{S:implmca-submodulos}
 
 En esta sección se presentan los detalles de implementación de los submódulos
@@ -761,7 +786,7 @@ del repositorio del proyecto~\cite{RepoMultitrigger}.
 \codigo{mca\_publish}, y la línea de base y el banco de trapecios se presentan en
 la Sec.~\ref{S:implmca-recuperacion}, así que no tienen subsección propia.
 
-\subsection{Utilización de ranuras y elección de estimadores}
+\subsection{Utilización de Ranuras y Elección de Estimadores}
 \label{S:implmca-estimadores}
 
 Cada evento se publica con todos sus estimadores a la vez, en un \textbf{bus de
@@ -771,10 +796,10 @@ del histograma y cuál mira el discriminador. Como las posiciones son fijas,
 cambiar de estimador no cambia el \emph{bitstream} ni los pulsos medidos: el mismo
 pulso puede ir al espectro por su pico y al mapa 2D por su integral y su forma.
 
-Llamamos $x = v - b$ a la muestra $v$ con la línea de base $b$ restada, y
-$x_c = \max(x, 0)$ a la misma \textbf{recortada a cero}. Numeramos las muestras
-de la ventana desde el disparo, $n = 0$, hasta la compuerta larga $G_l$ =
-\codigo{gate\_long}, y contamos sólo las muestras válidas. Las dos cargas son
+Se denomina $x = v - b$ a la muestra $v$ con la línea de base $b$ restada, y
+$x_c = \max(x, 0)$ a la misma \textbf{recortada a cero}. Las muestras de
+la ventana se numeran desde el disparo, $n = 0$, hasta la compuerta larga $G_l$ =
+\codigo{gate\_long}, y se cuentan sólo las muestras válidas. Las dos cargas son
 \begin{equation}
   Q_{tot} = \sum_{n=0}^{G_l-1} x_c[n], \qquad Q_{cola} = \sum_{n=G_s}^{G_l-1}
   x_c[n]
@@ -882,13 +907,12 @@ sobre la integral (\codigo{cfg\_amp\_src}), y el discriminador, que mira una
 \emph{feature} cualquiera del bus. Por último, cada eje pasa la \emph{feature} que eligió por
 su propio \emph{zoom}.
 
-\subsection{Segmentación de eventos:
-\texorpdfstring{\texttt{mca\_window}}{mca\_window}}
+\subsection{Segmentación de Eventos: \texorpdfstring{\texttt{mca\_window}}{mca\_window}}
 \label{S:implmca-window}
 
 Es el núcleo de \codigo{mca\_pulse\_feature}: recibe la muestra y el disparo,
 decide qué ranura mide cada pulso y lleva la cuenta del tiempo muerto. En la
-Fig.~\ref{f:implmca-window} podemos identificar las siguientes regiones:
+Fig.~\ref{f:implmca-window} se identifican las siguientes regiones:
 \begin{enumerate}
   \item \textbf{Disparo} (amarillo): toma el flanco de \codigo{trig\_i} y no el
     nivel, porque un disparo por software dura varios ciclos. Si el flanco cae
@@ -950,8 +974,7 @@ qué, y \codigo{mca\_top} suma el ciclo al reloj que corresponde. Una ranura
 reservada cuenta como ocupada, así que no hay un ciclo en el que el módulo no
 pueda abrir y nadie lo cuente.
 
-\subsection{Determinación de estadísticos:
-\texorpdfstring{\texttt{mca\_slot}}{mca\_slot}}
+\subsection{Determinación de Estadísticos: \texorpdfstring{\texttt{mca\_slot}}{mca\_slot}}
 \label{S:implmca-slot}
 
 Cada ranura es un juego entero de acumuladores: mide una ventana y, al cerrar,
@@ -1024,8 +1047,7 @@ definitivo al cerrar, y ahí se elige: la 64/48 no cumple, y de las dos que
 cumplen se publica la más larga.\label{f:implmca-meseta}}
 \end{figure}
 
-\subsection{Publicación a histograma:
-\texorpdfstring{\texttt{mca\_publish}}{mca\_publish}}
+\subsection{Publicación a Histograma: \texorpdfstring{\texttt{mca\_publish}}{mca\_publish}}
 \label{S:implmca-publish}
 
 El publicador atiende las ranuras cerradas de a una, en el orden en que
@@ -1090,8 +1112,7 @@ posiciones salen en paralelo, y cada consumidor elige la suya con su propio
 multiplexor 16:1, el discriminador incluido.\label{f:implmca-bus}}
 \end{figure}
 
-\subsection{Divisor restaurador:
-\texorpdfstring{\texttt{mca\_div\_restore}}{mca\_div\_restore}}
+\subsection{Divisor Restaurador: \texorpdfstring{\texttt{mca\_div\_restore}}{mca\_div\_restore}}
 \label{S:implmca-div}
 
 Las dos \emph{features} de forma, $Q_{cola}/Q_{tot}$ y $\text{pico}/Q_{tot}$, se
@@ -1114,7 +1135,7 @@ Los dos divisores trabajan en paralelo, uno por \emph{feature}. Comparten el
 denominador $Q_{tot}$ y el arranque, así que el segundo no agrega tiempo. La
 latencia es fija, incluso en los casos borde, y eso es deliberado: hace que el
 tiempo que tarda el publicador por evento sea siempre el mismo, y con él el
-tiempo muerto que agrega. Dividimos $\text{pico}/Q_{tot}$ y no al revés porque
+tiempo muerto que agrega. Se divide $\text{pico}/Q_{tot}$ y no al revés porque
 el divisor exige un numerador menor que el denominador, y
 $Q_{tot} = \sum x_c \ge \max x_c$ siempre, gracias al recorte a cero.
 
@@ -1127,8 +1148,7 @@ inválida (\codigo{cnt\_rej\_psd}): el evento entra al 1D, pero no al 2D. El
 ancho inverso sólo llega a 1 con un pulso de una sola muestra, y en ese caso
 satura en \codigo{0xFFFF}.
 
-\subsection{Módulo de \emph{zoom}:
-\texorpdfstring{\texttt{mca\_zoom}}{mca\_zoom}}
+\subsection{Módulo de \emph{Zoom}: \texorpdfstring{\texttt{mca\_zoom}}{mca\_zoom}}
 \label{S:implmca-zoom}
 
 Antes del \emph{zoom}, un mux 16:1 por eje elige qué \emph{feature} del bus va a ese eje
@@ -1180,8 +1200,7 @@ existen hasta que el divisor termina: un corte en $\text{pico}/Q_{tot}$ separa
 los pulsos apilados, que son más anchos, de los limpios. El costo es que todo
 evento paga la latencia del publicador antes de poder ser rechazado.
 
-\subsection{Módulo de histograma:
-\texorpdfstring{\texttt{mca\_hist}}{mca\_hist}}
+\subsection{Módulo de Histograma: \texorpdfstring{\texttt{mca\_hist}}{mca\_hist}}
 \label{S:implmca-hist}
 
 Cada histograma es una memoria de $2^{AW}$ contadores de 32 bits, en una BRAM de

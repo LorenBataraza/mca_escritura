@@ -2403,11 +2403,8 @@
     <bcf:datasource type="file" datatype="bibtex" glob="false">mibib.bib</bcf:datasource>
   </bcf:bibdata>
   <bcf:section number="6">
-    <bcf:citekey order="1" intorder="1">RepoReleases</bcf:citekey>
-    <bcf:citekey order="2" intorder="1">RedPitayaQuickStart</bcf:citekey>
-    <bcf:citekey order="3" intorder="1">DeminMCPHA</bcf:citekey>
-    <bcf:citekey order="4" intorder="1">DeminMCPHA</bcf:citekey>
-    <bcf:citekey order="5" intorder="1">DeminMCPHA</bcf:citekey>
+    <bcf:citekey order="1" intorder="1">Knoll2010</bcf:citekey>
+    <bcf:citekey order="2" intorder="1">DeminMCPHA</bcf:citekey>
   </bcf:section>
   <!-- SECTION 0 (cont.) -->
   <bcf:section number="0">
@@ -2513,32 +2510,10 @@
     <bcf:citekey order="35" intorder="1">UG585</bcf:citekey>
     <bcf:citekey order="36" intorder="1">RedPitayaFPGA</bcf:citekey>
     <bcf:citekey order="37" intorder="1">PG059</bcf:citekey>
-    <bcf:citekey order="38" intorder="1">DDI0388</bcf:citekey>
-    <bcf:citekey order="39" intorder="1">DS190</bcf:citekey>
-    <bcf:citekey order="40" intorder="1">UG585</bcf:citekey>
-    <bcf:citekey order="41" intorder="1">UG585</bcf:citekey>
-    <bcf:citekey order="42" intorder="1">DDI0406C</bcf:citekey>
-    <bcf:citekey order="43" intorder="1">DDI0407</bcf:citekey>
-    <bcf:citekey order="44" intorder="1">Nagarajan2020</bcf:citekey>
-    <bcf:citekey order="45" intorder="1">DDI0406C</bcf:citekey>
-    <bcf:citekey order="48" intorder="1">DebianArmHF</bcf:citekey>
-    <bcf:citekey order="49" intorder="1">DDI0406C</bcf:citekey>
-    <bcf:citekey order="50" intorder="1">DDI0406C</bcf:citekey>
-    <bcf:citekey order="51" intorder="1">LinuxMMU</bcf:citekey>
-    <bcf:citekey order="52" intorder="1">LTC2145</bcf:citekey>
-    <bcf:citekey order="53" intorder="1">LTC2145</bcf:citekey>
-    <bcf:citekey order="53" intorder="2">RedPitayaDocs</bcf:citekey>
-    <bcf:citekey order="54" intorder="1">LTC2145</bcf:citekey>
-    <bcf:citekey order="54" intorder="2">RedPitayaDocs</bcf:citekey>
-    <bcf:citekey order="57" intorder="1">RedPitayaFastIn</bcf:citekey>
-    <bcf:citekey order="58" intorder="1">RedPitayaSchematics</bcf:citekey>
-    <bcf:citekey order="59" intorder="1">RedPitayaCalib</bcf:citekey>
-    <bcf:citekey order="60" intorder="1">UG471</bcf:citekey>
-    <bcf:citekey order="61" intorder="1">DS187</bcf:citekey>
-    <bcf:citekey order="62" intorder="1">RedPitayaDocs</bcf:citekey>
-    <bcf:citekey order="63" intorder="1">RedPitayaDocs</bcf:citekey>
-    <bcf:citekey order="64" intorder="1">RedPitayaDocs</bcf:citekey>
-    <bcf:citekey order="65" intorder="1">RedPitayaDocs</bcf:citekey>
+    <bcf:citekey order="38" intorder="1">DDI0406C</bcf:citekey>
+    <bcf:citekey order="39" intorder="1">DDI0406C</bcf:citekey>
+    <bcf:citekey order="40" intorder="1">LinuxMMU</bcf:citekey>
+    <bcf:citekey order="41" intorder="1">LTC2145</bcf:citekey>
   </bcf:section>
   <!-- SECTION 0 (cont.) -->
   <bcf:section number="0">
@@ -2548,40 +2523,26 @@
     <bcf:datasource type="file" datatype="bibtex" glob="false">mibib.bib</bcf:datasource>
   </bcf:bibdata>
   <bcf:section number="9">
-    <bcf:citekey order="1" intorder="1">AMBAAXI</bcf:citekey>
-    <bcf:citekey order="2" intorder="1">AXIStream</bcf:citekey>
-    <bcf:citekey order="3" intorder="1">Nagarajan2020</bcf:citekey>
-    <bcf:citekey order="4" intorder="1">AMBAAXI</bcf:citekey>
-    <bcf:citekey order="5" intorder="1">Dally2004</bcf:citekey>
-    <bcf:citekey order="6" intorder="1">Carloni2001</bcf:citekey>
-    <bcf:citekey order="7" intorder="1">Cortadella2006</bcf:citekey>
-    <bcf:citekey order="8" intorder="1">Cummings2002</bcf:citekey>
-    <bcf:citekey order="9" intorder="1">UG585</bcf:citekey>
-    <bcf:citekey order="10" intorder="1">Cummings2002</bcf:citekey>
-    <bcf:citekey order="11" intorder="1">Knoll2010</bcf:citekey>
-    <bcf:citekey order="12" intorder="1">Kendall1953</bcf:citekey>
-    <bcf:citekey order="12" intorder="2">Gross2008</bcf:citekey>
-    <bcf:citekey order="13" intorder="1">Dally2004</bcf:citekey>
-    <bcf:citekey order="14" intorder="1">RedPitayaFPGA</bcf:citekey>
-    <bcf:citekey order="15" intorder="1">Cummings2008</bcf:citekey>
-    <bcf:citekey order="16" intorder="1">Ginosar2011</bcf:citekey>
-    <bcf:citekey order="17" intorder="1">Cummings2008</bcf:citekey>
-    <bcf:citekey order="18" intorder="1">UG585</bcf:citekey>
-    <bcf:citekey order="19" intorder="1">UG585</bcf:citekey>
-    <bcf:citekey order="20" intorder="1">AMBAAXI</bcf:citekey>
-    <bcf:citekey order="20" intorder="2">RedPitayaFPGA</bcf:citekey>
-    <bcf:citekey order="21" intorder="1">AMBAAXI</bcf:citekey>
-    <bcf:citekey order="22" intorder="1">DDI0406C</bcf:citekey>
-    <bcf:citekey order="23" intorder="1">Cummings2008</bcf:citekey>
-    <bcf:citekey order="24" intorder="1">Foster2022</bcf:citekey>
-    <bcf:citekey order="25" intorder="1">Keating2002</bcf:citekey>
-    <bcf:citekey order="26" intorder="1">Cummings2008</bcf:citekey>
-    <bcf:citekey order="27" intorder="1">Bhasker2009</bcf:citekey>
-    <bcf:citekey order="28" intorder="1">Bergeron2003</bcf:citekey>
-    <bcf:citekey order="29" intorder="1">Seligman2023</bcf:citekey>
-    <bcf:citekey order="30" intorder="1">Seligman2023</bcf:citekey>
-    <bcf:citekey order="31" intorder="1">Biere1999</bcf:citekey>
-    <bcf:citekey order="32" intorder="1">Sheeran2000</bcf:citekey>
+    <bcf:citekey order="1" intorder="1">Carloni2001</bcf:citekey>
+    <bcf:citekey order="2" intorder="1">Cortadella2006</bcf:citekey>
+    <bcf:citekey order="3" intorder="1">Cummings2002</bcf:citekey>
+    <bcf:citekey order="4" intorder="1">UG585</bcf:citekey>
+    <bcf:citekey order="5" intorder="1">Cummings2002</bcf:citekey>
+    <bcf:citekey order="6" intorder="1">Knoll2010</bcf:citekey>
+    <bcf:citekey order="7" intorder="1">Kendall1953</bcf:citekey>
+    <bcf:citekey order="7" intorder="2">Gross2008</bcf:citekey>
+    <bcf:citekey order="8" intorder="1">Dally2004</bcf:citekey>
+    <bcf:citekey order="9" intorder="1">RedPitayaFPGA</bcf:citekey>
+    <bcf:citekey order="10" intorder="1">Cummings2008</bcf:citekey>
+    <bcf:citekey order="11" intorder="1">Ginosar2011</bcf:citekey>
+    <bcf:citekey order="12" intorder="1">Cummings2008</bcf:citekey>
+    <bcf:citekey order="13" intorder="1">UG585</bcf:citekey>
+    <bcf:citekey order="14" intorder="1">UG585</bcf:citekey>
+    <bcf:citekey order="15" intorder="1">AMBAAXI</bcf:citekey>
+    <bcf:citekey order="15" intorder="2">RedPitayaFPGA</bcf:citekey>
+    <bcf:citekey order="16" intorder="1">AMBAAXI</bcf:citekey>
+    <bcf:citekey order="17" intorder="1">DDI0406C</bcf:citekey>
+    <bcf:citekey order="18" intorder="1">Cummings2008</bcf:citekey>
   </bcf:section>
   <!-- SECTION 0 (cont.) -->
   <bcf:section number="0">
@@ -2591,6 +2552,23 @@
     <bcf:datasource type="file" datatype="bibtex" glob="false">mibib.bib</bcf:datasource>
   </bcf:bibdata>
   <bcf:section number="10">
+    <bcf:citekey order="1" intorder="1">RedPitayaFPGA</bcf:citekey>
+    <bcf:citekey order="2" intorder="1">RedPitayaDocs</bcf:citekey>
+    <bcf:citekey order="3" intorder="1">UG585</bcf:citekey>
+    <bcf:citekey order="4" intorder="1">AMBAAXI</bcf:citekey>
+    <bcf:citekey order="5" intorder="1">UG472</bcf:citekey>
+    <bcf:citekey order="6" intorder="1">Dally1998</bcf:citekey>
+    <bcf:citekey order="7" intorder="1">Cummings2008</bcf:citekey>
+    <bcf:citekey order="8" intorder="1">UG585</bcf:citekey>
+  </bcf:section>
+  <!-- SECTION 0 (cont.) -->
+  <bcf:section number="0">
+  </bcf:section>
+  <!-- SECTION 11 -->
+  <bcf:bibdata section="11">
+    <bcf:datasource type="file" datatype="bibtex" glob="false">mibib.bib</bcf:datasource>
+  </bcf:bibdata>
+  <bcf:section number="11">
     <bcf:citekey order="1" intorder="1">Knoll2010</bcf:citekey>
     <bcf:citekey order="1" intorder="2">Rossi1930</bcf:citekey>
     <bcf:citekey order="2" intorder="1">Leo1994</bcf:citekey>
@@ -2602,33 +2580,20 @@
   <!-- SECTION 0 (cont.) -->
   <bcf:section number="0">
   </bcf:section>
-  <!-- SECTION 11 -->
-  <bcf:bibdata section="11">
-    <bcf:datasource type="file" datatype="bibtex" glob="false">mibib.bib</bcf:datasource>
-  </bcf:bibdata>
-  <bcf:section number="11">
-    <bcf:citekey order="1" intorder="1">Wolff1982</bcf:citekey>
-    <bcf:citekey order="2" intorder="1">Smith1997</bcf:citekey>
-    <bcf:citekey order="3" intorder="1">Jordanov1994</bcf:citekey>
-    <bcf:citekey order="4" intorder="1">Jordanov1994</bcf:citekey>
-    <bcf:citekey order="5" intorder="1">RepoMultitrigger</bcf:citekey>
-    <bcf:citekey order="6" intorder="1">Brooks1959</bcf:citekey>
-    <bcf:citekey order="9" intorder="1">Jordanov1994</bcf:citekey>
-    <bcf:citekey order="10" intorder="1">Parhami2010</bcf:citekey>
-  </bcf:section>
-  <!-- SECTION 0 (cont.) -->
-  <bcf:section number="0">
-  </bcf:section>
   <!-- SECTION 12 -->
   <bcf:bibdata section="12">
     <bcf:datasource type="file" datatype="bibtex" glob="false">mibib.bib</bcf:datasource>
   </bcf:bibdata>
   <bcf:section number="12">
-    <bcf:citekey order="1" intorder="1">Virtio12</bcf:citekey>
-    <bcf:citekey order="1" intorder="2">Corbet2005</bcf:citekey>
-    <bcf:citekey order="2" intorder="1">Cortadella2006</bcf:citekey>
-    <bcf:citekey order="3" intorder="1">RedPitayaFPGA</bcf:citekey>
-    <bcf:citekey order="4" intorder="1">AMBAAXI</bcf:citekey>
+    <bcf:citekey order="1" intorder="1">DeminMCPHA</bcf:citekey>
+    <bcf:citekey order="2" intorder="1">Wolff1982</bcf:citekey>
+    <bcf:citekey order="3" intorder="1">Smith1997</bcf:citekey>
+    <bcf:citekey order="4" intorder="1">Jordanov1994</bcf:citekey>
+    <bcf:citekey order="5" intorder="1">Jordanov1994</bcf:citekey>
+    <bcf:citekey order="6" intorder="1">RepoMultitrigger</bcf:citekey>
+    <bcf:citekey order="7" intorder="1">Brooks1959</bcf:citekey>
+    <bcf:citekey order="10" intorder="1">Jordanov1994</bcf:citekey>
+    <bcf:citekey order="11" intorder="1">Parhami2010</bcf:citekey>
   </bcf:section>
   <!-- SECTION 0 (cont.) -->
   <bcf:section number="0">
@@ -2638,14 +2603,11 @@
     <bcf:datasource type="file" datatype="bibtex" glob="false">mibib.bib</bcf:datasource>
   </bcf:bibdata>
   <bcf:section number="13">
-    <bcf:citekey order="1" intorder="1">RedPitayaFPGA</bcf:citekey>
-    <bcf:citekey order="2" intorder="1">RedPitayaDocs</bcf:citekey>
-    <bcf:citekey order="3" intorder="1">UG585</bcf:citekey>
+    <bcf:citekey order="1" intorder="1">Virtio12</bcf:citekey>
+    <bcf:citekey order="1" intorder="2">Corbet2005</bcf:citekey>
+    <bcf:citekey order="2" intorder="1">Cortadella2006</bcf:citekey>
+    <bcf:citekey order="3" intorder="1">RedPitayaFPGA</bcf:citekey>
     <bcf:citekey order="4" intorder="1">AMBAAXI</bcf:citekey>
-    <bcf:citekey order="5" intorder="1">UG472</bcf:citekey>
-    <bcf:citekey order="6" intorder="1">Dally1998</bcf:citekey>
-    <bcf:citekey order="7" intorder="1">Cummings2008</bcf:citekey>
-    <bcf:citekey order="8" intorder="1">UG585</bcf:citekey>
   </bcf:section>
   <!-- SECTION 0 (cont.) -->
   <bcf:section number="0">
@@ -2673,6 +2635,11 @@
     <bcf:datasource type="file" datatype="bibtex" glob="false">mibib.bib</bcf:datasource>
   </bcf:bibdata>
   <bcf:section number="16">
+    <bcf:citekey order="1" intorder="1">RepoReleases</bcf:citekey>
+    <bcf:citekey order="2" intorder="1">RedPitayaQuickStart</bcf:citekey>
+    <bcf:citekey order="3" intorder="1">DeminMCPHA</bcf:citekey>
+    <bcf:citekey order="4" intorder="1">DeminMCPHA</bcf:citekey>
+    <bcf:citekey order="5" intorder="1">DeminMCPHA</bcf:citekey>
   </bcf:section>
   <!-- SECTION 0 (cont.) -->
   <bcf:section number="0">
@@ -2695,24 +2662,47 @@
     <bcf:citekey order="1" intorder="1">Crockett2014</bcf:citekey>
     <bcf:citekey order="2" intorder="1">Crockett2014</bcf:citekey>
     <bcf:citekey order="3" intorder="1">UG474</bcf:citekey>
-    <bcf:citekey order="4" intorder="1">RedPitayaSchematics</bcf:citekey>
-    <bcf:citekey order="5" intorder="1">RedPitayaSchematics</bcf:citekey>
-    <bcf:citekey order="6" intorder="1">RedPitayaDocs</bcf:citekey>
-    <bcf:citekey order="7" intorder="1">RedPitayaDocs</bcf:citekey>
-    <bcf:citekey order="8" intorder="1">RedPitayaFastIn</bcf:citekey>
-    <bcf:citekey order="9" intorder="1">RedPitayaFastIn</bcf:citekey>
-    <bcf:citekey order="10" intorder="1">AD9767</bcf:citekey>
-    <bcf:citekey order="11" intorder="1">RedPitayaFastOut</bcf:citekey>
-    <bcf:citekey order="12" intorder="1">RedPitayaFastOut</bcf:citekey>
-    <bcf:citekey order="13" intorder="1">RedPitayaFastOut</bcf:citekey>
-    <bcf:citekey order="14" intorder="1">RedPitayaFastOut</bcf:citekey>
-    <bcf:citekey order="17" intorder="1">RedPitayaDocs</bcf:citekey>
-    <bcf:citekey order="18" intorder="1">AD9767</bcf:citekey>
-    <bcf:citekey order="19" intorder="1">AD9767</bcf:citekey>
-    <bcf:citekey order="20" intorder="1">RedPitayaFastOut</bcf:citekey>
-    <bcf:citekey order="21" intorder="1">RedPitayaFastOut</bcf:citekey>
-    <bcf:citekey order="22" intorder="1">RedPitayaFastOut</bcf:citekey>
-    <bcf:citekey order="23" intorder="1">RedPitayaFastOut</bcf:citekey>
+    <bcf:citekey order="4" intorder="1">DDI0388</bcf:citekey>
+    <bcf:citekey order="5" intorder="1">DS190</bcf:citekey>
+    <bcf:citekey order="6" intorder="1">UG585</bcf:citekey>
+    <bcf:citekey order="7" intorder="1">UG585</bcf:citekey>
+    <bcf:citekey order="8" intorder="1">DDI0406C</bcf:citekey>
+    <bcf:citekey order="9" intorder="1">DDI0407</bcf:citekey>
+    <bcf:citekey order="10" intorder="1">Nagarajan2020</bcf:citekey>
+    <bcf:citekey order="11" intorder="1">DDI0406C</bcf:citekey>
+    <bcf:citekey order="14" intorder="1">DebianArmHF</bcf:citekey>
+    <bcf:citekey order="15" intorder="1">LTC2145</bcf:citekey>
+    <bcf:citekey order="16" intorder="1">LTC2145</bcf:citekey>
+    <bcf:citekey order="16" intorder="2">RedPitayaDocs</bcf:citekey>
+    <bcf:citekey order="17" intorder="1">LTC2145</bcf:citekey>
+    <bcf:citekey order="17" intorder="2">RedPitayaDocs</bcf:citekey>
+    <bcf:citekey order="20" intorder="1">RedPitayaFastIn</bcf:citekey>
+    <bcf:citekey order="21" intorder="1">RedPitayaSchematics</bcf:citekey>
+    <bcf:citekey order="22" intorder="1">RedPitayaSchematics</bcf:citekey>
+    <bcf:citekey order="23" intorder="1">RedPitayaSchematics</bcf:citekey>
+    <bcf:citekey order="24" intorder="1">RedPitayaDocs</bcf:citekey>
+    <bcf:citekey order="25" intorder="1">RedPitayaDocs</bcf:citekey>
+    <bcf:citekey order="26" intorder="1">RedPitayaFastIn</bcf:citekey>
+    <bcf:citekey order="27" intorder="1">RedPitayaFastIn</bcf:citekey>
+    <bcf:citekey order="28" intorder="1">AD9767</bcf:citekey>
+    <bcf:citekey order="29" intorder="1">RedPitayaFastOut</bcf:citekey>
+    <bcf:citekey order="30" intorder="1">RedPitayaFastOut</bcf:citekey>
+    <bcf:citekey order="31" intorder="1">RedPitayaFastOut</bcf:citekey>
+    <bcf:citekey order="32" intorder="1">RedPitayaFastOut</bcf:citekey>
+    <bcf:citekey order="35" intorder="1">RedPitayaDocs</bcf:citekey>
+    <bcf:citekey order="36" intorder="1">AD9767</bcf:citekey>
+    <bcf:citekey order="37" intorder="1">AD9767</bcf:citekey>
+    <bcf:citekey order="38" intorder="1">RedPitayaFastOut</bcf:citekey>
+    <bcf:citekey order="39" intorder="1">RedPitayaFastOut</bcf:citekey>
+    <bcf:citekey order="40" intorder="1">RedPitayaFastOut</bcf:citekey>
+    <bcf:citekey order="41" intorder="1">RedPitayaFastOut</bcf:citekey>
+    <bcf:citekey order="42" intorder="1">RedPitayaCalib</bcf:citekey>
+    <bcf:citekey order="43" intorder="1">UG471</bcf:citekey>
+    <bcf:citekey order="44" intorder="1">DS187</bcf:citekey>
+    <bcf:citekey order="45" intorder="1">RedPitayaDocs</bcf:citekey>
+    <bcf:citekey order="46" intorder="1">RedPitayaDocs</bcf:citekey>
+    <bcf:citekey order="47" intorder="1">RedPitayaDocs</bcf:citekey>
+    <bcf:citekey order="48" intorder="1">RedPitayaDocs</bcf:citekey>
   </bcf:section>
   <!-- SECTION 0 (cont.) -->
   <bcf:section number="0">
@@ -2722,6 +2712,38 @@
     <bcf:datasource type="file" datatype="bibtex" glob="false">mibib.bib</bcf:datasource>
   </bcf:bibdata>
   <bcf:section number="19">
+    <bcf:citekey order="1" intorder="1">AMBAAXI</bcf:citekey>
+    <bcf:citekey order="2" intorder="1">AXIStream</bcf:citekey>
+    <bcf:citekey order="3" intorder="1">Nagarajan2020</bcf:citekey>
+    <bcf:citekey order="4" intorder="1">AMBAAXI</bcf:citekey>
+    <bcf:citekey order="5" intorder="1">Dally2004</bcf:citekey>
+    <bcf:citekey order="6" intorder="1">Foster2022</bcf:citekey>
+    <bcf:citekey order="7" intorder="1">Keating2002</bcf:citekey>
+    <bcf:citekey order="8" intorder="1">Cummings2008</bcf:citekey>
+    <bcf:citekey order="9" intorder="1">Bhasker2009</bcf:citekey>
+    <bcf:citekey order="10" intorder="1">Bergeron2003</bcf:citekey>
+    <bcf:citekey order="11" intorder="1">Seligman2023</bcf:citekey>
+    <bcf:citekey order="12" intorder="1">Seligman2023</bcf:citekey>
+    <bcf:citekey order="13" intorder="1">Biere1999</bcf:citekey>
+    <bcf:citekey order="14" intorder="1">Sheeran2000</bcf:citekey>
+  </bcf:section>
+  <!-- SECTION 0 (cont.) -->
+  <bcf:section number="0">
+  </bcf:section>
+  <!-- SECTION 20 -->
+  <bcf:bibdata section="20">
+    <bcf:datasource type="file" datatype="bibtex" glob="false">mibib.bib</bcf:datasource>
+  </bcf:bibdata>
+  <bcf:section number="20">
+  </bcf:section>
+  <!-- SECTION 0 (cont.) -->
+  <bcf:section number="0">
+  </bcf:section>
+  <!-- SECTION 21 -->
+  <bcf:bibdata section="21">
+    <bcf:datasource type="file" datatype="bibtex" glob="false">mibib.bib</bcf:datasource>
+  </bcf:bibdata>
+  <bcf:section number="21">
     <bcf:citekey order="1" intorder="1">RepoMultitrigger</bcf:citekey>
     <bcf:citekey order="2" intorder="1">Jordanov1994</bcf:citekey>
     <bcf:citekey order="2" intorder="2">CAENWP2081</bcf:citekey>
@@ -2735,30 +2757,30 @@
   <!-- SECTION 0 (cont.) -->
   <bcf:section number="0">
   </bcf:section>
-  <!-- SECTION 20 -->
-  <bcf:bibdata section="20">
-    <bcf:datasource type="file" datatype="bibtex" glob="false">mibib.bib</bcf:datasource>
-  </bcf:bibdata>
-  <bcf:section number="20">
-    <bcf:citekey order="1" intorder="1">Kleinrock1975</bcf:citekey>
-  </bcf:section>
-  <!-- SECTION 0 (cont.) -->
-  <bcf:section number="0">
-  </bcf:section>
-  <!-- SECTION 21 -->
-  <bcf:bibdata section="21">
-    <bcf:datasource type="file" datatype="bibtex" glob="false">mibib.bib</bcf:datasource>
-  </bcf:bibdata>
-  <bcf:section number="21">
-  </bcf:section>
-  <!-- SECTION 0 (cont.) -->
-  <bcf:section number="0">
-  </bcf:section>
   <!-- SECTION 22 -->
   <bcf:bibdata section="22">
     <bcf:datasource type="file" datatype="bibtex" glob="false">mibib.bib</bcf:datasource>
   </bcf:bibdata>
   <bcf:section number="22">
+    <bcf:citekey order="1" intorder="1">Kleinrock1975</bcf:citekey>
+  </bcf:section>
+  <!-- SECTION 0 (cont.) -->
+  <bcf:section number="0">
+  </bcf:section>
+  <!-- SECTION 23 -->
+  <bcf:bibdata section="23">
+    <bcf:datasource type="file" datatype="bibtex" glob="false">mibib.bib</bcf:datasource>
+  </bcf:bibdata>
+  <bcf:section number="23">
+  </bcf:section>
+  <!-- SECTION 0 (cont.) -->
+  <bcf:section number="0">
+  </bcf:section>
+  <!-- SECTION 24 -->
+  <bcf:bibdata section="24">
+    <bcf:datasource type="file" datatype="bibtex" glob="false">mibib.bib</bcf:datasource>
+  </bcf:bibdata>
+  <bcf:section number="24">
     <bcf:citekey order="1" intorder="1">Crockett2014</bcf:citekey>
     <bcf:citekey order="2" intorder="1">Crockett2014</bcf:citekey>
     <bcf:citekey order="3" intorder="1">LEGENDHDF5</bcf:citekey>
@@ -2772,11 +2794,11 @@
   <!-- SECTION 0 (cont.) -->
   <bcf:section number="0">
   </bcf:section>
-  <!-- SECTION 23 -->
-  <bcf:bibdata section="23">
+  <!-- SECTION 25 -->
+  <bcf:bibdata section="25">
     <bcf:datasource type="file" datatype="bibtex" glob="false">mibib.bib</bcf:datasource>
   </bcf:bibdata>
-  <bcf:section number="23">
+  <bcf:section number="25">
     <bcf:citekey order="1" intorder="1">Ley24804</bcf:citekey>
     <bcf:citekey order="2" intorder="1">ARN_AR422</bcf:citekey>
     <bcf:citekey order="3" intorder="1">ARN_AR1061</bcf:citekey>
@@ -2800,11 +2822,11 @@
   <!-- SECTION 0 (cont.) -->
   <bcf:section number="0">
   </bcf:section>
-  <!-- SECTION 24 -->
-  <bcf:bibdata section="24">
+  <!-- SECTION 26 -->
+  <bcf:bibdata section="26">
     <bcf:datasource type="file" datatype="bibtex" glob="false">mibib.bib</bcf:datasource>
   </bcf:bibdata>
-  <bcf:section number="24">
+  <bcf:section number="26">
   </bcf:section>
   <!-- SECTION 0 (cont.) -->
   <bcf:section number="0">
@@ -2891,6 +2913,15 @@
                 uniquenametemplatename="global"
                 labelalphanametemplatename="global">
   </bcf:datalist>
+  <bcf:datalist section="16"
+                name="none/global//global/global"
+                type="entry"
+                sortingtemplatename="none"
+                sortingnamekeytemplatename="global"
+                labelprefix=""
+                uniquenametemplatename="global"
+                labelalphanametemplatename="global">
+  </bcf:datalist>
   <bcf:datalist section="17"
                 name="none/global//global/global"
                 type="entry"
@@ -2946,6 +2977,24 @@
                 labelalphanametemplatename="global">
   </bcf:datalist>
   <bcf:datalist section="23"
+                name="none/global//global/global"
+                type="entry"
+                sortingtemplatename="none"
+                sortingnamekeytemplatename="global"
+                labelprefix=""
+                uniquenametemplatename="global"
+                labelalphanametemplatename="global">
+  </bcf:datalist>
+  <bcf:datalist section="24"
+                name="none/global//global/global"
+                type="entry"
+                sortingtemplatename="none"
+                sortingnamekeytemplatename="global"
+                labelprefix=""
+                uniquenametemplatename="global"
+                labelalphanametemplatename="global">
+  </bcf:datalist>
+  <bcf:datalist section="25"
                 name="none/global//global/global"
                 type="entry"
                 sortingtemplatename="none"

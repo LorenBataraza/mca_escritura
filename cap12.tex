@@ -1,19 +1,109 @@
 % Origen: Secciones/PI - Implementacion TOP (Integracion).md
-\chapter{Implementación -- Integración (TOP)}
+\chapter{Integración del Sistema}
 \label{C:top}
 
 % Figuras de ESTE capítulo + las compartidas. Siempre al principio del archivo.
 \graphicspath{{figs/cap12/}{figs/comunes/}}
 
 \begin{destacado}
-Este capítulo habla de (1) qué es y qué incluye un módulo de integración, (2) el
-módulo base original de Red Pitaya, versión 0.94, en el que nos basamos, y los
-cambios aplicados, (3) los posibles caminos que puede tener el \emph{datapath} y (4)
-los registros de configuración del mismo~\cite{RedPitayaFPGA}.
+Este capítulo comienza con un recorrido del sistema completo, desde el ADC
+hasta la PC, y luego describe (1) qué es y qué incluye un módulo de integración, (2) el
+módulo base original de Red Pitaya, versión 0.94, en el que se basa este trabajo, y los
+cambios aplicados y (3) los posibles caminos que puede tener el
+\emph{datapath}~\cite{RedPitayaFPGA}. Los registros de integración se presentan en
+el Apéndice~\ref{C:ap-top}.
 \end{destacado}
 
 %==============================================================================
-\section{Sistema base de Red Pitaya: módulo de integración}
+\section{Camino de Datos del Sistema}
+\label{S:top-camino-datos}
+
+Antes de describir el módulo de integración y cada módulo por separado, se
+recorre el sistema completo siguiendo el camino de una muestra, desde la entrada
+analógica hasta el archivo en el que se guarda (Fig.~\ref{f:top-sistema}).
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{cap12_sistema_camino_datos}
+\caption[Camino de datos del sistema]{%
+Vista simplificada del sistema: el camino de una muestra desde el ADC hasta la
+PC. Después del acondicionamiento, cada consumidor toma la muestra de la etapa
+que necesita, y el multitrigger entrega un disparo común al MCA y al
+osciloscopio. La información sale de la PL por dos caminos independientes: el de
+control (GP0 y el bus de registros), por el que el PS lee el espectro y los
+contadores del MCA y configura todos los módulos, y el de datos (HP2), por el
+que el osciloscopio escribe las trazas en el anillo de la DDR sin pasar por la
+CPU. El detalle de la cadena y de los selectores se presenta en la
+Fig.~\ref{f:top-datapath}.\label{f:top-sistema}}
+\end{figure}
+
+El ADC entrega una muestra de 14~bits por canal en cada ciclo de
+\qty{125}{\mega\hertz}. Una única cadena de acondicionamiento por canal corrige
+la ganancia y el \emph{offset} (calibración) y, de forma opcional, diezma y
+retarda la señal. En lugar de las muestras del ADC, la cadena puede tomar los
+pulsos del generador interno (\codigo{gen\_pulsos}); este lazo digital es el que
+se usa para caracterizar el procesamiento sin la etapa analógica.
+
+Los consumidores no tienen una cadena propia: cada uno toma la muestra de uno
+de los nodos de la cadena mediante un selector configurable por software. Sin
+configurar nada, cada consumidor recibe la misma señal que en el diseño original
+de Red Pitaya.
+
+El multitrigger (Cap.~\ref{C:multitrigger}) observa la señal y las fuentes
+externas y genera el disparo que marca el comienzo de cada evento. Ese disparo
+es común: lo reciben a la vez el MCA y el osciloscopio, de modo que ambos ven
+los mismos eventos. Al MCA le entrega además el veto y el estado de re-armado
+del disparo.
+
+A partir del disparo, la información sigue dos caminos de datos independientes,
+que no compiten entre sí:
+\begin{itemize}
+  \item El \textbf{MCA} (Cap.~\ref{C:implmca}) mide cada evento en una de sus
+    ranuras, calcula sus estadísticos y los acumula en un histograma dentro de
+    la memoria de bloque de la PL. El PS lee sólo el resultado, el espectro y
+    los contadores, por el \textbf{camino de control}: el puerto GP0 y el bus de
+    registros de Red Pitaya, palabra por palabra.
+  \item El \textbf{osciloscopio por eventos} (Cap.~\ref{C:osc}) copia la ventana
+    de muestras de cada evento a un casillero del anillo en la DDR por el
+    \textbf{camino de datos}: el puerto HP2, en ráfagas de 64~bits y sin
+    intervención del procesador. El PS lee los casilleros completos
+    directamente de la memoria.
+\end{itemize}
+Como el histograma se acumula en la PL, la tasa que acepta el MCA no depende de
+la velocidad del PS; la del osciloscopio, en cambio, sí, porque el PS debe leer
+y guardar cada traza.
+
+En el PS, la API de captura (\codigo{libmca}, con su interfaz en Python)
+configura los módulos, lee los espectros y los casilleros del anillo y los
+guarda en archivos. Un servidor de red la expone a la aplicación gráfica, que
+corre en una PC (Apéndice~\ref{C:sw}).
+
+%==============================================================================
+\section{Punto de Partida y Evolución}
+\label{S:top-punto-partida}
+
+El proyecto de Red Pitaya (versión 0.94) trae un
+módulo de integración, \codigo{red\_pitaya\_top}, armado para su aplicación de
+osciloscopio y generador de señales: instancia el PS, el osciloscopio, el
+generador arbitrario (ASG), el PID y el ecualizador, cada uno en un
+\emph{slot} fijo del bus, y cada módulo toma las muestras del punto de la cadena
+que fija el diseño.
+
+Los primeros cambios fueron reemplazos uno a uno: el
+osciloscopio por su versión con la cadena de disparo separada y el PID por el
+multitrigger. Al agregar el MCA y el anillo de eventos faltaron \emph{slots}, por
+lo que se quitaron el ASG y el ecualizador (este último, además, no cierra
+\emph{timing} a \qty{125}{\mega\hertz}), y el \emph{slot} 2 se repartió entre el
+anillo y el generador de pulsos. Durante la caracterización surgieron dos
+necesidades más: elegir, sin volver a sintetizar, de qué etapa de la cadena de
+acondicionamiento toma sus muestras cada consumidor, lo que dio origen a los
+selectores de nodo, y que el software supiera qué módulos trae cada
+\emph{bitstream} y en qué \emph{slot} está cada uno, ya que el mapa no es el mismo
+en todos, lo que dio origen a \codigo{integration\_cfg}. El lazo digital, que
+reemplaza la entrada del ADC por el generador de pulsos, se agregó para aislar
+el error del procesamiento del de la etapa analógica.
+
+%==============================================================================
+\section{Sistema Base de Red Pitaya: Módulo de Integración}
 \label{S:top-sistema-base}
 
 Este es el archivo cabecera (TOP) del diseño, y es el responsable de:
@@ -29,11 +119,11 @@ Este es el archivo cabecera (TOP) del diseño, y es el responsable de:
     al PS.
 \end{itemize}
 
-\subsection{Vista general del TOP}
+\subsection{Vista General del Módulo de Integración}
 \label{S:top-vista-general}
 
 La documentación oficial~\cite{RedPitayaDocs} presenta el esquema ASCII del
-TOP, mientras que el nuestro, \codigo{event\_ring\_red\_pitaya\_top}, se presenta en la
+TOP, mientras que el de este trabajo, \codigo{event\_ring\_red\_pitaya\_top}, se presenta en la
 Fig.~\ref{f:top-panorama} y está constituido por los siguientes subsistemas:
 \begin{itemize}
   \item \textbf{Módulo del PS}: \codigo{red\_pitaya\_ps}, que pertenecía al
@@ -121,8 +211,8 @@ lo reparte \codigo{sys\_bus\_split}: los 64~kB de \codigo{0x4021\_0000} van a
 \end{tabularx}
 \end{table}
 
-Si expandimos el \codigo{sys\_bus\_interconnect}
-(Fig.~\ref{f:top-interconnect}), vemos que toma \codigo{addr[22:20]} y lo
+Al expandir el \codigo{sys\_bus\_interconnect}
+(Fig.~\ref{f:top-interconnect}), se ve que toma \codigo{addr[22:20]} y lo
 convierte en un chip \emph{select} \codigo{CS} en formato \emph{one-hot}, que se combina con
 una AND (\&) para asegurar que la \emph{request} llegue únicamente al \emph{slot} deseado. A
 la vuelta hay simplemente un MUX cuyo selector es el mismo
@@ -136,11 +226,11 @@ estrella en la que \codigo{axi4\_slave} es el único maestro y los ocho \emph{sl
 los esclavos.\label{f:top-interconnect}}
 \end{figure}
 
-\subsection{Cambios realizados en el TOP original}
+\subsection{Cambios Realizados en el Módulo de Integración Original}
 \label{S:top-cambios}
 
 \begin{sloppypar}
-Nuestro TOP, \codigo{event\_ring\_red\_pitaya\_top}, parte del TOP del proyecto
+El TOP de este trabajo, \codigo{event\_ring\_red\_pitaya\_top}, parte del TOP del proyecto
 (\codigo{red\_pitaya\_top}, el de Red Pitaya con el osciloscopio ya
 reemplazado por \codigo{rp\_scope\_mt\_com}). Las diferencias son:
 \end{sloppypar}
@@ -166,7 +256,7 @@ Se conservan a propósito la lista de puertos y los nombres de instancia
 \codigo{i\_ams} y \codigo{sys\_bus\_interconnect}, porque las restricciones del
 XDC se enganchan por esos nombres.
 
-\subsection{Redes de reloj y de \emph{reset}}
+\subsection{Redes de Reloj y de \emph{Reset}}
 \label{S:top-relojes}
 
 El TOP arma dos familias de relojes (Tabla~\ref{t:top-relojes}). La primera nace
@@ -248,7 +338,7 @@ resetea desde el dominio de \codigo{fclk[0]}, que no depende de ella. El estado
 de \codigo{pll\_locked} y de \codigo{adc\_rstn} se puede leer desde
 \codigo{integration\_cfg}.
 
-\subsection{\emph{Datapath} y cálculo de tiempo muerto en integración}
+\subsection{\emph{Datapath} y Cálculo de Tiempo Muerto en Integración}
 \label{S:top-datapath}
 
 En la Fig.~\ref{f:top-datapath} se presentan los flujos principales de datos
@@ -273,7 +363,7 @@ sólo al MCA.\label{f:top-datapath}}
 Hay una sola cadena de acondicionamiento por canal: calibración de ganancia y
 \emph{offset} (\codigo{rp\_scope\_calib}), diezmado (\codigo{rp\_decim}) y retardo de
 disparo (\codigo{rp\_delay}). El ecualizador del proyecto de Red Pitaya
-(\codigo{osc\_filter}) no está en nuestro TOP (\codigo{EN\_FILT = 0}), porque su
+(\codigo{osc\_filter}) no está en el TOP de este trabajo (\codigo{EN\_FILT = 0}), porque su
 lazo IIR no cierra \emph{timing} a \qty{125}{\mega\hertz}, y tampoco la captura del OSC
 a DDR (\codigo{EN\_AXI = 0}), que reemplaza el \codigo{event\_ring}. Los
 consumidores (OSC, MT, MCA y \codigo{event\_ring}) no tienen una cadena cada
@@ -323,51 +413,6 @@ A la izquierda de la Fig.~\ref{f:top-datapath} está el lazo digital: con el bit
 0 de \codigo{digital\_loop}, en \codigo{red\_pitaya\_hk}, la cadena toma los
 pulsos de \codigo{gen\_pulsos} en lugar de las muestras del ADC, y todo el
 \emph{datapath} ve el estímulo del generador sin pasar por la etapa analógica.
-
-\subsection{Registros de integración}
-\label{S:top-registros}
-
-El \emph{slot} 6 lo ocupa \codigo{integration\_cfg}, un módulo propio que no existe en
-el proyecto de Red Pitaya. Su función es que el software \textbf{descubra} el
-sistema en lugar de suponerlo: qué \emph{bitstream} está cargado, qué módulos trae y en
-qué \emph{slot} vive cada uno. Hace falta porque el mapa no es el mismo en todos los
-\emph{bitstreams} del proyecto. Sus registros se agrupan en cuatro bloques
-(Tabla~\ref{t:top-registros}).
-
-\begin{table}[H]
-\centering
-\caption[Bloques de registros de \codigo{integration\_cfg}]{%
-Bloques de registros de \codigo{integration\_cfg} (base
-\codigo{0x4060\_0000}).\label{t:top-registros}}
-\small
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.2\textwidth}%
-  |>{\raggedright\arraybackslash}p{0.2\textwidth}%
-  |>{\raggedright\arraybackslash}X|}
-\hline \encabezado \textbf{Bloque} & \textbf{\emph{Offset}} & \textbf{Contenido}
-  \\ \hline
-Identificación & \codigo{0x000}--\codigo{0x018} & \codigo{MAGIC}
-  (\codigo{\textquotedbl INTG\textquotedbl}), versión y \emph{hash} de git del \emph{commit}
-  del que salió el \emph{bitstream} (160 bits) \\ \hline
-Descripción del sistema & \codigo{0x020}--\codigo{0x02C} & \codigo{MODULES}
-  (qué módulos hay), \codigo{SLOTS} (en qué \emph{slot} está cada uno) y
-  \codigo{CAPS\_*} (parámetros de síntesis: canales, anchos, tamaños de los
-  histogramas) \\ \hline
-Ruteo del \emph{datapath} & \codigo{0x030}--\codigo{0x03C} & \codigo{ROUTE\_OSC},
-  \codigo{ROUTE\_MTRG} y \codigo{ROUTE\_MCA}: nodo de cada consumidor
-  (\codigo{[1:0]}) y habilitación (\codigo{[8]}). \codigo{ROUTE\_RING} existe
-  pero no está conectado \\ \hline
-Control global & \codigo{0x040}--\codigo{0x044} & \codigo{run},
-  \codigo{clear} y \codigo{soft\_reset}, todavía sin consumidores; estado de
-  \codigo{pll\_locked} y \codigo{adc\_rstn} \\ \hline
-\end{tabularx}
-\end{table}
-
-Los registros de identificación y de descripción salen de parámetros de
-síntesis, así que no cuestan flip-flops: son constantes cableadas al
-multiplexor de lectura. El \emph{hash} de git lo inyecta el \emph{script} de construcción como
-parámetro, de modo que el \emph{bitstream} sabe de qué \emph{commit} salió sin que nadie lo
-anote. \codigo{libmca} lee estos registros para calcular la dirección de cada
-módulo (Sec.~\ref{S:sw-libmca}).
 
 % Bibliografía de este capítulo. Va al final del archivo, siempre.
 \bibliografiacapitulo

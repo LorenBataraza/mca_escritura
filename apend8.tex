@@ -1,0 +1,292 @@
+% Origen: secciones "Diseño Digital", "Waveforms", "Mecanismos de Transferencia
+% de Datos" y "Verificación" de Secciones/PI - Conceptos de diseno en HW.md
+% (pasaron del capítulo al apéndice a pedido del usuario, 2026-12-08).
+\chapter{Complementos de Conceptos de Diseño de Hardware}
+\label{C:ap-intro-hw}
+
+% Figuras de este apéndice (siguen en figs/cap5) + las compartidas.
+\graphicspath{{figs/cap5/}{figs/apendices/}{figs/comunes/}}
+
+\begin{destacado}
+En este apéndice se presentan los fundamentos generales de diseño digital que
+complementan el Cap.~\ref{C:intro-hw}: (1) los pasos del diseño, (2) los
+diagramas temporales (\emph{waveforms}), (3) los mecanismos de transferencia de datos
+y (4) la verificación del hardware.
+\end{destacado}
+
+%==============================================================================
+\section{Diseño Digital}
+\label{S:intro-hw-diseno-digital}
+
+En este apéndice se introducen las técnicas y conceptos esenciales para el
+diseño y la verificación de HW. Se comienza explicando los elementos de diseño;
+los pasos primordiales son los siguientes:
+\begin{enumerate}
+  \item Plantear el sistema a implementar o la posible mejora.
+  \item Simular la situación con Monte-Carlo.
+  \item Analizar las ventanas obtenidas y los recursos empleados.
+  \item Implementar en HW.
+  \item Implementar el SW de adquisición.
+\end{enumerate}
+A continuación se describen los detalles de la parte de la implementación en HW.
+
+\section{\emph{Waveforms}}
+\label{S:intro-hw-waveforms}
+
+Son representaciones temporales de las señales. Lo más importante a la hora de
+leerlas es:
+\begin{enumerate}
+  \item Identificar los \emph{clocks} y los dominios de reloj en juego.
+  \item Simplificar mentalmente el sistema: muchas señales indican el comienzo o
+    el fin de una transacción, de modo que determinan las ``vallas''.
+  \item Prestar atención a las \textbf{flechas}: indican qué señal depende de
+    cuál (por ejemplo, un \codigo{ack} que sólo puede subir después del pedido)
+    y son extremadamente útiles para analizar el flujo del procedimiento. La
+    especificación de AXI usa la misma convención para las dependencias entre
+    las señales del \emph{handshake}~\citecap{AMBAAXI}{A3}.
+\end{enumerate}
+
+\section{Mecanismos de Transferencia de Datos}
+\label{S:intro-hw-transferencia}
+
+Se refiere a cómo \textbf{interpretar y estructurar la comunicación}: quién
+inicia cada transferencia, quién confirma que llegó y quién puede frenar a
+quién. Pueden identificarse tres esquemas de comunicación, que se presentan en la
+Fig.~\ref{f:intro-hw-tipos-control}.
+
+\begin{figure}[H]
+\centering\includegraphics{cap5_tipos_control_flujo}
+\caption[Esquemas de transferencia de datos entre PL y PS]{%
+Esquemas de transferencia de datos entre PL y PS. (a) \emph{Fire and forget},
+\emph{master}: PL. Se tiene un flujo posiblemente constante de datos. (b) Sin
+\emph{feedback}, \emph{master}: PS. Esquema intermedio con validez limitada. (c) \emph{Handshake}
+completo, \emph{master}: PS. \emph{Handshake} de comunicación completo; en este caso
+implementado para \emph{slave} bloqueante (una única transacción en vuelo).
+\label{f:intro-hw-tipos-control}}
+\end{figure}
+
+Para la comunicación de la Fig.~\ref{f:intro-hw-tipos-control}(a), del tipo
+\textbf{\emph{stream}} llamada \emph{fire and forget}, se fijan las condiciones como
+especificación del iniciador de trama, y el terminador puede estar especificado
+o estar implícito por diseño. El receptor no tiene forma de frenar al emisor:
+AXI4-Stream, por ejemplo, permite omitir la señal de vuelta \codigo{TREADY}, que
+entonces se considera siempre en alto~\cite{AXIStream}.
+
+Generalmente estas comunicaciones se realizan por el mismo \textbf{canal
+físico}; la separación entre los distintos canales es lógica, porque cada uno
+tiene una dirección física fija y distinta.
+
+Es importante ver que las flechas indican el sentido de la transferencia de
+datos, mientras que el punto indica quién arranca la transferencia: la
+diferencia está en si se emite una \emph{request} o una \emph{response}. Por
+ejemplo, en el esquema \emph{fire and forget} el \emph{master} es la PL, mientras que
+en los esquemas sin \emph{feedback} y de \emph{handshake} completo el \emph{master} es el PS. Siempre
+se encontrará que una interfaz tiene un rol (\emph{master}/\emph{slave}) asociado, porque
+es una abstracción útil: un canal bidireccional siempre puede interpretarse como
+dos canales unidireccionales. Esto es extremadamente útil cuando hay una
+asimetría en los roles, por ejemplo cuando un extremo genera órdenes de magnitud
+más datos de los que recibe. 
+
+Es así que podría pensarse en emplear el esquema de la
+Fig.~\ref{f:intro-hw-tipos-control}(b): al fin y al cabo, agregar una señal
+externa del tipo \emph{enable} a un flujo constante de información es una de las
+metodologías más utilizadas en DSP. En un módulo en RTL se puede trabajar con
+todas las señales en todos los ciclos de reloj, pero esto no es verdad para el
+PS: su vista de los registros de HW es mediante \textbf{muestreos no
+necesariamente periódicos}.
+
+El problema no es de \emph{timing}: cada lectura, por separado, es correcta. El
+problema es que el PS lee la variable de control y los datos en dos
+transacciones distintas, y entre una y otra la PL puede haberlos cambiado. No
+hay certeza de que la variable de control leída siga aplicando cuando el
+PS lee los datos: es una \textbf{condición de carrera} entre productor y
+consumidor, porque la lectura del par no es atómica. Este patrón, un dato y una
+bandera que indica su validez, es el ejemplo con el que suele presentarse la
+\textbf{consistencia} de memoria~\citecap{Nagarajan2020}{3}, que no hay que
+confundir con la coherencia de las cachés de la Sec.~\ref{S:hw-cortex-a9}. La
+forma más directa de arreglarlo es mantener la variable de HW fija hasta que
+termine la lectura de los datos.
+
+Esto puede resolverse de forma implícita, mediante un control que analice las
+transacciones realizadas y siga de manera automática las transferencias, o de
+forma explícita, en la que el PS anuncia que terminó la transferencia. Esta
+última solución se presenta en la Fig.~\ref{f:intro-hw-tipos-control}(c), el
+\emph{handshake} completo: el mecanismo funciona completamente con transacciones,
+llamadas así porque cada transferencia de datos sigue exactamente los mismos
+tres pasos, en este orden:
+\begin{enumerate}
+  \item El generador de los datos, en este caso dentro de la PL, presenta una
+    transacción mediante un \textbf{\emph{set}} sobre un registro \textbf{\emph{valid}}. Este
+    se mantiene en alto, con los datos quietos, hasta que el consumidor confirma
+    la lectura.
+  \item El consumidor ve el \textbf{\emph{valid}} en alto y procede a leer los datos.
+  \item Cuando termina, indica al generador que puede avanzar con el siguiente
+    haciendo un \emph{set} sobre la señal de \textbf{\emph{ready}}.
+\end{enumerate}
+
+AXI usa el mismo par de señales, \codigo{VALID} y \codigo{READY}, con una
+diferencia: el \codigo{READY} puede subir antes que el \codigo{VALID}, y la
+transferencia ocurre en el ciclo en que los dos están en
+alto~\citecap{AMBAAXI}{A3}.
+
+De manera que se identifican los esquemas \emph{fire and forget} y de
+\emph{handshake} completo como los válidos; se comparan en la
+Tabla~\ref{t:intro-hw-transferencias}.
+
+\begin{table}[H]
+\centering
+\caption[Comparación de los esquemas de transferencia entre PL y PS]{%
+Comparación de los esquemas de transferencia de datos entre la PL y el
+PS.\label{t:intro-hw-transferencias}}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.2\textwidth}%
+  |>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X%
+  |>{\raggedright\arraybackslash}p{0.12\textwidth}%
+  |>{\raggedright\arraybackslash}X|}
+\hline \encabezado \textbf{Configuración} & \textbf{Confirmación de entrega} &
+  \textbf{Control de flujo} & \textbf{Uso por control} & \textbf{Requisitos}
+  \\ \hline
+\emph{Handshake} completo (\emph{feedback} + \emph{ack}) & Sí & Sí (bloquea hasta \emph{match}) & 2 usos &
+  Ninguno adicional: es autocontenido \\ \hline
+Sin \emph{ack} (\emph{fire and forget}) & No & No (mezclado lógicamente con los datos)
+  & 0 & Eventos periódicos \\ \hline
+\end{tabularx}
+\end{table}
+
+A esto se le agrega la posibilidad de tener múltiples transacciones en vuelo
+mediante un \emph{pipelining} de la comunicación. Esto permite mantener alto el
+\emph{throughput} en las transacciones del tipo \emph{burst}. Además se exploran variantes que permiten transferencias más eficientes.
+
+Por ejemplo, una variante del \emph{feedback} utiliza el concepto de
+\textbf{créditos}~\cite[caps.~12 y 13]{Dally2004}: el receptor indica de
+antemano cuánto espacio tiene disponible, de forma que el emisor puede enviar
+sin esperar confirmación hasta agotar los créditos. En este proyecto los usa el
+anillo de eventos que escribe en la DDR (Fig.~\ref{f:intro-hw-ring-eventos}): el
+\emph{writer} sólo escribe un \emph{slot} si le quedan créditos.
+
+%==============================================================================
+\section{Verificación}
+\label{S:intro-hw-verificacion}
+
+Quien haya trabajado en diseño de HW sabe lo exhaustiva que puede volverse la
+verificación previa a la síntesis: se lleva una fracción importante del tiempo
+de los proyectos de FPGA~\cite{Foster2022}. Según la experiencia de este trabajo, se debe
+principalmente a los siguientes elementos:
+\begin{itemize}
+  \item No hay herramientas de \emph{debug} intrínsecas al hardware realizado:
+  \begin{itemize}
+    \item A diferencia del SW, en el que se cuenta con un \emph{debugger} para diagnosticar
+      los errores en tiempo de ejecución, en HW no se tienen estas capacidades
+      a menos que se exporten las señales hacia afuera, por ejemplo con un
+      analizador lógico integrado en la FPGA, que consume recursos y sólo ve las
+      señales que se eligieron antes de sintetizar.
+  \end{itemize}
+  \item El \textbf{espacio de entradas} de un módulo puede ser
+    \textbf{arbitrariamente grande}, y su espacio de estados crece de forma
+    exponencial con la cantidad de registros.
+  \begin{itemize}
+    \item En cada ciclo todas las entradas tienen un valor, así que hay que
+      analizar el efecto de todas las entradas del módulo en todos los ciclos.
+    \item Acordémonos de que el punto más fuerte de estas plataformas es el
+      paralelismo: muchas cosas pasan en el mismo ciclo, y las combinaciones de
+      eventos simultáneos se multiplican.
+  \end{itemize}
+  \item Se trabaja en escalas temporales muy distintas:
+  \begin{itemize}
+    \item Como ejemplo, la placa de este trabajo funciona a \qty{125}{\mega\hertz}: un
+      segundo de funcionamiento son $1,25\cdot10^{8}$ ciclos. Una falla que
+      aparece una vez cada millón de ciclos se ve en la placa en milisegundos,
+      pero en simulación exige corridas larguísimas o un estímulo dirigido que
+      la provoque.
+  \end{itemize}
+\end{itemize}
+
+\subsection{Técnicas de Verificación}
+\label{S:intro-hw-tecnicas}
+
+Hay una variedad de técnicas y herramientas para verificar tanto la
+funcionalidad como la factibilidad; en la Tabla~\ref{t:intro-hw-tecnicas}
+aparece qué detecta cada una.
+
+\begin{table}[H]
+\centering
+\caption[Qué detecta cada técnica de verificación]{%
+Qué detecta cada una de las técnicas de verificación más empleadas.
+$^{*}$Sólo para las propiedades que se escriban.\label{t:intro-hw-tecnicas}}
+\begin{tabularx}{\textwidth}{|X|c|c|c|c|}
+\hline \encabezado & \textbf{Lint} & \textbf{STA} &
+  \textbf{\emph{Golden model} + \emph{coverage}} & \textbf{Formal} \\ \hline
+Error de sintaxis & sí & no & sí & sí \\ \hline
+\emph{Latch} inferido & \textbf{sí} & no & parcial & no \\ \hline
+Ancho que no coincide & \textbf{sí} & no & parcial & no \\ \hline
+\emph{Bug} funcional & no & no & \textbf{sí} & sí$^{*}$ \\ \hline
+Camino crítico & no & \textbf{sí} & no & no \\ \hline
+Cruce de dominios de reloj (CDC) & parcial & \textbf{no} & no & parcial
+  \\ \hline
+Equivalencia RTL/netlist & no & no & parcial & \textbf{sí} \\ \hline
+\textbf{Importancia} & Media & Crítica & Alta & Baja \\ \hline
+\end{tabularx}
+\end{table}
+
+Los puntos fuertes de cada técnica son:
+\begin{itemize}
+  \item El \textbf{lint} consiste en un \textbf{análisis estático} del código de
+    descripción de hardware para asegurar que cumple ciertas reglas,
+    generalmente las ``buenas prácticas'' de la industria~\cite{Keating2002}.
+    Reporta advertencias sobre las inferencias del sintetizador que suelen ser
+    problemáticas, porque su depuración puede ser muy compleja: anchos que no
+    coinciden e inferencias no deseadas, usualmente \emph{latches}. Los problemas de
+    \emph{clock domain crossing} (CDC) se revisan con un análisis estructural
+    del mismo tipo pero dedicado, que busca las señales que cruzan de dominio
+    sin sincronizador~\cite{Cummings2008}.
+  \item El \textbf{STA} (\emph{static timing analysis}) asegura que el sistema
+    \textbf{funcione a nivel temporal}, es decir, que valga la abstracción
+    sincrónica: que toda señal llegue a su registro dentro del período de
+    reloj~\cite{Bhasker2009}. Los caminos entre relojes asincrónicos se
+    declaran como excepciones y no se analizan; por eso no detecta problemas de
+    CDC.
+  \item El \textbf{\emph{golden model}} (``modelo dorado'') es un modelo de referencia,
+    escrito aparte y en un lenguaje de más alto nivel, contra el que se compara
+    la salida del RTL; asegura que el módulo \textbf{funciona a nivel de
+    transacciones}~\cite{Bergeron2003}. El \emph{coverage} da una noción de
+    cuánto del código o del espacio de señales se probó realmente.
+  \item La verificación \textbf{formal} es una \textbf{demostración
+    exhaustiva}, mediante métodos matemáticos, de que el sistema no puede
+    llegar a estados inválidos~\cite{Seligman2023}. Se aplica normalmente para
+    asegurar que no se presente un \textbf{\emph{deadlock}}, y en su variante de
+    equivalencia compara el RTL contra la netlist sintetizada.
+\end{itemize}
+
+\subsection{Exploración del Espacio de Entrada}
+\label{S:intro-hw-formal}
+
+Este análisis se realiza de forma exhaustiva mediante motores de demostración
+que prueban propiedades, y se llama comúnmente \textbf{análisis
+formal}~\cite{Seligman2023}. Se quieren dar las siguientes dos garantías:
+\begin{enumerate}
+  \item El sistema no llega a estados inválidos:
+  \begin{enumerate}
+    \item Se parte de la secuencia de \emph{reset} y se recorren todas las secuencias
+      de entrada válidas hasta una profundidad de $k$ ciclos (\emph{bounded
+      model checking})~\cite{Biere1999}.
+    \item Se demuestra que, desde cualquier estado válido y con una entrada
+      válida, el sistema permanece en un estado válido. Junto con el punto
+      anterior es una demostración por inducción, que vale para cualquier
+      cantidad de ciclos~\cite{Sheeran2000}.
+  \end{enumerate}
+  \item No se emiten transacciones inválidas durante la ejecución:
+  \begin{enumerate}
+    \item Se respeta la secuencia de cada transacción. Por ejemplo, si hubo
+      dos \emph{requests}, tiene que haber dos \emph{responses}, y ninguna
+      \emph{response} sin su \emph{request}.
+    \item Los datos siguen el modelo propuesto: lo que sale del módulo
+      coincide con lo que predice el \emph{golden model} para las mismas entradas.
+  \end{enumerate}
+\end{enumerate}
+
+% Bibliografía de este apéndice. Va al final del archivo, siempre.
+\bibliografiacapitulo
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: "template"
+%%% End:

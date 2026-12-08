@@ -2,16 +2,16 @@
 % Archivo apend6 por orden de creación; en template.tex va después de apend3.
 % Lo que en la nota está entre %% (FSM global del ring, detalles de
 % empaquetado) no se transcribe.
-\chapter{Detalles del osciloscopio}
+\chapter{Detalles del Osciloscopio}
 \label{C:ap-osc}
 
 % Figuras de este apéndice + las compartidas.
 \graphicspath{{figs/apendices/}{figs/comunes/}}
 
-\section{Versión básica}
+\section{Versión Básica}
 \label{S:ap-osc-basica}
 
-\subsection{FSM de la captura por BRAM}
+\subsection{Máquina de Estados de la Captura en Memoria de Bloque}
 \label{S:ap-osc-fsm-bram}
 
 \codigo{rp\_bram\_sm} no tiene una máquina de estados explícita: no hay registro
@@ -47,7 +47,7 @@ el diseño original de Red Pitaya y 13 en este proyecto.\label{t:ap-osc-senales-
   \textbf{Rol} & \textbf{La lee el PS} \\ \hline
 \codigo{adc\_we} & 1 & \textbf{escritura habilitada}; cuando cae, el \emph{buffer}
   queda \textbf{congelado} & estado & \codigo{ADC\_STATE[0]} \\ \hline
-\codigo{adc\_dly\_do} & 1 & estamos \textbf{dentro del \emph{post-trigger}} & estado &
+\codigo{adc\_dly\_do} & 1 & la captura está \textbf{dentro del \emph{post-trigger}} & estado &
   no \\ \hline
 \codigo{adc\_dly\_cnt} & 32 & cuenta regresiva del \emph{post-trigger}; se carga con
   \codigo{DLY} & \emph{datapath} & no \\ \hline
@@ -114,12 +114,12 @@ Sale con \codigo{arm} (a S1) o con \codigo{rst} (a S0). Con diezmado 1, cada
 \codigo{arm} la saca, pero el disparo ya se gastó: es la carrera entre el armado
 y el \emph{trigger}.
 
-\section{Regmap de la versión con anillo de eventos}
+\section{Mapa de Registros de la Versión con Anillo de Eventos}
 \label{S:ap-osc-regmap}
 
 En la Tabla~\ref{t:ap-osc-regmap} se presenta el mapa de registros del
 \codigo{event\_ring\_top}, con los desplazamientos respecto de la base del
-módulo. Todos los registros son de 32 bits y podemos identificar
+módulo. Todos los registros son de 32 bits y se identifican
 \textbf{cinco secciones}:
 \begin{enumerate}
   \item \textbf{Control y estado} (\codigo{0x00}--\codigo{0x04}).

@@ -1,0 +1,67 @@
+% Origen: sección "Registros de Integración" de
+% Secciones/PI - Implementacion TOP (Integracion).md (pasó del capítulo al
+% apéndice a pedido del usuario, 2026-12-08).
+\chapter{Detalles de la Integración del Sistema}
+\label{C:ap-top}
+
+% Figuras de este apéndice (siguen en figs/cap12) + las compartidas.
+\graphicspath{{figs/cap12/}{figs/apendices/}{figs/comunes/}}
+
+\begin{destacado}
+En este apéndice se presentan los registros del módulo \codigo{integration\_cfg},
+que complementan el Cap.~\ref{C:top}.
+\end{destacado}
+
+%==============================================================================
+\section{Registros de Integración}
+\label{S:top-registros}
+
+El \emph{slot} 6 lo ocupa \codigo{integration\_cfg}, un módulo propio que no existe en
+el proyecto de Red Pitaya. Su función es que el software \textbf{descubra} el
+sistema en lugar de suponerlo: qué \emph{bitstream} está cargado, qué módulos trae y en
+qué \emph{slot} vive cada uno. Hace falta porque el mapa no es el mismo en todos los
+\emph{bitstreams} del proyecto. Sus registros se agrupan en cuatro bloques
+(Tabla~\ref{t:top-registros}).
+
+\begin{table}[H]
+\centering
+\caption[Bloques de registros de \codigo{integration\_cfg}]{%
+Bloques de registros de \codigo{integration\_cfg} (base
+\codigo{0x4060\_0000}).\label{t:top-registros}}
+\small
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.2\textwidth}%
+  |>{\raggedright\arraybackslash}p{0.2\textwidth}%
+  |>{\raggedright\arraybackslash}X|}
+\hline \encabezado \textbf{Bloque} & \textbf{\emph{Offset}} & \textbf{Contenido}
+  \\ \hline
+Identificación & \codigo{0x000}--\codigo{0x018} & \codigo{MAGIC}
+  (\codigo{\textquotedbl INTG\textquotedbl}), versión y \emph{hash} de git del \emph{commit}
+  del que salió el \emph{bitstream} (160 bits) \\ \hline
+Descripción del sistema & \codigo{0x020}--\codigo{0x02C} & \codigo{MODULES}
+  (qué módulos hay), \codigo{SLOTS} (en qué \emph{slot} está cada uno) y
+  \codigo{CAPS\_*} (parámetros de síntesis: canales, anchos, tamaños de los
+  histogramas) \\ \hline
+Ruteo del \emph{datapath} & \codigo{0x030}--\codigo{0x03C} & \codigo{ROUTE\_OSC},
+  \codigo{ROUTE\_MTRG} y \codigo{ROUTE\_MCA}: nodo de cada consumidor
+  (\codigo{[1:0]}) y habilitación (\codigo{[8]}). \codigo{ROUTE\_RING} existe
+  pero no está conectado \\ \hline
+Control global & \codigo{0x040}--\codigo{0x044} & \codigo{run},
+  \codigo{clear} y \codigo{soft\_reset}, todavía sin consumidores; estado de
+  \codigo{pll\_locked} y \codigo{adc\_rstn} \\ \hline
+\end{tabularx}
+\end{table}
+
+Los registros de identificación y de descripción salen de parámetros de
+síntesis, así que no cuestan flip-flops: son constantes cableadas al
+multiplexor de lectura. El \emph{hash} de git lo inyecta el \emph{script} de construcción como
+parámetro, de modo que el \emph{bitstream} sabe de qué \emph{commit} salió sin que nadie lo
+anote. \codigo{libmca} lee estos registros para calcular la dirección de cada
+módulo (Sec.~\ref{S:sw-libmca}).
+
+% Bibliografía de este apéndice. Va al final del archivo, siempre.
+\bibliografiacapitulo
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: "template"
+%%% End:

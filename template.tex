@@ -87,27 +87,37 @@ A los hermanos que me dej\'{o} el IB.}
 
 % Podemos usar cualquiera de los dos comandos: \input o \include para incluir el texto
 % Los cap\'{\i}tulos de ejemplo de la template original quedaron en ejemplos/.
-\include{cap6}      % Tipos de usuario y aplicación
+\part{Introducción y Fundamentos}
+\label{P:intro}
+\include{cap6}      % Introducción
 \include{cap1}      % Analizador multicanal
 \include{cap2}      % Hardware empleado
+
+\part{Implementación en Hardware}
+\label{P:hw}
 \include{cap5}      % Conceptos de diseño de hardware
-\include{cap3}      % Implementación - Multitrigger (MT)
-\include{cap7}      % Implementación - Analizador Multicanal (MCA)
-\include{cap8}      % Implementación - Osciloscopio (OSC)
-\include{cap12}     % Implementación - Integración (TOP)
+\include{cap12}     % Integración del sistema (TOP), antes de los módulos
+\include{cap3}      % Implementación del multitrigger (MT)
+\include{cap7}      % Implementación del analizador multicanal (MCA)
+\include{cap8}      % Implementación del osciloscopio por eventos (OSC)
+
+\part{Resultados y Conclusiones}
+\label{P:resultados}
 \include{cap9}      % Resultados de mérito
 \include{cap11}     % Conclusiones y futuros pasos
 
 % Apéndices: mismo orden que los capítulos a los que complementan.
 \appendix
-\include{apend4}    % A: Capturas de la aplicación (cap. Tipos de usuario)
+\include{apend4}    % A: Guía de usuario y aplicación (cap. Introducción)
 \include{apend1}    % B: Complementos del analizador multicanal
 \include{apend2}    % C: Complementos del hardware empleado
-\include{apend3}    % D: Detalles del multitrigger
-\include{apend7}    % E: Detalles del MCA
-\include{apend6}    % F: Detalles del osciloscopio
-\include{cap10}     % G: Software (incluye lo que era apend5)
-\include{cap4}      % H: Verificación de normativa nacional e internacional
+\include{apend8}    % D: Complementos de conceptos de diseño de hardware
+\include{apend9}    % E: Detalles de la integración del sistema
+\include{apend3}    % F: Detalles del multitrigger
+\include{apend7}    % G: Detalles del MCA
+\include{apend6}    % H: Detalles del osciloscopio
+\include{cap10}     % I: Software (incluye lo que era apend5)
+\include{cap4}      % J: Verificación de normativa nacional e internacional
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%% Bibliograf\'{\i}a global %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Por default NO hay bibliograf\'{\i}a global: cada cap\'{\i}tulo imprime la suya al

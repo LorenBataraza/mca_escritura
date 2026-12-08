@@ -3,13 +3,13 @@
 % Lo que en la nota está entre %% (datapath del trapecio, funcionamiento interno
 % del conformado trapezoidal, criterio de separación, elección de parámetros)
 % no se transcribe.
-\chapter{Detalles del MCA}
+\chapter{Detalles del Analizador Multicanal}
 \label{C:ap-mca-detalles}
 
 % Figuras de este apéndice + las compartidas.
 \graphicspath{{figs/apendices/}{figs/comunes/}}
 
-\section{Detección de solape en HW}
+\section{Detección de Solape en Hardware}
 \label{S:ap-mca-solape}
 
 Las marcas de solape no miran la señal sino los disparos del MT: un pulso que el
@@ -55,7 +55,7 @@ así que un vecino que llega después del cierre no aparece; por eso los umbrale
 $\text{después}_f$ del banco no pueden superar a \codigo{gate\_long}, y el bit
 31 de \codigo{cfg\_n\_formas} avisa si alguno lo hace.
 
-\section{Modelos de tiempo muerto}
+\section{Modelos de Tiempo Muerto}
 \label{S:ap-mca-modelos}
 
 Los modelos de tiempo muerto (Sec.~\ref{S:mca-modelos-tiempo-muerto}) son una
@@ -101,7 +101,7 @@ correcciones:
 El disparo tiene su propio modelo, que depende de la fuente: la del MT se
 presenta en la Sec.~\ref{S:mt-relanzamiento}.
 
-\section{Contadores de ocupación de las ranuras}
+\section{Contadores de Ocupación de las Ranuras}
 \label{S:ap-mca-ocupacion}
 
 Además de los casilleros de la partición, el módulo cuenta la ocupación de las
@@ -121,10 +121,10 @@ ranuras con dos relojes más, que no forman parte de la partición:
     tenía una sola ranura.
 \end{itemize}
 
-\section{Primera versión del módulo (MCA1)}
+\section{Primera Versión del Analizador Multicanal}
 \label{S:ap-mca-mca1}
 
-La primera versión del módulo, a la que llamamos MCA1, medía un pulso a la vez y
+La primera versión del módulo, denominada MCA1, medía un pulso a la vez y
 no tenía banco de trapecios. Se presenta en la Fig.~\ref{f:ap-mca-mca1}, en el
 mismo estilo que la Fig.~\ref{f:implmca-panorama} para poder compararlas. Las
 diferencias con la versión actual son:
@@ -165,26 +165,26 @@ divisores calculen las \emph{features} de forma. No se dibujan la entrada ni el 
 de registros.\label{f:ap-mca-mca1}}
 \end{figure}
 
-\section{Elección de la cantidad de canales}
+\section{Elección de la Cantidad de Canales}
 \label{S:ap-mca-canales}
 
 Parecería natural determinar la cantidad de canales dada la resolución mínima
 del sistema, o sea, poner un bin por cada una de las palabras de cuantización
 que da el ADC. Esto claramente mantiene bajo el error de cuantización, pero este
-no es el término de error dominante en nuestro sistema.
+no es el término de error dominante en este sistema.
 
 La \textbf{resolución máxima} del sistema está dada por la cuantización del
-código de representación digital; según el modelo de la placa tenemos
-diferentes precisiones. Para la \textbf{Z10 tenemos 14 bits}, mientras que las
+código de representación digital; según el modelo de la placa, la
+precisión varía. Para la \textbf{Z10 es de 14 bits}, mientras que las
 placas especializadas en SDR (\emph{software defined radio}) presentan 16 bits.
-Sin embargo, la cantidad de canales tiene sentido una vez que analizamos la
-resolución efectiva, que \textbf{se fija por la SNR de la señal digitalizada}:
+Sin embargo, la cantidad de canales tiene sentido una vez que se analiza
+la resolución efectiva, que \textbf{se fija por la SNR de la señal digitalizada}:
 esta determina el poder resolutivo de las mediciones. Generalmente conviene ver
 la \textbf{resolución efectiva} del sistema y elegir una resolución que asegure
 que por \textbf{pico FWHM se tengan al menos 4} bines; esto se explica con la
 corrección de Sheppard en la Sec.~\ref{S:implmca-fisher-bineado}.
 
-Esto tiene sentido si hacemos el cálculo del presupuesto, que presenta el
+Esto tiene sentido si se hace el cálculo del presupuesto, que presenta el
 siguiente cálculo:
 \begin{equation}
   \text{Memoria necesaria [bytes]} = \underbrace{W_{bin}\,
@@ -193,10 +193,10 @@ siguiente cálculo:
   \label{e:ap-mca-memoria}
 \end{equation}
 Mientras que la memoria máxima está fija por el \textbf{recurso de memoria
-empleado por el sistema}; en la Sec.~\ref{S:ap-mca-presupuesto} analizamos los recursos
+empleado por el sistema}; en la Sec.~\ref{S:ap-mca-presupuesto} se analizan los recursos
 presentes.
 
-\subsection{Presupuesto de memoria por canal}
+\subsection{Presupuesto de Memoria por Canal}
 \label{S:ap-mca-presupuesto}
 
 Los recursos lógicos de memoria en la PL son ambos \textbf{volátiles}. En la
@@ -224,7 +224,7 @@ distribuida o como HIP.
 \centering
 \caption[Recursos lógicos de la PL en los Zynq de Red Pitaya]{%
 Recursos lógicos de la PL en los dos Zynq de la familia Red Pitaya: el XC7Z010,
-de la placa que usamos, y el XC7Z020, de las variantes más grandes. La columna
+de la placa utilizada, y el XC7Z020, de las variantes más grandes. La columna
 $\times$ es la razón entre los dos.\label{t:ap-mca-recursos}}
 \begin{tabular}{|l|r|r|r|}
 \hline \encabezado \textbf{Recurso de la PL} & \textbf{XC7Z010} &
@@ -235,7 +235,7 @@ Block RAM (RAMB36) & 60 (2,1~Mb) & 140 (4,9~Mb) & 2,3 \\ \hline
 \end{tabular}
 \end{table}
 
-Como consideración fundamental del diseño tomamos \textbf{anchos de contadores
+Como consideración fundamental del diseño se tomaron \textbf{anchos de contadores
 de 32 bits}. Esto significa que con una \textbf{tasa de medición de 100~kcps}
 concentrados en un pico, \textbf{saturar un bin lleva $\sim$12 horas}. Esta
 decisión se justifica porque la alineación en potencias de dos es extremadamente
@@ -249,12 +249,12 @@ la complejidad del \emph{buffering} y de la transferencia mediante el protocolo 
 la RAM, pero estas metodologías permiten \emph{throughputs} suficientes para tasas
 altas.
 
-\section{Poder resolutivo de Fisher en la elección del bineado}
+\section{Poder Resolutivo de Fisher en la Elección del Bineado}
 \label{S:implmca-fisher-bineado}
 
-Aumentar la cantidad de bines nos permite discriminar con mejor precisión; este
+Aumentar la cantidad de bines permite discriminar con mejor precisión; este
 aumento de la precisión está acotado por el código digital empleado, si
-consideramos
+se considera
 \begin{equation}
   \sigma_{ef}^2 = \sigma^2 + \Delta^2/12
   \label{e:ap-mca-sheppard}
@@ -279,12 +279,12 @@ $\sigma$ inflado & \qty{20.9}{\percent} & \qty{5.6}{\percent} &
 De forma que se suelen pedir al menos 4 canales por FWHM, para no aumentar
 $\sigma_{ef}$ en mucho más de un \qty{1}{\percent}.
 
-\section{Mapa de registros}
+\section{Mapa de Registros}
 \label{S:ap-mca-mapa}
 
 En la Tabla~\ref{t:ap-mca-regmap} se presenta el mapa de registros de
 \codigo{mca\_top}, con los desplazamientos respecto de la base del módulo. Todos
-los registros son de 32 bits y podemos identificar siete secciones:
+los registros son de 32 bits y se identifican siete secciones:
 \begin{enumerate}
   \item \textbf{Identificación, control y estado}
     (\codigo{0x000}--\codigo{0x010}, \codigo{0x0A8}).

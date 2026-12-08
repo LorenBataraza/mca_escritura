@@ -1,6 +1,6 @@
 % Origen: Secciones/PI - Implementacion OSC.md
 % El "Apéndice" de la nota va en apend6.tex (Detalles del osciloscopio).
-\chapter{Implementación -- Osciloscopio (OSC)}
+\chapter{Implementación del Osciloscopio por Eventos}
 \label{C:osc}
 
 % Figuras de ESTE capítulo + las compartidas. Siempre al principio del archivo.
@@ -14,10 +14,37 @@ método de utilización de este módulo desde el PS, y (3) una mejora implementa
 en el mecanismo de transferencia y su método de utilización desde el PS. Las
 figuras de mérito y comparaciones con el sistema original se presentan en la
 Sec.~\ref{S:res-throughput-osc}.
+La máquina de estados de la versión básica y el mapa de registros de la versión con anillo de eventos se presentan en el Apéndice~\ref{C:ap-osc}.
 \end{destacado}
 
 %==============================================================================
-\section{Función del osciloscopio}
+\section{Punto de Partida y Evolución}
+\label{S:osc-punto-partida}
+
+El osciloscopio de Red Pitaya tiene dos caminos de
+datos. En el primero, la traza queda en una BRAM y el PS la lee de a una
+muestra por transacción del bus; desde Python, el ciclo de armar, esperar y
+leer tarda \qty{252,7}{\micro\second}, y durante ese lapso no se captura nada.
+En el segundo (\emph{deep memory}), las muestras van directo a la DDR, pero el
+módulo se detiene hasta que el PS lee dónde quedó el disparo. En los dos casos
+el osciloscopio se comporta como una cola de un solo lugar.
+
+El primer cambio fue estructural: la cadena de disparo pasó
+al multitrigger y se agregaron los selectores de nodo de la cadena de
+acondicionamiento (Sec.~\ref{S:osc-cambios}). Al intentar guardar trazas de
+forma continua, el flujo de datos quedó acotado por esa cola de un lugar: con
+ventanas de 32 muestras, desde Python se registraban unos \num{4400} eventos
+por segundo. La observación que destrabó el problema fue que un evento nuevo no
+necesita poder sobreescribir todo el \emph{buffer}: alcanza con darle a cada
+evento un casillero propio en la DDR, con una cabecera y una marca de escritura
+completa, y que el PS devuelva los casilleros a medida que los lee. Con ese
+anillo de eventos y su lector en C, la PL sigue capturando mientras el PS lee,
+y el sistema alcanza \num{439000} eventos por segundo con ventanas de 32
+muestras, unas 100 veces más que el camino original
+(Sec.~\ref{S:res-throughput-osc}).
+
+%==============================================================================
+\section{Función del Osciloscopio}
 \label{S:osc-funcion}
 
 Su nombre deriva de su funcionamiento principal, que es exactamente igual al de
@@ -37,11 +64,11 @@ Otros puntos importantes de funcionalidad consisten en:
     (desde 1 hasta 65536).
   \item Disparo por una señal de evento (\emph{trigger}).
 \end{itemize}
-Como tenemos toda la información del pulso, no consideramos necesario realizar
+Como se tiene toda la información del pulso, no se consideró necesario realizar
 un procesamiento en HW de seguimiento de línea de base o compensación de la
 misma.
 
-\subsection{Caminos de datos}
+\subsection{Caminos de Datos}
 \label{S:osc-caminos}
 
 La versión original del osciloscopio proveniente de Red Pitaya implementa
@@ -52,24 +79,23 @@ primera interactúa con AXI\_GP0 mediante el bus interno del sistema
 AXI\_HP0 y AXI\_HP1 (mediante dos \emph{bridges}, ver la
 Sec.~\ref{S:top-vista-general}). Esta interfaz utiliza un esquema de volcado de
 datos del tipo \emph{fire and forget} hacia una región de memoria DDR; el
-problema de este esquema es que no nos dice nada de la segmentación de los
+problema de este esquema es que no dice nada de la segmentación de los
 eventos ni de la consistencia en la lectura de los datos. Estos detalles se
 presentan en la Sec.~\ref{S:osc-anillo-eventos}.
 
 El bus \emph{custom}, en cambio, utiliza un \emph{handshake} completo para leer/escribir
 secciones de 32 bits (ver la Sec.~\ref{S:intro-hw-bus-custom}). En la
-Sec.~\ref{S:osc-flujo-basico} presentamos los detalles de utilización de esta
+Sec.~\ref{S:osc-flujo-basico} se presentan los detalles de utilización de esta
 modalidad.
 
-\subsection{Vista general del osciloscopio base}
+\subsection{Vista General del Osciloscopio Base}
 \label{S:osc-vista-general}
 
 Un esquema del funcionamiento del mismo se encuentra en la
-Fig.~\ref{f:osc-panorama-pitaya}. Vemos dos regiones: \textbf{una sección
+Fig.~\ref{f:osc-panorama-pitaya}. Se ven dos regiones: \textbf{una sección
 compartida} por todos los canales, representada por bloques en gris, y
-\textbf{una cadena de adquisición por \emph{stream} de datos}. A esta última sección la
-subdividimos en otras 4; si hacemos una descripción breve individual por módulo
-obtenemos:
+\textbf{una cadena de adquisición por \emph{stream} de datos}. Esta última sección se subdivide
+en otras 4; una descripción breve de cada módulo es la siguiente:
 \begin{itemize}
   \item \textbf{Cadena de acondicionamiento} (bloques azul claro):
   \begin{itemize}
@@ -83,8 +109,8 @@ obtenemos:
       Sec.~\ref{S:hw-calibracion}.
     \item \codigo{rp\_decim}: reduce la tasa de muestreo por un factor de 1 a
       65536, quedándose con una muestra de cada N o promediándolas
-      (\codigo{AVG\_EN}). Llamamos a la unidad de tiempo reducida \emph{tick} y
-      no \emph{clock}, para no confundirnos con el reloj del sistema.
+      (\codigo{AVG\_EN}). Se llama a la unidad de tiempo reducida \emph{tick} y
+      no \emph{clock}, para no confundirla con el reloj del sistema.
     \item \codigo{rp\_delay}: como la salida del \emph{trigger} está desfasada de los
       datos, este módulo lo compensa: 1 ciclo para los \emph{triggers} por nivel de
       los canales y 2 para el externo y el del ASG.
@@ -127,7 +153,7 @@ captura de datos y manejo de transacciones por bus \emph{custom} (verde) y camin
 datos por HP (\codigo{rp\_axi\_sm} en naranja claro).\label{f:osc-panorama-pitaya}}
 \end{figure}
 
-Si desarrollamos los \textbf{bloques compartidos}, encontramos los
+Si se desarrollan los \textbf{bloques compartidos}, se encuentran los
 dos siguientes:
 \begin{itemize}
   \item \codigo{rp\_ext\_trig}: es un \emph{debouncer} de longitud configurable
@@ -137,14 +163,14 @@ dos siguientes:
     y de la BRAM.
 \end{itemize}
 
-\subsection{Flujo de funcionamiento básico}
+\subsection{Flujo de Funcionamiento Básico}
 \label{S:osc-flujo-basico}
 
 El proyecto base de Red Pitaya ya contaba con un módulo capaz de implementar una
 versión básica de esta funcionalidad mediante el bus \emph{custom}. En la
 Fig.~\ref{f:osc-secuencia-basica} se presentan los pasos para realizar una
-captura: primeramente tenemos que realizar todas las configuraciones
-necesarias, mientras que por traza capturada tenemos que seguir los siguientes
+captura: primeramente hay que realizar todas las configuraciones
+necesarias, mientras que por traza capturada hay que seguir los siguientes
 pasos:
 \begin{enumerate}
   \item \textbf{Armado} (\emph{arm}): es mandar el comando de armado
@@ -152,7 +178,7 @@ pasos:
     módulo que terminó de trabajar con su \emph{buffer} interno y que es capaz de
     sobreescribirlo.
   \item \textbf{Chequeo de finalización de captura} (congelamiento): se lee la
-    variable \codigo{ADC\_STATE} hasta que la vemos en alto. Representa que el
+    variable \codigo{ADC\_STATE} hasta que está en alto. Representa que el
     módulo terminó de adquirir la traza deseada y se encuentra disponible para
     leer.
   \item \textbf{Lectura}: el \emph{buffer} interno se encuentra congelado; en este
@@ -175,11 +201,11 @@ continuo): con \codigo{keep=1} el \emph{buffer} nunca se congela, y después de 
 \emph{post-trigger} la escritura sigue y la FSM queda esperando el próximo \emph{trigger}. Se
 detiene escribiendo \codigo{keep=0} y esperando que el sistema se congele.
 
-Para que no tengamos sobreescritura del \emph{buffer}, tenemos que estar seguros de que
-no tenemos \emph{triggers} mientras realizamos la lectura. Esto puede ser el caso si
-nosotros lanzamos el \emph{trigger} de forma externa o por SW. En el caso de no tener
+Para que no haya sobreescritura del \emph{buffer}, hay que asegurarse de que no
+lleguen \emph{triggers} mientras se realiza la lectura. Esto puede ser el caso si
+el usuario lanza el \emph{trigger} de forma externa o por SW. En el caso de no tener
 control sobre el \emph{trigger}, el modo \codigo{keep} no es deseable, debido a que
-podemos tener \emph{tearing}: bajo este efecto, una lectura del \emph{buffer} puede
+puede ocurrir \emph{tearing}: bajo este efecto, una lectura del \emph{buffer} puede
 resultar de una cantidad arbitraria de capturas.
 
 En la Fig.~\ref{f:osc-secuencia-basica} las flechas PS$\rightarrow$PL son
@@ -197,13 +223,13 @@ lapso no quedan registrados en ningún contador. La
 Sec.~\ref{S:osc-anillo-eventos} presenta cómo se elimina esa espera.
 
 %==============================================================================
-\section{Cambios realizados en la versión básica del proyecto}
+\section{Cambios Realizados en la Versión Básica del Proyecto}
 \label{S:osc-cambios}
 
-Las diferencias principales fueron dos. Primeramente, \textbf{aislamos la cadena
-de acondicionamiento y exportamos la cadena de \emph{triggering}} a su propio módulo
+Las diferencias principales fueron dos. Primeramente, \textbf{se aisló la
+cadena de acondicionamiento y se exportó la cadena de \emph{triggering}} a su propio módulo
 \textbf{multitrigger}, explicado en el Cap.~\ref{C:multitrigger}. Por otro lado,
-volcamos como salidas los pasos intermedios del DSP mediante la utilización de
+se volcaron como salidas los pasos intermedios del DSP mediante la utilización de
 tres seleccionadores llamados \textbf{mca}, \textbf{mtrg} y \textbf{osc}; estos
 últimos pueden verse en la Fig.~\ref{f:osc-panorama-scope-mt} representados en
 gris. En la Sec.~\ref{S:top-datapath} se presentan estas decisiones en más
@@ -221,7 +247,7 @@ captura de todos los canales, y todo corre en
 \end{figure}
 
 %==============================================================================
-\section{Versión anillo de eventos}
+\section{Versión Anillo de Eventos}
 \label{S:osc-anillo-eventos}
 
 El osciloscopio original de Red Pitaya cuenta con un camino de datos paralelo,
@@ -245,8 +271,8 @@ y re-arma: se comporta como un \emph{buffer} de $K = 1$. Es un esquema, no una
 medición.\label{f:osc-deep-memory}}
 \end{figure}
 
-Esto parecería deseable, porque contamos con una región de memoria que puede
-contener hasta $K$ eventos dentro de la misma, acercándonos a los requerimientos
+Esto parecería deseable, porque se cuenta con una región de memoria que puede
+contener hasta $K$ eventos dentro de la misma, lo que acerca el sistema a los requerimientos
 de un sistema insensible a la latencia presentado en la
 Sec.~\ref{S:intro-hw-latencia}. La gran diferencia entre este sistema y el
 presentado es que el lector puede congelar el sistema aun teniendo toda la
@@ -254,10 +280,10 @@ memoria libre dentro del mismo. Este hecho hace que se comporte como uno con
 $K=1$, debido a que la razón de existencia de este módulo es independizar ambos
 extremos de la cola (o que queden únicamente asociados por la capacidad máxima
 de la cola). Aun así, este sistema presenta mejoras con respecto al previo: no
-tenemos que realizar un acceso palabra a palabra (32 bits) de la traza del
-osciloscopio, así que reducimos el tiempo muerto por la transferencia de los
+hay que realizar un acceso palabra a palabra (32 bits) de la traza del
+osciloscopio, así que se reduce el tiempo muerto por la transferencia de los
 datos. Este tiempo es lineal con el largo de la transferencia, así que puede
-ser muy útil si queremos obtener trazas considerablemente largas.
+ser muy útil si se quieren obtener trazas considerablemente largas.
 
 Este bloqueo se debe a que la presencia de un nuevo evento puede reescribir
 cualquiera de los valores previos; esto \textbf{es considerar que la totalidad
@@ -265,9 +291,9 @@ del resto del \emph{buffer} no se puede sobreescribir}, y no es necesariamente v
 Cada evento puede tomar una región de memoria dedicada en el \emph{buffer}, de largo y
 posición fija en DDR; esta región tiene en cuenta la segmentación del pulso en
 hardware. La comparación entre el \emph{buffer} segmentado y el original se presenta en
-la Fig.~\ref{f:osc-ring-vs-buffer}. A cada región para un pulso la llamamos
+la Fig.~\ref{f:osc-ring-vs-buffer}. A cada región para un pulso se la llama
 casillero (\emph{slot}), y \textbf{contiene las variables de control que antes
-transferíamos por GP0}. En la Fig.~\ref{f:osc-ring-vs-buffer}(b) se presenta su
+se transferían por GP0}. En la Fig.~\ref{f:osc-ring-vs-buffer}(b) se presenta su
 estructura interna, que consiste en las regiones:
 \begin{itemize}
   \item \textbf{\emph{Header}} (cabecera): contiene los valores de \emph{metadata} del
@@ -292,13 +318,13 @@ ocupa un \emph{slot} de largo fijo, con cabecera, muestras, relleno y el \emph{f
 \codigo{SLOT\_BASE + (seq mod N)$\cdot$SLOT\_SZ}.\label{f:osc-ring-vs-buffer}}
 \end{figure}
 
-Esta implementación libera ancho de banda en el canal (no estamos transfiriendo)
-y, mucho más importante, podemos subdividir la lectura del mismo en hasta la
-cantidad de \emph{slots} que deseemos. Este esquema de comunicaciones se suele
+Esta implementación libera ancho de banda en el canal (no se transfieren datos)
+y, mucho más importante, puede subdividirse su lectura en hasta la cantidad de
+\emph{slots} que se desee. Este esquema de comunicaciones se suele
 describir como \emph{descriptor ring}~\cite{Virtio12,Corbet2005}. A
-continuación describimos cómo funciona la sección de control, vista desde el PS.
+continuación se describe cómo funciona la sección de control, vista desde el PS.
 
-\subsection{Funcionamiento del \emph{footer}}
+\subsection{Funcionamiento del \emph{Footer}}
 \label{S:osc-footer}
 
 Es una \textbf{marca de \emph{commit} al final del \emph{slot}}: si no tiene el valor
@@ -310,13 +336,13 @@ cabecera y las muestras ya están en la DDR. El PS tampoco tiene que confirmar
 cada evento: devuelve \textbf{créditos} publicando \codigo{RD\_SLOT} una vez por
 lote, y la PL escribe de forma ininterrumpida mientras le queden créditos.
 
-\subsection{Metodología de utilización del anillo}
+\subsection{Metodología de Utilización del Anillo}
 \label{S:osc-uso-anillo}
 
 En la Fig.~\ref{f:osc-secuencia-ring} se presentan las transacciones. Se habla
 de lote porque se aprovecha que los elementos ya están en DDR para agruparlos en
 regiones contiguas y así realizar movimientos de datos más eficientes. Para que
-esto funcione de forma correcta tenemos que configurar los parámetros de la
+esto funcione de forma correcta hay que configurar los parámetros de la
 región de memoria; estos sólo se latchean con la adquisición parada, y
 escribirlos corriendo se ignora y levanta la \emph{flag} \codigo{err\_cfg}. Incluyen:
 \begin{enumerate}
@@ -343,7 +369,7 @@ relee (\codigo{N\_SLOTS}, \codigo{err\_cfg} y \codigo{WR\_SLOT = 0}) y recién
 entonces activa el módulo con \codigo{CTRL.run} (ver la
 Fig.~\ref{f:osc-fsm-ring}).
 
-Por simplicidad, asociamos un único hilo de ejecución dentro del PS para este
+Por simplicidad, se asocia un único hilo de ejecución dentro del PS para este
 módulo. El código del Apéndice~\ref{C:sw} realiza lo siguiente:
 \begin{enumerate}
   \item Lee \codigo{WR\_SLOT} por GP0 una vez por lote de eventos, para saber
@@ -365,7 +391,7 @@ se detiene.
 \begin{figure}[H]
 \centering\includegraphics{cap8_secuencia_ring}
 \caption[Flujo de utilización del anillo de eventos]{%
-Flujo de utilización del anillo de eventos. Tenemos tres fases: (1)
+Flujo de utilización del anillo de eventos. Tiene tres fases: (1)
 inicialización, (2) arranque y (3) lectura por lote, con el \emph{commit} dado por el
 \emph{footer} (\codigo{seq}) y el \emph{acknowledge} por la escritura de
 \codigo{RD\_SLOT}.\label{f:osc-secuencia-ring}}
@@ -378,10 +404,10 @@ con uno que no está. Con \codigo{WR\_SLOT}, una sola lectura por bloque
 ($\sim$\qty{2.3}{\micro\second}, repartidos entre todos los eventos del bloque)
 dice cuántos pedir, y el \emph{commit} lo sigue dando el \emph{footer}.
 
-En la Sec.~\ref{S:osc-panorama-anillo} mostramos la vista general del módulo que implementa la
+En la Sec.~\ref{S:osc-panorama-anillo} se muestra la vista general del módulo que implementa la
 comunicación mediante el anillo.
 
-\subsection{Panorama del módulo del anillo}
+\subsection{Panorama del Módulo del Anillo}
 \label{S:osc-panorama-anillo}
 
 El anillo reemplaza al camino a DDR original: \codigo{rp\_axi\_sm} queda
@@ -404,7 +430,7 @@ lado del \emph{scope}, con estas mismas conexiones.\label{f:osc-panorama-scope-r
 \end{figure}
 
 %==============================================================================
-\section{Funcionamiento del módulo de \emph{ring} de eventos}
+\section{Funcionamiento del Módulo de \emph{Ring} de Eventos}
 \label{S:osc-ring-funcionamiento}
 
 En la Fig.~\ref{f:osc-freno-descarte} se puede ver la cadena principal del
@@ -437,13 +463,13 @@ captura descarta, porque el \emph{trigger} y las muestras le llegan sin
 filas de la Tabla~\ref{t:osc-freno-descarte}.\label{f:osc-freno-descarte}}
 \end{figure}
 
-Como explicamos en la Sec.~\ref{S:intro-hw-back-pressure}, la cantidad de
+Como se explicó en la Sec.~\ref{S:intro-hw-back-pressure}, la cantidad de
 eventos perdidos en toda la cadena es igual a la \textbf{suma de eventos
-perdidos en cada una de las etapas individuales}, si lo expandimos al sistema
-actual.
+perdidos en cada una de las etapas individuales}, si se lo extiende al
+sistema actual.
 
-Si analizamos la composición interna del módulo, además de la cadena principal
-(en naranja claro) identificamos las siguientes cinco secciones de lógica
+Si se analiza la composición interna del módulo, además de la cadena
+principal (en naranja claro) se identifican las siguientes cinco secciones de lógica
 propias del \emph{top}:
 \begin{itemize}
   \item \textbf{Submódulo de configuración}: sección compartida explicada en la
@@ -477,7 +503,7 @@ PS no lee ningún registro por evento: lee \codigo{WR\_SLOT} y publica
 directo.\label{f:osc-panorama-ring-top}}
 \end{figure}
 
-Nos quedó por explicar el \textbf{manejo de la FSM}: en la
+Queda por explicar el \textbf{manejo de la FSM}: en la
 Fig.~\ref{f:osc-fsm-ring} se puede observar una FSM global de tres estados
 (\codigo{STOPPED}, \codigo{RUNNING}, \codigo{DRAINING}). En \codigo{STOPPED} se
 vacían el \emph{stage}, el escritor y el \codigo{axi\_wr\_fifo}, y se ponen en cero
@@ -500,10 +526,10 @@ lleno, no termina hasta que el PS devuelve créditos o escribe
 \emph{slot}.\label{f:osc-fsm-ring}}
 \end{figure}
 
-\subsection{Cálculo de tiempo muerto y contadores presentes}
+\subsection{Cálculo de Tiempo Muerto y Contadores Presentes}
 \label{S:osc-tiempo-muerto}
 
-Recordemos que el tiempo muerto es el tiempo durante el cual el sistema no puede
+Cabe recordar que el tiempo muerto es el tiempo durante el cual el sistema no puede
 aceptar un evento nuevo; los eventos que llegan en ese lapso se pierden. En la
 Fig.~\ref{f:osc-freno-descarte} se presentan todas las etapas principales del
 anillo de eventos implementado. Todas las etapas cuentan con una conexión
@@ -515,8 +541,8 @@ tiene conexión directa con la interfaz AXI, el \codigo{axi\_wr\_fifo}, sino la
 penúltima, \codigo{event\_slot\_writer}. Esto se debe a que
 \codigo{axi\_wr\_fifo} es un paquetizador: no tiene en cuenta el mecanismo de
 transferencia de datos implícito en el módulo (la versión expandida que
-referenciamos al final de la Sec.~\ref{S:intro-hw-transferencia}). Si
-describimos en más detalle todos estos pasos, nos vamos a encontrar con la
+se referencia al final de la Sec.~\ref{S:intro-hw-transferencia}). Al
+describir en más detalle todos estos pasos, se obtiene la
 información presentada en la Tabla~\ref{t:osc-freno-descarte}.
 
 \begin{table}[H]
@@ -543,11 +569,10 @@ y 4 \textbf{descartan} el evento entero en la captura y lo cuentan en
 \end{table}
 
 %==============================================================================
-\section{Detalles de submódulos}
+\section{Detalles de Submódulos}
 \label{S:osc-submodulos}
 
-\subsection{Módulo de captura de ventana:
-\texorpdfstring{\texttt{event\_window\_capture}}{event\_window\_capture}}
+\subsection{Módulo de Captura de Ventana: \texorpdfstring{\texttt{event\_window\_capture}}{event\_window\_capture}}
 \label{S:osc-window-capture}
 
 Reemplaza el rol de \codigo{rp\_bram\_sm}. Este módulo es común a todos los
@@ -563,7 +588,7 @@ ventana de muestras como un AXI-Stream}; la misma incluye \codigo{pre} antes y
     \emph{trigger}, antes de emitir el \emph{start of frame} (SOF).
 \end{itemize}
 
-Tenemos una segmentación de las ventanas de captura mediante la utilización de
+Hay una segmentación de las ventanas de captura mediante la utilización de
 símbolos que representan el inicio de una ventana, llamado \emph{start of frame}
 (SOF), y el final de la ventana, llamado \emph{end of frame} (EOF). La FSM del
 sistema se presenta en la Fig.~\ref{f:osc-fsm-window}; lo más importante es que
@@ -610,7 +635,7 @@ lugar disponible y se mira únicamente en el ciclo de \emph{trigger}:
     $(\text{pre}+\text{post})\cdot N_\text{CH} + 2$ ciclos después del \emph{trigger}
     aceptado, así que dos \emph{triggers} sólo se aceptan si están separados al menos
     $2S+3$ ciclos (con $S$ = \codigo{pre+post} y $N_\text{CH}=2$), que es la
-    ventana ciega que medimos en placa. Esto vale sin diezmado (\codigo{dv} en
+    ventana ciega que se midió en placa. Esto vale sin diezmado (\codigo{dv} en
     todos los ciclos); con diezmado $D$ el post llega a una muestra cada $D$
     ciclos y la ventana dura aproximadamente $\text{post}\cdot D$ ciclos más el
     pre.
@@ -628,7 +653,7 @@ anillo en \codigo{RUNNING} todo flanco queda contado:
 \codigo{EV\_CNT + DROP\_BUSY + DROP\_FULL} = \emph{triggers}.\label{f:osc-fsm-window}}
 \end{figure}
 
-En la Fig.~\ref{f:osc-panorama-window} podemos identificar:
+En la Fig.~\ref{f:osc-panorama-window} se identifican:
 \begin{enumerate}
   \item \textbf{Flanco y decisión} (amarillo):
   \begin{enumerate}
@@ -643,15 +668,15 @@ En la Fig.~\ref{f:osc-panorama-window} podemos identificar:
       entero).
     \item Un \codigo{trig\_edge} con \codigo{busy} da \codigo{drop\_busy}.
   \end{enumerate}
-  \item \textbf{Metadatos} (gris, arriba a la derecha): cuando tenemos
-    \codigo{acepta} en alto carga tres registros:
+  \item \textbf{Metadatos} (gris, arriba a la derecha): cuando \codigo{acepta}
+    está en alto carga tres registros:
     \codigo{m\_ts $\leftarrow$ ts\_i}, \codigo{m\_snap $\leftarrow$ snapshot\_i}
     y \codigo{m\_nsamp $\leftarrow$ pre\_i + post\_i}, el largo por canal.
   \item \textbf{FSM de ventana} (gris, en el centro): es la de la
     Fig.~\ref{f:osc-fsm-window}.
   \item \textbf{Manejo de punteros y el \emph{pre-buffer}} (azul):
   \begin{enumerate}
-    \item Tenemos una extensión de signo previa de 14 a 16 bits por canal (la
+    \item Hay una extensión de signo previa de 14 a 16 bits por canal (la
       palabra de los dos canales pasa de 28 a 32 bits).
     \item Se escribe \codigo{pre\_buf[wr\_ptr]} en cada ciclo con
       \codigo{run\_i} y \codigo{dv\_i} en 1.
@@ -719,8 +744,8 @@ La FSM de la ventana es muy parecida a la presentada en la
 Fig.~\ref{f:ap-osc-fsm-bram}, debido a que tiene el mismo objetivo: segmentar
 con un \emph{trigger} en la entrada un evento dado. Las diferencias ahora son:
 \begin{enumerate}
-  \item No tenemos un estado de ``armado'', sino que ese bit de información
-    (armado/desarmado), que representaba si podíamos sobreescribir el \emph{buffer}
+  \item No hay un estado de ``armado'', sino que ese bit de información
+    (armado/desarmado), que representaba si se podía sobreescribir el \emph{buffer}
     interno de los datos, se presenta como entrada del módulo en la señal
     \codigo{m\_accept\_i}: hay lugar aguas abajo para la ventana entera. La
     entrada \codigo{accept\_trig\_i} es otra cosa: la da la FSM global y vale 1
@@ -730,8 +755,7 @@ con un \emph{trigger} en la entrada un evento dado. Las diferencias ahora son:
     intervención del PS.
 \end{enumerate}
 
-\subsection{\emph{Buffer} elástico:
-\texorpdfstring{\texttt{event\_stage\_fifo}}{event\_stage\_fifo}}
+\subsection{\emph{Buffer} Elástico: \texorpdfstring{\texttt{event\_stage\_fifo}}{event\_stage\_fifo}}
 \label{S:osc-stage-fifo}
 
 Este \emph{buffer} elástico se denomina \emph{stage} porque no guarda únicamente las
@@ -751,8 +775,8 @@ incluye:
     punteros \codigo{wr\_ptr}/\codigo{rd\_ptr} y nivel \codigo{lvl}; cuenta
     cada muestra que entra y sale. La salida está registrada en
     \codigo{dout\_r}, así que la muestra vale un ciclo después del \emph{pop}.
-  \item \textbf{Criterio de aceptación}: requerimos espacio en ambas colas. Con
-    \codigo{free \textgreater= win\_len\_i} comprobamos que tenemos el
+  \item \textbf{Criterio de aceptación}: se requiere espacio en ambas colas. Con
+    \codigo{free \textgreater= win\_len\_i} se comprueba que haya
     suficiente espacio en \codigo{mem}, mientras que \codigo{meta\_full} indica
     si la cola de metadatos puede almacenar otro evento, contando el que está a
     medio entrar.
@@ -770,8 +794,7 @@ $\lnot$meta\_full}. Con ventanas de 1024 muestras entran dos eventos, no
 cuatro.\label{f:osc-panorama-stage}}
 \end{figure}
 
-\subsection{Módulo de escritura:
-\texorpdfstring{\texttt{event\_slot\_writer}}{event\_slot\_writer}}
+\subsection{Módulo de Escritura: \texorpdfstring{\texttt{event\_slot\_writer}}{event\_slot\_writer}}
 \label{S:osc-slot-writer}
 
 Este módulo serializa un evento a un \emph{slot} del anillo en DDR. Tiene como salida
@@ -816,7 +839,7 @@ con \codigo{wr\_rdy\_i}, con el \emph{handshake} \codigo{valid}/\codigo{ready} d
 AXI~\citecap{AMBAAXI}{A3}.
 
 En la Fig.~\ref{f:osc-panorama-writer} se presenta un diagrama general del
-módulo. Por simplicidad no expandimos sus bloques, que tienen las siguientes
+módulo. Por simplicidad no se expanden sus bloques, que tienen las siguientes
 funciones:
 \begin{itemize}
   \item \textbf{Cabecera} (naranja): \codigo{ts}, \codigo{snapshot} y

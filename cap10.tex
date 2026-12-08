@@ -9,36 +9,36 @@
 
 \begin{destacado}
 En este apéndice se desarrolla el software que corre en el procesador de la
-placa y en la PC. (1) Partimos de la diferenciación primordial entre el espacio
+placa y en la PC. (1) Se parte de la diferenciación primordial entre el espacio
 del \emph{kernel} y el espacio de usuario, y de la elección del sistema operativo: como
-los requerimientos de latencia quedaron en la PL, usamos el Linux de la
-distribución de Red Pitaya, y todo nuestro software corre en el espacio de
+los requerimientos de latencia quedaron en la PL, se usó el Linux de
+la distribución de Red Pitaya, y todo el software corre en el espacio de
 usuario, sobre \ruta{/dev/mem}, evitando los modos de falla del bus. (2)
-Presentamos la API en seis capas, desde el mapeo crudo de la memoria hasta las
+Se presenta la API en seis capas, desde el mapeo crudo de la memoria hasta las
 aplicaciones, y su núcleo en C, \codigo{libmca}, con un \emph{handle} por cada bloque
-de la PL y un \emph{binding} a Python. (3) Describimos cómo se guardan las adquisiciones:
+de la PL y un \emph{binding} a Python. (3) Se describe cómo se guardan las adquisiciones:
 los espectros del MCA en \ruta{.csv}, N42.42 o \ruta{.npz}, y las trazas del
 osciloscopio en archivos de un \emph{batch} cada uno, que la sesión de captura escribe
 con dos hilos, un lector y un escritor, que se pasan un \emph{pool} de \emph{batches}. (4)
-Presentamos el protocolo de red entre la placa y la PC, y el modo de exportación
+Se presenta el protocolo de red entre la placa y la PC, y el modo de exportación
 del \emph{ring}, en el que la placa manda los eventos por TCP y la PC arma los
-archivos. (5) Por último, medimos el costo de las llamadas a \codigo{libmca} y
+archivos. (5) Por último, se mide el costo de las llamadas a \codigo{libmca} y
 la escritura persistente de trazas: por red pasan entre 2,2 y 3,5 veces más
 eventos que a la SD de la placa.
 \end{destacado}
 
 %==============================================================================
-\section{Capas de software}
+\section{Capas de Software}
 \label{S:sw-capas}
 
-Nuestro sistema cuenta con múltiples capas de SW; mientras más capas tenemos,
-generalmente tenemos más acceso a abstracciones que vuelven el desarrollo más
+El sistema cuenta con múltiples capas de SW; mientras más capas hay,
+generalmente se tiene más acceso a abstracciones que vuelven el desarrollo más
 encarable. La diferencia fundamental está en subdividirlo en dos grandes
 secciones: el \textbf{espacio del \emph{kernel}} del sistema operativo (SO) y el
 \textbf{espacio de usuario}.
 
 Esa diferencia se encuentra en el \textbf{nivel de privilegio de
-ejecución}: dentro de ARMv7-A tenemos dos, privilegiado (PL1) y no privilegiado
+ejecución}: dentro de ARMv7-A hay dos, privilegiado (PL1) y no privilegiado
 (PL0). En la Tabla~\ref{t:sw-kernel-usuario} se muestran las diferencias más
 importantes.
 
@@ -82,8 +82,8 @@ abstracciones que permiten:
   \item Proveer herramientas de \emph{debug} testeadas.
 \end{itemize}
 
-Cuando hacemos uso de este tipo de procesadores con múltiples \emph{cores} de alta
-\emph{performance} tenemos varias decisiones. De entrada podemos tener múltiples
+Cuando se hace uso de este tipo de procesadores con múltiples \emph{cores} de alta
+\emph{performance} hay varias decisiones. De entrada puede haber múltiples
 \emph{kernels}, uno por procesador: esta variante se denomina \emph{Asymmetric
 Multi-processing} (AMP), porque su utilización principal es brindar diferentes
 relaciones \emph{performance}/latencia para una rutina particular. En la versión
@@ -100,8 +100,8 @@ Comparación de procesado AMP vs.\ SMP para el mismo procesador ARM de 2 \emph{c
 Extraído de~\cite{Crockett2014}.\label{f:sw-amp-smp}}
 \end{figure}
 
-La primera es cómo vamos a utilizar los diferentes \emph{cores} presentes, y tenemos
-varias opciones: en la Fig.~\ref{f:sw-espectro-smp-amp} se presentan ejemplos
+La primera es cómo se van a utilizar los diferentes \emph{cores} presentes, y
+hay varias opciones: en la Fig.~\ref{f:sw-espectro-smp-amp} se presentan ejemplos
 de sistemas operativos y su posición en el espectro.
 
 \begin{figure}[H]
@@ -112,10 +112,10 @@ punto más extremo en \emph{real-time}; RTOS es un SO orientado a aplicaciones
 \emph{real-time}.\label{f:sw-espectro-smp-amp}}
 \end{figure}
 
-\subsection{Elección del sistema operativo}
+\subsection{Elección del Sistema Operativo}
 \label{S:sw-eleccion-os}
 
-La más importante es nuestro requerimiento en tiempo de respuesta del SO, en
+La más importante es el requerimiento en tiempo de respuesta del SO, en
 particular la \textbf{latencia de acceso en el peor caso}. Esto es esencial para
 aplicaciones que requieren tiempos de respuesta mínimos, como accionadores
 mecánicos. Las opciones principales de sistemas operativos se presentan en la
@@ -146,9 +146,9 @@ Tabla comparativa de SO posibles en latencia.\label{t:sw-alternativas-os}}
 
 Todos los requerimientos sensibles en latencia se transfirieron a la PL, así que
 la opción de \emph{high-speed performance} es más que ideal como punto de
-partida. En nuestro caso utilizamos el sistema operativo desarrollado por el
-equipo de Red Pitaya. Esto no es del todo un requerimiento obligatorio, pero nos
-provee un conjunto de facilidades realmente considerables, con modificaciones al
+partida. En este trabajo se utilizó el sistema operativo desarrollado por el
+equipo de Red Pitaya. Esto no es del todo un requerimiento obligatorio, pero provee
+un conjunto de facilidades realmente considerables, con modificaciones al
 \emph{kernel mainline} (este es el base) y con adiciones sobre la capa de
 usuario.
 
@@ -172,7 +172,7 @@ y no necesariamente incluye los \emph{drivers} particulares del HW presente. Per
 compilar el sistema operativo (es un programa en C compilable como cualquier
 otro) todos estos elementos se traducen en código máquina para el \emph{host} deseado.
 
-\subsection{Funcionalidades de software presentes}
+\subsection{Funcionalidades de Software Presentes}
 \label{S:sw-funcionalidades}
 
 En la Tabla~\ref{t:sw-facilidades} se presentan las funcionalidades presentes y
@@ -181,7 +181,7 @@ la base de cómo manejar el SW desde la capa de usuario, mucho más fácil para 
 desarrollo acelerado. Es más, durante los primeros seis meses de este
 proyecto se trabajó en la modificación de un \emph{bootloader} para el
 proyecto de Pavel Demin, que utiliza una distribución del tipo Alpine,
-especializada para embebidos. Todo ese esfuerzo fue infructuoso, pero nos enseñó
+especializada para embebidos. Todo ese esfuerzo fue infructuoso, pero mostró
 lo importante que es tener estas funcionalidades elementales funcionando de
 forma correcta para comenzar un desarrollo mínimo.
 
@@ -219,14 +219,14 @@ Las regiones de DDR ya reservadas & \codigo{buffer@1000000} (2~MB, para la
 \end{tabularx}
 \end{table}
 
-A continuación describimos algunos errores encontrados a nivel de HW
-(especialmente en el proyecto de Red Pitaya) y cómo los evitamos.
+A continuación se describen algunos errores encontrados a nivel de HW
+(especialmente en el proyecto de Red Pitaya) y cómo se los evitó.
 
-\subsection{Modos de fallo en el HW implementado}
+\subsection{Modos de Fallo en el Hardware Implementado}
 \label{S:sw-modos-fallo}
 
-Todo el software trabaja dentro del espacio de usuario: no escribimos un \emph{driver}
-propio, sino que hacemos uso del \emph{device} \ruta{/dev/mem}, que representa la
+Todo el software trabaja dentro del espacio de usuario: no se escribió un
+\emph{driver} propio, sino que se hace uso del \emph{device} \ruta{/dev/mem}, que representa la
 memoria física, dentro del espacio de direcciones del proceso.
 \begin{enumerate}
   \item \textbf{Lecturas masivas}: no se limita el tipo de operaciones que puede
@@ -235,7 +235,7 @@ memoria física, dentro del espacio de direcciones del proceso.
     cacheo. No se impide que el compilador emita instrucciones de acceso
     múltiple (\codigo{LDM}/\codigo{STM}) o de NEON. Muchos de los \emph{drivers} de
     Linux traducen estas instrucciones en transferencias de alto \emph{throughput}, con
-    ráfagas o accesos anchos, las cuales nuestro \emph{slave} en la PL no acepta. Este
+    ráfagas o accesos anchos, las cuales el \emph{slave} de la PL no acepta. Este
     rechazo es un tipo de \emph{bus fault} presentado internamente con un código de
     \emph{external abort}, escalando hasta un error fatal que \textbf{reinicia
     el sistema}.
@@ -243,17 +243,17 @@ memoria física, dentro del espacio de direcciones del proceso.
 
 La existencia de estos modos de fallo según la utilización del usuario es lo que
 impulsa la creación de un \emph{driver} en el espacio del \emph{kernel}. Esto no es más que
-seguir la API del sistema operativo en cuestión; nosotros vamos a implementar
-una API propia en el espacio de usuario que evita los modos de falla
+seguir la API del sistema operativo en cuestión; en este trabajo se
+implementó una API propia en el espacio de usuario que evita los modos de falla
 identificados.
 
 %==============================================================================
-\section{API: \emph{Application Programming Interface}}
+\section{Interfaz de Programación de Aplicaciones}
 \label{S:sw-api}
 
-Esta es la librería con la que podemos acceder a diversos tipos de
+Esta es la librería con la que se puede acceder a diversos tipos de
 \textbf{registros, algoritmos y funcionalidades} en SW en el espacio de usuario
-(no del \emph{kernel}). Para esta utilizamos una estructura extremadamente similar a la
+(no del \emph{kernel}). Para esta se utilizó una estructura extremadamente similar a la
 que emplea el proyecto original de Red Pitaya. En la Fig.~\ref{f:sw-capas} se
 presentan los 6 niveles de la \textbf{jerarquía de dependencias} de este
 software, en el sentido de que las capas superiores utilizan las capas
@@ -268,7 +268,7 @@ inferiores. La misma consta de un \emph{driver} escrito en C en la capa de usuar
     \item Se definen transacciones de 32 bits (el ancho de bus presente) con las
       funciones \codigo{w32} / \codigo{r32} / \codigo{\_read\_words}, en Python
       mediante la librería \codigo{ctypes}, para las regiones de memoria
-      asociadas al bus de Red Pitaya. Gracias a esto no tenemos el modo de falla por
+      asociadas al bus de Red Pitaya. Gracias a esto se evita el modo de falla por
       ancho de palabras explicado en la Sec.~\ref{S:sw-modos-fallo}.
     \item Para otras direcciones se pueden implementar accesos más anchos. En
       este proyecto no se lo implementó.
@@ -276,10 +276,10 @@ inferiores. La misma consta de un \emph{driver} escrito en C en la capa de usuar
   \item \textbf{\emph{Handlers}}: son clases \textbf{compartidas por todo el sistema},
     generalmente del tipo \emph{singleton}. Debido a que son compartidas por todo el
     sistema, generalmente se las asocia al sistema operativo (esto sería un
-    \emph{driver} en la capa de SO). Sin embargo, podemos manipularlas en el espacio de
-    usuario con cualquier lenguaje de programación que deseemos: podríamos hacer
+    \emph{driver} en la capa de SO). Sin embargo, pueden manipularse en el espacio de
+    usuario con cualquier lenguaje de programación: podría hacerse
     una clase en Python equivalente para manipular el \emph{handler} descrito en
-    nuestra librería en C o, mejor aún, utilizar el código fuente de la
+    la librería en C o, mejor aún, utilizar el código fuente de la
     librería para compilar un código análogo pero en Python. Esto es lo que hace
     el \emph{binding}.
   \item \textbf{Métodos de \emph{handlers}}: adquisición y configuración.
@@ -291,7 +291,7 @@ inferiores. La misma consta de un \emph{driver} escrito en C en la capa de usuar
   \item \textbf{Código de sesión y fuentes}: guardado continuo de eventos y
     resumen.
   \begin{itemize}
-    \item Abstracciones que utilizamos para agregar las fuentes y receptores de
+    \item Abstracciones que se utilizan para agregar las fuentes y receptores de
       información presentes.
   \end{itemize}
   \item \textbf{Aplicaciones}: \emph{scripts} que utilizan cualquiera de las
@@ -304,7 +304,7 @@ inferiores. La misma consta de un \emph{driver} escrito en C en la capa de usuar
 Capas de abstracción de SW desarrolladas para este proyecto.\label{f:sw-capas}}
 \end{figure}
 
-Los \emph{handles} son clases del tipo \emph{singleton} porque, si no, podemos tener dos
+Los \emph{handles} son clases del tipo \emph{singleton} porque, si no, puede haber dos
 procesos que operan sobre la misma región de memoria compartida (el rango de
 direcciones de un módulo) sin un esquema de contención previamente acordado. Un
 primer acercamiento podría ser configurar que la región pueda ser mapeada una
@@ -314,10 +314,10 @@ no es deseado. La otra es darle la capacidad de acceder a ese recurso, pero
 mediante un objeto compartido y único que se encargue de implementar la
 contención y el reparto del servicio: este patrón es el \emph{singleton}.
 
-La ventaja de dividirlo por secciones en estos seis niveles es que podemos
-realizar \emph{tests} para cada una de las capas individuales (\emph{unit testing}).
+La ventaja de dividirlo por secciones en estos seis niveles es que pueden
+realizarse \emph{tests} para cada una de las capas individuales (\emph{unit testing}).
 Para el funcionamiento correcto de la API se necesita tener cargado el \emph{bitstream} del
-HW correcto, el que diseñamos; esto incluye la versión de los módulos
+HW correcto, el diseñado en este trabajo; esto incluye la versión de los módulos
 individuales y la del \emph{top} de integración.
 
 %==============================================================================
@@ -327,7 +327,7 @@ individuales y la del \emph{top} de integración.
 Se llama \codigo{libmca}, pero cuenta con \emph{handlers} para todos los submódulos
 instanciados dentro del módulo de integración. La idea principal consiste en
 asociar cada recurso compartido a una estructura \emph{singleton} dada; por esto
-planteamos:
+se plantea:
 \begin{itemize}
   \item Nivel 1, el mapeo: se abre \ruta{/dev/mem} y se mapea la región física
     de un \emph{slot} con \codigo{mmap}. El único archivo que accede a los registros
@@ -374,7 +374,7 @@ Clases base de \codigo{libmca}. El \emph{handle} con \codigo{mca\_bus} represent
 bloque fundamental para representar los \emph{slots} de la integración\label{f:sw-clases-base}}
 \end{figure}
 
-\subsection{Bloques implementados y métodos de \emph{handlers}}
+\subsection{Bloques Implementados y Métodos de \emph{Handlers}}
 \label{S:sw-bloques}
 
 En la Fig.~\ref{f:sw-bloques} se presentan todos los bloques definidos para este
@@ -417,10 +417,10 @@ Muchos de estos elementos tienen estructuras internas, por ejemplo
 trabajo, pero se nombran en la Tabla~\ref{t:ap-sw-estructuras} de la
 Sec.~\ref{S:ap-sw-estructuras}.
 
-\subsection{Adquisición de un evento mediante la API}
+\subsection{Adquisición de un Evento mediante la Interfaz de Programación}
 \label{S:sw-adquisicion}
 
-Tenemos un ciclo de software que \textbf{abstrae} la implementación específica
+Hay un ciclo de software que \textbf{abstrae} la implementación específica
 del flujo de adquisición. En el módulo osciloscopio, por ejemplo, el flujo es el
 mismo con las dos interfaces de comunicación, la BRAM y el \emph{ring} en DDR, aunque
 cada una tiene su propio mecanismo de transferencia. La API se encarga de los
@@ -448,7 +448,7 @@ cada uno. (b) El osciloscopio por el \emph{ring}: el mismo lazo de Python; adent
 bloque de \emph{slots} por vuelta, y nadie re-arma desde el PS.\label{f:sw-lazos}}
 \end{figure}
 
-\subsection{\emph{Binding} y clases de sesión Python}
+\subsection{\emph{Binding} y Clases de Sesión Python}
 \label{S:sw-binding}
 
 Esta es una capa que expone cada función de C como una función de Python, con el
@@ -498,26 +498,26 @@ En la Fig.~\ref{f:sw-clases-sesion} se presenta el diagrama de clases.
 Clases de sesión, implementadas en Python.\label{f:sw-clases-sesion}}
 \end{figure}
 
-La utilización de este \emph{binding} tiene un costo fijo por llamada, que medimos en
+La utilización de este \emph{binding} tiene un costo fijo por llamada, que se mide en
 la Sec.~\ref{S:sw-bench-libmca}. Como el costo es por llamada y no por dato,
-deja de importar cuando una llamada hace mucho trabajo. Por esto mismo decidimos
-crear las clases de sesión y de manejo de archivos y eventos en Python: la
+deja de importar cuando una llamada hace mucho trabajo. Por esto mismo se
+decidió crear las clases de sesión y de manejo de archivos y eventos en Python: la
 complejidad de tener todo en C no valía la pena.
 
 %==============================================================================
-\section{Guardado de archivos para el MCA y el OSC}
+\section{Guardado de Archivos del Analizador y del Osciloscopio}
 \label{S:sw-guardado}
 
 Una adquisición deja dos tipos de archivos: los espectros del MCA y los eventos
-del osciloscopio. En esta sección describimos qué guarda cada uno, cómo es el
+del osciloscopio. En esta sección se describe qué guarda cada uno, cómo es el
 archivo, cómo y dónde se escribe, y qué parte del software lo hace.
 
-A continuación describimos los \textbf{formatos de guardado} de cada módulo.
+A continuación se describen los \textbf{formatos de guardado} de cada módulo.
 \begin{itemize}
   \item Módulo \textbf{MCA}:
   \begin{itemize}
-    \item Generalmente no necesitamos analizar la evolución del histograma con
-      el tiempo: queremos su forma final. La API acumula siempre en el mismo
+    \item Generalmente no hace falta analizar la evolución del histograma
+      con el tiempo: interesa su forma final. La API acumula siempre en el mismo
       histograma, y \codigo{mca\_read\_acquire\_chunks} llama a una función del
       programa cada \codigo{chunk\_s} segundos. Con eso, un programa puede
       sobrescribir el mismo archivo durante la medición o guardar los
@@ -526,7 +526,7 @@ A continuación describimos los \textbf{formatos de guardado} de cada módulo.
       \emph{human-readable}: un \textbf{csv} con una cabecera
       \codigo{\# clave: valor} que lleva la versión del esquema y los parámetros
       de adquisición.
-    \item Implementamos además el estándar \textbf{ANSI N42.42-2011}, que abren
+    \item Se implementó además el estándar \textbf{ANSI N42.42-2011}, que abren
       otros programas de espectroscopía. Sólo admite el espectro 1D: el mapa 2D
       no entra en el formato.
     \item Hay también un \ruta{.npz} y un \ruta{.json}. \codigo{mca\_load\_file}
@@ -535,13 +535,13 @@ A continuación describimos los \textbf{formatos de guardado} de cada módulo.
   \end{itemize}
   \item Módulo \textbf{OSC}:
   \begin{itemize}
-    \item Guardamos un archivo por \emph{batch}: 4096 eventos por defecto, unos
+    \item Se guarda un archivo por \emph{batch}: 4096 eventos por defecto, unos
       0,6~MB con dos canales de 32 muestras. Cada archivo se escribe con un
       nombre temporal y se renombra al terminar (\ruta{.tmp} +
       \codigo{os.replace}), así que todo archivo visible está completo. Al
       cerrar la corrida se escribe además un resumen,
       \ruta{run\_summary.json}, con los totales.
-    \item Implementamos dos formatos. Uno es \textbf{LH5}, el formato basado en
+    \item Se implementaron dos formatos. Uno es \textbf{LH5}, el formato basado en
       HDF5 (\emph{Hierarchical Data Format}) que usa la colaboración LEGEND
       para los datos de sus detectores de germanio~\cite{LEGENDHDF5}: lo abre
       su lector oficial sin saber nada de este proyecto, pero escribe más lento.
@@ -551,7 +551,7 @@ A continuación describimos los \textbf{formatos de guardado} de cada módulo.
 \end{itemize}
 
 Como los sistemas de adquisición trabajan de forma independiente en HW, estos
-pueden ser leídos en forma independiente. Por esto tenemos un mca-writer y un
+pueden ser leídos en forma independiente. Por esto hay un mca-writer y un
 \codigo{AcquisitionSession}. En la Tabla~\ref{t:sw-archivos} se presentan los
 diferentes archivos de salida.
 
@@ -580,10 +580,10 @@ Estructura de archivos guardados.\label{t:sw-archivos}}
 \end{tabularx}
 \end{table}
 
-Para aprovechar el formato binario del \ruta{.npz} vamos a necesitar un programa
-de lectura; este está incluido en la API, con la estructura de datos deseada.
+Para aprovechar el formato binario del \ruta{.npz} se necesita un programa de
+lectura; este está incluido en la API, con la estructura de datos deseada.
 
-\subsection{Contenido de los archivos de trazas del osciloscopio}
+\subsection{Contenido de los Archivos de Trazas del Osciloscopio}
 \label{S:sw-contenido-trazas}
 
 Una corrida del osciloscopio es una tabla de eventos, con la misma configuración
@@ -601,7 +601,7 @@ de principio a fin. Cada evento tiene:
 La tabla se parte en archivos de un \emph{batch} cada uno (4096 eventos por defecto). Al
 final se agrega un resumen de la corrida, \ruta{run_summary.json}.
 
-\subsubsection{Trazas en formato \texorpdfstring{\texttt{.npz}}{.npz}}
+\subsubsection{Trazas en Formato \texorpdfstring{\texttt{.npz}}{.npz}}
 
 Cada \emph{batch} lleno se guarda en un archivo \ruta{chunk_NNNNNN.npz}, numerado desde
 cero. Un \ruta{.npz} es un \emph{zip} con un arreglo de NumPy (\ruta{.npy}) por
@@ -609,7 +609,7 @@ entrada, cada uno con su nombre, su forma y su tipo~\cite{NumpyNEP1}.
 \codigo{np.load} lo abre como un diccionario y lee cada arreglo recién cuando se
 lo pide.
 
-Estructuramos cada \emph{batch} con tres índices, \codigo{(evento, canal, muestra)},
+Se estructura cada \emph{batch} con tres índices, \codigo{(evento, canal, muestra)},
 más una columna 1D por cada metadato. El primer eje, \codigo{capacity}, es la
 cantidad de eventos que entran en un \emph{batch}; \codigo{n\_ch} es la cantidad de
 canales que se adquieren en paralelo, y \codigo{samples}, la muestra dentro de
@@ -633,7 +633,7 @@ El formato no está hardcodeado: se puede construir en \emph{runtime} y se puede
 obtener sus campos inspeccionando \codigo{meta['schema\_version']} y
 \codigo{meta['fields']}.
 
-\subsubsection{Metodología de escritura}
+\subsubsection{Metodología de Escritura}
 
 El escritor guarda cada \emph{batch} apenas se llena, sin esperar a juntar varios. Para
 que nunca quede a la vista un archivo a medias, primero escribe un temporal
@@ -661,7 +661,7 @@ Metodología de guardado por \emph{chunks} \ruta{.npz} y resumen
 \ruta{.json}.\label{f:sw-escritura}}
 \end{figure}
 
-\subsubsection{Localización de guardado}
+\subsubsection{Localización de Guardado}
 \label{S:sw-localizacion}
 
 La microSD de la placa tiene 32~GB, pero la partición del sistema tiene 6,6~GB y
@@ -686,7 +686,7 @@ Aunque no lo parezca, la red Gigabit puede ser más rápida que la SD. Igual,
 ninguno de los dos caminos alcanza para ventanas de 1024 muestras a 50~kev/s, que
 piden 205~MB/s: para eso habría que acortar la ventana o bajar la tasa.
 
-\subsubsection{\emph{Script} de guardado de trazas de datos}
+\subsubsection{\emph{Script} de Guardado de Trazas de Datos}
 
 Un \emph{script} de captura continua tiene que instanciar, inicializar y orquestar la
 llamada de los métodos. Este programa es el que maneja la sesión de captura. En
@@ -699,7 +699,7 @@ Tabla~\ref{t:sw-hilos} se presentan los hilos y sus tareas principales.
 \begin{figure}[H]
 \centering\includegraphics{cap10_hilos}
 \caption[Las tres sesiones locales del programa]{%
-Las tres sesiones locales de nuestro programa.\label{f:sw-hilos}}
+Las tres sesiones locales del programa.\label{f:sw-hilos}}
 \end{figure}
 
 \begin{table}[H]
@@ -754,10 +754,10 @@ Si se atrasa más, \codigo{free\_q} se vacía y el lector descarta.
 Representación de la cola de \codigo{EventBatch}.\label{f:sw-pool}}
 \end{figure}
 
-En la Sec.~\ref{S:sw-flujo-sesion} describimos con más detalle cómo se inicia este sistema
+En la Sec.~\ref{S:sw-flujo-sesion} se describe con más detalle cómo se inicia este sistema
 mediante la utilización de la clase \codigo{AcquisitionSession}.
 
-\subsubsection{Flujo de sesión de adquisición}
+\subsubsection{Flujo de Sesión de Adquisición}
 \label{S:sw-flujo-sesion}
 
 En la Fig.~\ref{f:sw-flujo-sesion} se presenta el flujo de la sesión. Al
@@ -808,7 +808,7 @@ cada hilo se presenta en la Fig.~\ref{f:ap-sw-hilos-captura}.\label{f:sw-flujo-s
 \end{figure}
 
 %==============================================================================
-\section{Protocolo de red}
+\section{Protocolo de Red}
 \label{S:sw-protocolo-red}
 
 En el nivel de aplicación el sistema se comunica mediante mensajes \textbf{JSON
@@ -837,7 +837,7 @@ Serialización de trama JSON mediante la clase \codigo{Channel} empleando
 \codigo{\textbackslash n}.\label{f:sw-trama-flujo}}
 \end{figure}
 
-\subsection{Modo de exportación de datos del ring}
+\subsection{Modo de Exportación de Datos del \emph{Ring}}
 \label{S:sw-exportacion-ring}
 
 Los eventos del \emph{ring} pueden llegar a un archivo por dos caminos, que se eligen
@@ -900,13 +900,13 @@ Cabecera de un bloque del \emph{stream} de datos, en
 \end{table}
 
 %==============================================================================
-\section{Resultados de \emph{benchmark}}
+\section{Resultados de \emph{Benchmark}}
 \label{S:sw-bench}
 
-Dividimos las mediciones en las dos secciones principales del SW: las de
+Las mediciones se dividen en las dos secciones principales del SW: las de
 \codigo{libmca} y las de guardado por sesión en Python.
 
-\subsection{Resultados de \emph{benchmark} para \texorpdfstring{\texttt{libmca}}{libmca}}
+\subsection{Resultados de \emph{Benchmark} para \texorpdfstring{\texttt{libmca}}{libmca}}
 \label{S:sw-bench-libmca}
 
 Se midió la misma operación por tres caminos, con el resultado de la
@@ -946,20 +946,19 @@ espectro tarda \qty{34.3}{\milli\second} en Python y \qty{1.88}{\milli\second}
 por el \emph{binding}: el \emph{binding} agrega apenas un \qty{10}{\percent} sobre C puro, y
 casi todo el resto es el tiempo del bus (\qty{0.2}{\micro\second} por palabra).
 
-\subsection{Guardado de archivos en disco}
+\subsection{Guardado de Archivos en Disco}
 \label{S:sw-bench-disco}
 
-Medimos la escritura de archivos persistentes con el \emph{ring} saturado, para trazas
+Se midió la escritura de archivos persistentes con el \emph{ring} saturado, para trazas
 de tres largos \codigo{pre+post}, por dos caminos: la sesión en la placa
 guardando en su SD, y por red, donde el servidor manda los \emph{slots} y un cliente en
 la PC arma los mismos \ruta{.npz}. En la SD, cada punto dura unos
 \qty{22}{\second} y cuenta el \codigo{sync} del final, así que mide lo que llega
 a la tarjeta y no al \emph{page cache}. Los resultados se presentan en la
 Fig.~\ref{f:sw-bench-red}: (a) en eventos por segundo y (b) en MB/s. La red pasa
-3,5, 3,3 y 2,2 veces más que la SD, en ese orden, de forma que concluimos que el
-camino por red es significativamente más rápido, al costo de necesitar un
-cliente externo. Sin embargo, íbamos a necesitar este cliente externo
-igualmente, ya que la memoria secundaria de la placa se llenaría en cuestión de
+3,5, 3,3 y 2,2 veces más que la SD, en ese orden, de forma que se concluye que
+el camino por red es significativamente más rápido, al costo de necesitar un
+cliente externo. Sin embargo, este cliente externo hace falta igualmente, ya que la memoria secundaria de la placa se llenaría en cuestión de
 minutos: a 15~MB/s, los 1,4~GB libres duran un minuto y medio.
 
 \begin{figure}[H]
@@ -972,7 +971,7 @@ MB/s.\label{f:sw-bench-red}}
 
 
 
-\section{Estructuras internas de \texorpdfstring{\texttt{libmca}}{libmca}}
+\section{Estructuras Internas de \texorpdfstring{\texttt{libmca}}{libmca}}
 \label{S:ap-sw-estructuras}
 
 En la Tabla~\ref{t:ap-sw-estructuras} se nombran las estructuras internas de
@@ -1039,7 +1038,7 @@ generadores & \codigo{gen\_pulsos\_h} & \emph{handle}; guarda el bus de HK \\ \h
 generadores & \codigo{gen\_pulsos\_cfg\_t} & toda la configuración de pulsos \\ \hline
 \end{longtable}
 
-\section{Detalle de los hilos de captura}
+\section{Detalle de los Hilos de Captura}
 \label{S:ap-sw-hilos}
 
 La Fig.~\ref{f:ap-sw-hilos-captura} es la Fig.~\ref{f:sw-flujo-sesion} con lo

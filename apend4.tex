@@ -1,12 +1,270 @@
-% Origen: sección "Apéndice" (Capturas Aplicación) de
-% Secciones/PI - Intro a MCA y Tipos de Usuario.md
+% Origen: secciones "Guía de Usuario", "Aplicación Cliente en Python" y "Apéndice"
+% (Capturas Aplicación) de Secciones/PI - Intro a MCA y Tipos de Usuario.md
 % El archivo se llama apend4 por orden de creación; en template.tex va como
-% primer apéndice, igual que su capítulo va primero.
-\chapter{Capturas de la aplicación}
+% primer apéndice.
+\chapter{Guía de Usuario y Aplicación}
 \label{C:ap-app}
 
-% Figuras de este apéndice + las compartidas.
-\graphicspath{{figs/apendices/}{figs/comunes/}}
+% Figuras de este apéndice + la captura de mcpha (figs/cap6) + las compartidas.
+\graphicspath{{figs/apendices/}{figs/cap6/}{figs/comunes/}}
+
+\begin{destacado}
+En este apéndice se presentan (1) la guía de usuario, con los pasos para poner
+el sistema en marcha según el tipo de usuario, (2) la aplicación cliente
+desarrollada y sus diferencias con la de mcpha, y (3) capturas de cada una de
+las pestañas de la aplicación.
+\end{destacado}
+
+%==============================================================================
+\section{Guía de Usuario}
+\label{S:usr-guia}
+
+El objetivo de este trabajo fue que el sistema pudiera ser aprovechado por
+usuarios con \textbf{diferentes niveles de experticia técnica}. En particular,
+se distinguen tres tipos de usuarios:
+\begin{enumerate}
+  \item \textbf{Técnico}:
+  \begin{itemize}
+    \item Utiliza el sistema asumiendo que ya está calibrado y que trabaja de
+      forma correcta.
+    \item Sus mediciones sirven de referencia y no requieren validar la
+      calibración.
+    \item Se recomienda leer la Sec.~\ref{S:usr-app} y el Cap.~\ref{C:mca}.
+  \end{itemize}
+  \item \textbf{Calibrador}:
+  \begin{itemize}
+    \item Puede volver a poner un \emph{setup} experimental a punto por su cuenta: mide
+      el canal analógico de la entrada y ajusta los parámetros de adquisición
+      para su detector.
+    \item Caracteriza el MCA con los \emph{scripts} de campaña, para saber cuánto
+      confiar en las mediciones.
+    \item Requiere algo de conocimiento acerca del canal analógico en la entrada
+      y de los parámetros de adquisición del sistema.
+    \item Se recomienda leer \textbf{todo el contenido de la tesis}.
+  \end{itemize}
+  \item \textbf{Desarrollador}:
+  \begin{itemize}
+    \item Agrega funcionalidades o cambia la estructura del HW: los parámetros de
+      síntesis, la estructura del \emph{top} o de los módulos individuales, y el SW que
+      los utiliza.
+    \item Se recomienda leer \textbf{todo el contenido de la tesis} y referirse
+      a libros de diseño digital; las fuentes del Cap.~\ref{C:intro-hw}
+      contienen una buena base inicial.
+  \end{itemize}
+\end{enumerate}
+
+El primero sólo quiere obtener una medición experimental, el segundo puede
+cambiar los parámetros de funcionamiento del sistema de medición y el último
+puede cambiar la estructura interna de los módulos y el SW que los utiliza. En la
+Tabla~\ref{t:usr-guia} se presenta qué necesita cada uno: qué quiere, qué
+descarga, con qué herramienta trabaja y qué conocimientos le hacen falta.
+
+\begin{table}[H]
+\centering
+\caption[Guía de utilización según el tipo de usuario]{%
+Guía de utilización según el tipo de usuario. La \emph{Release} contiene los
+archivos para programar el HW (\emph{bitstreams}) y el SW desarrollado en este
+proyecto.\label{t:usr-guia}}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.17\textwidth}%
+  |>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X%
+  |>{\raggedright\arraybackslash}p{0.2\textwidth}|}
+\hline \encabezado \textbf{Tipo de usuario} & \textbf{Objetivo principal} &
+  \textbf{Herramienta y enfoque recomendado} & \textbf{Requiere} \\ \hline
+\textbf{Técnico} & Realizar mediciones de espectrometría estándar con el
+  sistema ya calibrado. & Uso directo de la aplicación gráfica cliente
+  (\codigo{mcamon}) en modo operacional, sin requerir conocimientos de
+  programación. & \textbf{\emph{Release}} (5,0~MB) \\ \hline
+\textbf{Calibrador} & Poner a punto un \emph{setup} experimental, caracterizar
+  el canal analógico y ajustar parámetros de adquisición. & Uso de la interfaz
+  completa con la pestaña de \emph{Calibration} y ejecución de \emph{scripts} de
+  automatización en Python. & \textbf{\emph{Release}} (5,0~MB) \\ \hline
+\textbf{Desarrollador} & Modificar o extender la lógica del hardware
+  reconfigurable (RTL) o la API del sistema. & Acceso al repositorio completo,
+  entorno de síntesis en Vivado y desarrollo de software embebido en C/Python.
+  & \textbf{Repositorio completo} (537~MB) y \textbf{Vivado 2020.1} (25~GB)
+  \\ \hline
+\end{tabularx}
+\end{table}
+
+El Calibrador que quiera actualizar el software en la placa con \cmd|git pull|
+puede bajar, en lugar de la \emph{Release}, un clon parcial del repositorio (31~MB) con
+sólo el software, la documentación y los \emph{bitstreams}; en ese caso necesita un
+conocimiento básico de Git.
+
+\subsection{Pasos Requeridos para la Utilización}
+\label{S:usr-pasos}
+
+El Técnico y el Calibrador trabajan con la \emph{Release} del
+repositorio~\cite{RepoReleases}, un paquete con los \emph{bitstreams} y el software que
+salieron del mismo \emph{commit}. Que viajen juntos importa: un \emph{bitstream} viejo ignora
+en silencio las escrituras a los registros que no conoce, así que un software
+nuevo puede no fallar y medir números plausibles y equivocados.
+
+En la placa:
+\begin{enumerate}
+  \item Conectar la placa de desarrollo a la red y la señal del detector a la
+    entrada IN1. Ir a la guía de inicio de Red
+    Pitaya~\cite{RedPitayaQuickStart} si se encuentra algún problema.
+  \item Acceder a la placa mediante un cliente SSH.
+  \item Descargar la \emph{Release} dentro de la placa, descomprimirla e instalarla con
+    el comando de abajo, que además programa la PL y verifica que los
+    registros del MCA respondan:
+\begin{comando}
+sudo ./instalar.sh --cargar
+\end{comando}
+
+  \item Comprobar que la PL quedó programada con el \emph{bitstream} de la \emph{Release}:
+\begin{comando}
+python3 /opt/mca/software/campanas/preparar_placa.py
+\end{comando}
+
+  \item Iniciar el servidor de control remoto:
+\begin{comando}
+sudo python3 /opt/mca/software/app/mca_server.py --port 1001
+\end{comando}
+
+\end{enumerate}
+
+En la PC:
+\begin{enumerate}[resume]
+  \item Descargar la \emph{Release}, descomprimirla e instalar las dependencias del
+    cliente:
+\begin{comando}
+pip install PyQt5 matplotlib numpy
+\end{comando}
+
+  \item Iniciar el cliente desde \ruta{software/}:
+\begin{comando}
+python3 app/mcamon.py --host <ip-de-la-pitaya> --port 1001 --conectar
+\end{comando}
+
+\end{enumerate}
+
+% sloppypar: los \verb no se cortan y el renglón se pasaba 5 pt.
+\begin{sloppypar}
+Antes de tener la placa, la APP puede probarse contra un MCA simulado con
+\cmd|make app-demo|, que levanta un servidor falso y el cliente en la misma PC.
+El Desarrollador, con el repositorio completo, hace los pasos 5 a 7 desde la PC
+con \cmd|make app| dentro de \ruta{prj/MCA}: sincroniza el software con la
+placa, levanta el servidor y abre el cliente.
+\end{sloppypar}
+
+%==============================================================================
+\section{Aplicación Cliente en Python}
+\label{S:usr-app}
+
+Este trabajo se basa en la aplicación mcpha desarrollada por Pavel
+Demin~\cite{DeminMCPHA}, que funciona en modalidad servidor-cliente con
+comunicación por \emph{sockets} de red; en la Fig.~\ref{f:usr-mcpha} se observa una
+captura. La misma cuenta con:
+\begin{itemize}
+  \item Un servidor programado en C, que:
+  \begin{itemize}
+    \item Corre en el PS de la Red Pitaya y lee de la PL los histogramas de su MCA.
+    \item Implementa un protocolo de comunicación propio.
+  \end{itemize}
+  \item Un cliente programado en Python, que:
+  \begin{itemize}
+    \item Parsea los paquetes recibidos según ese protocolo.
+    \item Corre una GUI desarrollada en PyQt5.
+    \item Cuenta con las opciones de:
+    \begin{itemize}
+      \item Manejo de conexión.
+      \item Representación gráfica interactiva del histograma mediante
+        matplotlib.
+      \item Reporte de cantidad de cuentas.
+      \item Control de adquisición.
+    \end{itemize}
+  \end{itemize}
+\end{itemize}
+
+\begin{figure}[H]
+\centering\includegraphics{cap6_mcpha_client}
+\caption[GUI de mcpha, de Pavel Demin]{%
+Captura de pantalla de la GUI de mcpha, implementada por Pavel Demin para su
+versión del MCA~\cite{DeminMCPHA}.\label{f:usr-mcpha}}
+\end{figure}
+
+La aplicación realizada en este trabajo, \codigo{mcamon} (por \emph{MCA
+monitor}), es una adaptación de esta GUI al HW y SW de este proyecto. Se controla
+desde un cliente externo conectado por red, escrito con PyQt5 y matplotlib, que
+se conecta con el servidor \codigo{mca\_server.py}. A diferencia de mcpha, el
+servidor está escrito en Python: corre en la placa, llama a la API de
+adquisición y responde con el protocolo de la Sec.~\ref{S:sw-protocolo-red}.
+
+Casi todas las diferencias con mcpha las imponen los módulos del hardware, que
+no es el mismo; se presentan en la Tabla~\ref{t:usr-diferencias-mcpha}.
+
+% [H]: es lo último del capítulo; como float quedaba solo detrás de las referencias.
+\begin{table}[H]
+\centering
+\caption[Diferencias entre mcpha y la aplicación de este trabajo]{%
+Diferencias entre mcpha y la aplicación de este
+trabajo.\label{t:usr-diferencias-mcpha}}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.36\textwidth}%
+  |>{\raggedright\arraybackslash}X|}
+\hline \encabezado \textbf{mcpha} & \textbf{Este trabajo} \\ \hline
+Dos MCA independientes, con una pestaña de espectro cada uno & Un solo MCA, con
+  un selector de canal IN1/IN2 \\ \hline
+4096 canales fijos & La cantidad de canales se lee del hardware (registro
+  \codigo{WIDTHS}); el cliente no la supone \\ \hline
+Temporizador de exposición en hardware & Lo implementa un hilo del servidor,
+  contra el tiempo vivo \\ \hline
+Negador por canal & No hay negador; en su lugar se elige si la amplitud es el
+  pico o la integral de carga \\ \hline
+--- & Contadores propios:\newline
+  \textbullet~Rechazados por amplitud y por forma.\newline
+  \textbullet~Apilados y disparos perdidos.\newline
+  \textbullet~Tiempos real, vivo y muerto. \\ \hline
+--- & Mapa 2D de forma de pulso y su figura de mérito \\ \hline
+\end{tabularx}
+\end{table}
+
+La interfaz está en inglés y trae las pestañas de la
+Tabla~\ref{t:usr-pestanas}; algunas aparecen sólo si el \emph{bitstream} cargado trae el
+módulo correspondiente.
+
+% [H]: es lo último del capítulo; como float quedaba solo detrás de las referencias.
+\begin{table}[H]
+\centering
+\caption[Pestañas de la aplicación y su contenido]{%
+Pestañas de la aplicación y su contenido.\label{t:usr-pestanas}}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.2\textwidth}%
+  |>{\raggedright\arraybackslash}X|}
+\hline \encabezado \textbf{Pestaña} & \textbf{Qué contiene} \\ \hline
+\textbf{\emph{Messages}} & cada operación y cada error, con su hora \\ \hline
+\textbf{\emph{Spectrum}} & el histograma 1D; la tasa de entrada instantánea y media;
+  los contadores (aceptados, rechazados, apilados, perdidos); el tiempo real,
+  vivo y muerto; los botones \emph{Start}, \emph{Stop}, \emph{Clear} y de guardado; la lista de picos
+  con su FWHM y resolución \\ \hline
+\textbf{MCA \emph{settings}} & la franja del MCA, con la tasa y las pérdidas de cada
+  etapa; abajo, los registros agrupados por función: preprocesamiento,
+  segmentación y ranuras, publicación \\ \hline
+\textbf{2D \emph{map} (PSD)} & el mapa de amplitud $\times$ factor de forma
+  ($Q_\text{tail}/Q_\text{total}$) y la figura de mérito \\ \hline
+\textbf{\emph{Integration}} & de qué punto de la cadena de procesamiento toma sus
+  muestras cada consumidor (OSC, multitrigger, MCA, \codigo{event\_ring}) y el
+  control global de todo el sistema (\emph{run}, \emph{clear}, \emph{reset}) \\ \hline
+\textbf{\emph{Pulses}} & las capturas del osciloscopio, como pulso o como mapa de
+  calor, y la tasa en el tiempo \\ \hline
+\textbf{OSC \emph{settings}} & la franja del osciloscopio (y la del \emph{ring}, si el
+  \emph{bitstream} lo trae), los registros por etapa y la adquisición del \emph{ring} a una
+  carpeta de la placa \\ \hline
+\textbf{Multitrigger} & la franja del disparo: las fuentes (nivel, pendiente,
+  polo-cero), las máscaras OR por canal y el \emph{shield} \\ \hline
+\textbf{\emph{Generator}} & el generador de pulsos por etapas (disparos, amplitud,
+  forma, salida) y el lazo digital hacia el MCA \\ \hline
+\textbf{\emph{Calibration}} & la medición del canal analógico con una referencia
+  conocida (\emph{offset}, ruido, ganancia, caída lenta, ancho de banda, diafonía) y la
+  base dinámica del MCA \\ \hline
+\end{tabularx}
+\end{table}
+
+En la Sec.~\ref{S:ap-app-capturas} aparecen capturas de cada una de las pestañas.
+
+%==============================================================================
+\section{Capturas de la Aplicación}
+\label{S:ap-app-capturas}
 
 % Las capturas van con [H], fijas debajo del párrafo que las describe: el texto
 % es corto y como floats se acumulaban y quedaban solas al final del apéndice.
@@ -18,7 +276,7 @@ Esa barra es común a todas las pestañas: el botón de conexión, la IP y el pu
 del servidor, y un resumen del \emph{bitstream} cargado (la versión del MCA, la cantidad
 de canales del histograma, las ranuras y la fuente del disparo del MCA).
 
-A continuación presentamos las capturas de las pestañas de adquisición: el
+A continuación se presentan las capturas de las pestañas de adquisición: el
 espectro del MCA, el mapa 2D y los pulsos del OSC.
 
 En la Fig.~\ref{f:ap-app-spectrum} se presenta la pestaña \emph{Spectrum}. A la
@@ -72,7 +330,7 @@ la tasa de eventos en el tiempo, con el momento de la captura
 marcado.\label{f:ap-app-pulses}}
 \end{figure}
 
-A continuación presentamos las pestañas de configuración del MCA,
+A continuación se presentan las pestañas de configuración del MCA,
 del OSC, del multitrigger, del generador de pulsos y de calibración, y la de
 mensajes. Las pestañas de configuración comparten la misma organización: arriba,
 una franja con el camino de los datos por etapas, con los colores del diagrama de
@@ -196,6 +454,9 @@ archivo con ``\emph{Save log}…''.
 Pestaña \emph{Messages}: el registro de operaciones y errores, con su
 hora.\label{f:ap-app-messages}}
 \end{figure}
+
+% Bibliografía de este apéndice. Va al final del archivo, siempre.
+\bibliografiacapitulo
 
 %%% Local Variables:
 %%% mode: latex

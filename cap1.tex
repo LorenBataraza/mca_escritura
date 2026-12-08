@@ -1,26 +1,27 @@
 % Origen: Secciones/PI - Analizador Multicanal.md
-\chapter{Analizador multicanal}
+\chapter{Analizador Multicanal}
 \label{C:mca}
 
 % Figuras de ESTE capítulo + las compartidas. Siempre al principio del archivo.
 \graphicspath{{figs/cap1/}{figs/comunes/}}
 
 \begin{destacado}
-En este capítulo describimos qué es un analizador multicanal (MCA), para qué se
-lo emplea y qué lugar ocupa en la cadena de medición. Presentamos la
-distribución diferencial de alturas, que es la salida del instrumento, y las
+En este capítulo se describe qué es un analizador multicanal (MCA), para qué se
+lo emplea y qué lugar ocupa en la cadena de medición. Se presenta
+la distribución diferencial de alturas, que es la salida del instrumento, y las
 etapas del procesamiento digital de cada evento: la apertura, el cierre, el
-cálculo de los estadísticos y su publicación al histograma. Después repasamos
-los efectos que distorsionan la medición y que el sistema tiene que compensar o,
+cálculo de los estadísticos y su publicación al histograma. Después se
+repasan los efectos que distorsionan la medición y que el sistema tiene que compensar o,
 al menos, reportar: el apilamiento, el \emph{amplitude walk} y el tiempo muerto.
-Para este último mostramos por qué hace falta conocerlo con precisión: la
+Para este último se muestra por qué hace falta conocerlo con precisión: la
 corrección de la tasa amplifica cualquier error en el tiempo muerto, y tanto más
-cuanto mayor es la tasa. Cerramos con las figuras de mérito con que se
+cuanto mayor es la tasa. El capítulo cierra con las figuras de mérito con que se
 caracteriza un MCA y con la extensión del histograma a dos dimensiones.
+Los posibles detectores y las aplicaciones del histograma bidimensional se presentan en el Apéndice~\ref{C:ap-mca}.
 \end{destacado}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Descripción mínima}
+\section{Descripción Mínima}
 \label{S:mca-descripcion-minima}
 
 La creación de esta herramienta fue el objetivo primordial de este proyecto. Un
@@ -51,7 +52,7 @@ y el seguidor de línea de base actualiza la referencia contra la que se mide la
 amplitud. En verde, la amplitud medida de cada pulso.\label{f:mca-senal}}
 \end{figure}
 
-Conceptualmente, al cerrarse la ventana tenemos un vector con todas las muestras
+Conceptualmente, al cerrarse la ventana se tiene un vector con todas las muestras
 del evento, que se transfiere a un extractor de características que calcula
 todos los estadísticos en paralelo. En el hardware los estadísticos se calculan
 muestra a muestra mientras la ventana está abierta, sin guardar el vector (ver
@@ -60,7 +61,7 @@ altura máxima, con un punto verde en el ápice de cada pulso.
 
 Cada vez que se cierra una ventana, el valor del estadístico se transfiere al
 histograma, que suma una cuenta en el canal (o \emph{bin}) correspondiente. A
-este mecanismo lo llamamos \textbf{publicación} del estimador. En la
+este mecanismo se lo llama \textbf{publicación} del estimador. En la
 Fig.~\ref{f:mca-camino-datos} se presenta este camino de datos: por cada pulso
 aceptado viaja un único número, su amplitud, y el histograma suma una cuenta en
 el canal \codigo{amp\,\textgreater\textgreater\,6}. El desplazamiento a la
@@ -79,8 +80,8 @@ la tabla de los pulsos de la Fig.~\ref{f:mca-senal} con su tiempo, su amplitud y
 su canal.\label{f:mca-camino-datos}}
 \end{figure}
 
-Al acumular las cuentas en un \emph{buffer} en memoria construimos la
-\textbf{distribución diferencial de alturas} ($dN/dH$), que presentamos en la
+Al acumular las cuentas en un \emph{buffer} en memoria se construye la
+\textbf{distribución diferencial de alturas} ($dN/dH$), que se presenta en la
 Sec.~\ref{S:mca-dda} y que es la salida del módulo. En la
 Fig.~\ref{f:mca-histograma} se presenta el espectro final, con la evolución de
 la acumulación en barras apiladas: la capa inferior corresponde a las primeras
@@ -101,11 +102,11 @@ amplitud.\label{f:mca-histograma}}
 Como cada canal es un acumulador, las cuentas del histograma crecen con el
 tiempo, a menos que se las reinicie de forma manual.
 
-\subsection{Distribución diferencial de alturas}
+\subsection{Distribución Diferencial de Alturas}
 \label{S:mca-dda}
 
 La salida del MCA es la \textbf{distribución diferencial de alturas} (DDA), que
-escribimos $dN/dH$ (Knoll~\citecap{Knoll2010}{4}). Si $H$ es la altura del pulso
+se escribe $dN/dH$ (Knoll~\citecap{Knoll2010}{4}). Si $H$ es la altura del pulso
 (o el estadístico que se esté histogramando), $dN/dH$ es la cantidad de pulsos
 por unidad de altura alrededor de $H$. La cantidad de pulsos con alturas entre
 $H_1$ y $H_2$ es su área,
@@ -124,12 +125,12 @@ Su contraparte es la \textbf{distribución integral de alturas} $N(H)$, la
 cantidad de pulsos con altura mayor que $H$, que se relaciona con la diferencial
 por $dN/dH = -dN(H)/dH$. Es lo que mide un único discriminador con su umbral en
 $H$ seguido de un contador, como en la cadena analógica de la
-Fig.~\ref{f:mca-cadena-analogica}. No la utilizamos: en la distribución
+Fig.~\ref{f:mca-cadena-analogica}. No se la utiliza: en la distribución
 diferencial las líneas se ven como picos, y su posición, su ancho y su área se
-leen de forma directa. Por eso, cuando hablamos del histograma o del espectro
-nos referimos siempre a $dN/dH$.
+leen de forma directa. Por eso, al hablar del histograma o del espectro,
+se hace referencia siempre a $dN/dH$.
 
-\subsection{Origen histórico del nombre}
+\subsection{Origen Histórico del Nombre}
 \label{S:mca-origen-nombre}
 
 Históricamente, este tipo de análisis empleaba un banco de dispositivos
@@ -154,8 +155,8 @@ cuentas.
 En la Fig.~\ref{f:mca-bines} se presentan mediciones con la misma cantidad total
 de cuentas del espectro continuo mostrado en (a), variando la cantidad de
 canales (o \textbf{bines}) utilizados. En (b) la cantidad de canales es demasiado
-pequeña para mostrar detalle suficiente; en (c) tenemos la elección que busca un
-punto medio entre resolución y fluctuación estadística; y en (d) tenemos tantos
+pequeña para mostrar detalle suficiente; en (c) está la elección que busca un
+punto medio entre resolución y fluctuación estadística; y en (d) hay tantos
 canales que las fluctuaciones estadísticas son tan grandes que podrían
 enmascarar picos pequeños. El extremo de pocos canales está acotado por la
 corrección de Sheppard~\cite{Sheppard1898}: un canal de ancho $\Delta$ suma
@@ -172,10 +173,10 @@ total de cuentas. Extraída de Knoll~\cite[cap.~18, pág.~707]{Knoll2010}.
 \end{figure}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Descripción práctica}
+\section{Descripción Práctica}
 \label{S:mca-descripcion-practica}
 
-En esta sección describimos el \textbf{acercamiento que tiene un nuevo usuario}
+En esta sección se describe el \textbf{acercamiento que tiene un nuevo usuario}
 frente a este tipo de dispositivos. La idea de este proyecto fue obtener una
 versión con el \textbf{mismo conjunto de funcionalidades mínimas} que los
 equipos comerciales. Estas funcionalidades deberían incluir al menos:
@@ -189,7 +190,7 @@ equipos comerciales. Estas funcionalidades deberían incluir al menos:
 \end{itemize}
 
 En la Fig.~\ref{f:mca-amptek} se presenta una de las interfaces gráficas de
-usuario (\emph{Graphical User Interface}, GUI) a las que buscamos acercarnos en
+usuario (\emph{Graphical User Interface}, GUI) a las que se buscó acercarse en
 este trabajo. La misma cuenta con:
 \begin{itemize}
   \item El espectro, en escala logarítmica y calibrado en energía, con regiones
@@ -214,7 +215,7 @@ La aplicación desarrollada en este trabajo se presenta en la
 Sec.~\ref{S:usr-app}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Cadena de medición típica}
+\section{Cadena de Medición Típica}
 \label{S:mca-cadena-medicion}
 
 El MCA es el \textbf{último eslabón} de la cadena de adquisición de un esquema
@@ -314,7 +315,7 @@ Sec.~\ref{S:mca-dda}). Para obtener el espectro hay que barrer el umbral o
 reemplazar el comparador por un banco de canales.
 
 En la actualidad, con hardware de tasas de adquisición suficientemente altas en
-términos de muestras por pulso (por ejemplo, más de 10), obtenemos un grado de
+términos de muestras por pulso (por ejemplo, más de 10), se obtiene un grado de
 recuperación digital del pulso que permite emplear técnicas de procesamiento
 digital de señales (DSP). Aunque el filtrado de conformado puede implementarse
 digitalmente, una etapa analógica previa al ADC sigue siendo necesaria por las
@@ -363,7 +364,7 @@ conformación de pulsos, la discriminación y el conteo.\label{f:mca-cadena-pita
 Como este procesamiento previo fija la forma de los pulsos que llegan al MCA, en
 la Sec.~\ref{S:mca-tipos-conformado} se exploran las diferentes variantes de conformado.
 
-\subsection{Tipos de conformado}
+\subsection{Tipos de Conformado}
 \label{S:mca-tipos-conformado}
 
 En la fase de conformación se aplica algún \textbf{amplificador de conformado}
@@ -371,7 +372,7 @@ En la fase de conformación se aplica algún \textbf{amplificador de conformado}
 las seis familias de conformado de pulsos más aplicadas históricamente,
 sintetizadas a partir de su expresión analítica con un ancho a media altura
 FWHM~=~\qty{2}{\micro\second} y una altura máxima $A = \qty{0.25}{\volt}$. Son
-las formas que usamos como estímulo en las pruebas con el generador de
+las formas que se usaron como estímulo en las pruebas con el generador de
 funciones.
 
 \begin{figure}[H]
@@ -430,7 +431,7 @@ perjudicar a otra.
     invierte para el estimador de altura máxima: el trapecio pasa a ser el mejor
     y la triangular, uno de los peores.
   \item \textbf{Estimadores de carga y de forma}: el cociente entre la carga y
-    la altura, que usamos como factor de forma, depende de cuánta cola tiene el
+    la altura, que se usa como factor de forma, depende de cuánta cola tiene el
     pulso. Con el mismo FWHM vale $\approx 1,34$ para la CR y $1,00$ para el
     trapecio, así que un corte por forma calibrado con una familia no sirve para
     otra.
@@ -450,10 +451,10 @@ perjudicar a otra.
 \end{itemize}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Las cuatro etapas de procesamiento digital}
+\section{Las Cuatro Etapas de Procesamiento Digital}
 \label{S:mca-etapas}
 
-Podemos subdividir el procesamiento de este módulo en cuatro etapas por evento,
+El procesamiento de este módulo puede subdividirse en cuatro etapas por evento,
 presentadas brevemente en la Sec.~\ref{S:mca-descripcion-minima}:
 \begin{enumerate}
   \item \textbf{Identificación del comienzo del evento}.
@@ -467,13 +468,13 @@ cálculo de los estadísticos y su publicación dependen fuertemente de la
 arquitectura, y se describen junto con su implementación en el
 Cap.~\ref{C:implmca}.
 
-\subsection{Determinación del comienzo del evento}
+\subsection{Determinación del Comienzo del Evento}
 \label{S:mca-comienzo-evento}
 
-Es el mecanismo con el que determinamos la \textbf{presencia de un evento}. A
-estos mecanismos los llamamos \textbf{fuentes de disparo}: son señales de control
-para el flujo de datos (llamado \emph{datapath}). En nuestro sistema contamos
-con múltiples fuentes, que se presentan a continuación:
+Es el mecanismo con el que se determina la \textbf{presencia de un evento}. A
+estos mecanismos se los llama \textbf{fuentes de disparo}: son señales de control
+para el flujo de datos (llamado \emph{datapath}). El sistema cuenta con
+múltiples fuentes, que se presentan a continuación:
 \begin{itemize}
   \item \emph{Triggers} por \textbf{condiciones sobre la señal digitalizada por el
     ADC}:
@@ -489,8 +490,8 @@ con múltiples fuentes, que se presentan a continuación:
     \item Otros tipos habituales en los osciloscopios, como el disparo por ancho
       de pulso o por ausencia de señal (\emph{timeout}), no se implementaron.
   \end{itemize}
-  \item \textbf{\emph{Trigger} digital externo}: utilizamos alguna señal digital
-    externa como fuente.
+  \item \textbf{\emph{Trigger} digital externo}: se utiliza alguna señal
+    digital externa como fuente.
   \item \textbf{\emph{Trigger} manual}: el disparo se ordena por software.
   \item \textbf{Generador de señales} (ASG): el generador del propio sistema
     marca los momentos de interés de la señal que genera.
@@ -499,22 +500,22 @@ con múltiples fuentes, que se presentan a continuación:
 Las fuentes se pueden combinar: el disparo de cada canal es el OR de las fuentes
 habilitadas por una máscara (ver Cap.~\ref{C:multitrigger}).
 
-Una vez determinado el \textbf{inicio} de un evento tenemos que determinar su
-final. En la Sec.~\ref{S:mca-final-evento} presentamos los criterios de finalización.
+Una vez determinado el \textbf{inicio} de un evento hay que determinar su
+final. En la Sec.~\ref{S:mca-final-evento} se presentan los criterios de finalización.
 
-\subsection{Determinación del final del evento}
+\subsection{Determinación del Final del Evento}
 \label{S:mca-final-evento}
 
 Una vez que un disparo abrió la ventana de análisis, hay que decidir cuándo
-cerrarla. Implementamos dos métodos:
+cerrarla. Se implementaron dos métodos:
 \begin{enumerate}
   \item \textbf{Por ancho fijo}:
   \begin{itemize}
-    \item Damos como parámetro una cantidad $N$ de muestras a analizar.
+    \item Se da como parámetro una cantidad $N$ de muestras a analizar.
     \item Es útil cuando la variación del ancho del pulso es pequeña,
       generalmente con una fuente conocida.
-    \item Si sobredimensionamos el largo de la ventana podemos bloquear el pulso
-      siguiente; si lo subestimamos, no tenemos en cuenta toda la relajación del
+    \item Si se sobredimensiona el largo de la ventana, se puede bloquear
+      el pulso siguiente; si se lo subestima, no se tiene en cuenta toda la relajación del
       pulso.
   \end{itemize}
   \item \textbf{Por histéresis}:
@@ -526,7 +527,7 @@ cerrarla. Implementamos dos métodos:
   \end{itemize}
 \end{enumerate}
 
-Si aplicamos ambas técnicas a un mismo tren de pulsos obtenemos la
+Al aplicar ambas técnicas a un mismo tren de pulsos se obtiene la
 Fig.~\ref{f:mca-politicas-final}, en la que se marca en gris el tiempo con la
 ventana abierta. En la primera fila (a), la política de ancho fijo subestima el
 ancho de los pulsos: la ventana cierra mientras la cola sigue por encima del
@@ -558,7 +559,7 @@ re-armado vuelve a poner disponible el sistema para un nuevo disparo, y en un
 disparo por nivel ocurre recién cuando la señal baja de \codigo{thr\_lo}. Con la
 ventana por histéresis ambos coinciden, porque ocurren en el mismo nivel; con la
 ventana fija no, y entre ambos el sistema queda bloqueado (el intervalo rayado
-de la Fig.~\ref{f:mca-politicas-final}). En nuestra implementación ese intervalo
+de la Fig.~\ref{f:mca-politicas-final}). En la implementación de este trabajo ese intervalo
 se cuenta por separado (ver Sec.~\ref{S:implmca-particion}).
 
 \subsection{\texorpdfstring{\emph{Pileup}}{\emph{Pileup}}}
@@ -574,15 +575,15 @@ siguientes parámetros:
     los arribos son un proceso de Poisson de tasa $\lambda$,
     $\mathrm{PP}(\lambda)$, y los tiempos entre arribos siguen una exponencial,
     $\mathrm{EXP}(\lambda)$.
-  \item La distribución de las alturas de los pulsos superpuestos: las suponemos
-    independientes, de modo que el segundo pulso tiene la misma distribución de
+  \item La distribución de las alturas de los pulsos superpuestos: se las
+    supone independientes, de modo que el segundo pulso tiene la misma distribución de
     alturas que el primero.
   \item La familia de pulsos (el conformado).
 \end{enumerate}
 
-En la Fig.~\ref{f:mca-pileup} comparamos la distribución de alturas ($dN/dH$)
-medida para pulsos de dos familias. En la primera fila tenemos un pulso unipolar
-con cola positiva, del tipo CR-RC, mientras que en la segunda tenemos un pulso
+En la Fig.~\ref{f:mca-pileup} se compara la distribución de alturas ($dN/dH$)
+medida para pulsos de dos familias. En la primera fila hay un pulso unipolar
+con cola positiva, del tipo CR-RC, mientras que en la segunda hay un pulso
 bipolar, cuya cola es negativa. Cuando el segundo pulso monta sobre la cola del
 primero, en el primer caso su altura se sobreestima y aparece un exceso de
 cuentas a alturas mayores que la del pico real; en el segundo caso se subestima
@@ -601,7 +602,7 @@ Este tipo de distorsión es \textbf{compensable} mediante las siguientes dos
 técnicas:
 \begin{itemize}
   \item Tratamiento teórico o simulado: suponiendo los cuatro parámetros
-    anteriores podemos estimar la distribución real. Esta compensación puede
+    anteriores puede estimarse la distribución real. Esta compensación puede
     calcularse de forma teórica o aproximarse mediante Monte-Carlo.
   \item Recuperación en tiempo real: con un sistema de \textbf{seguimiento de
     línea de base}, que estima la amplitud que aportan los pulsos previos y la
@@ -609,10 +610,10 @@ técnicas:
     Sec.~\ref{S:implmca-linea-base} se expande sobre este tema.
 \end{itemize}
 
-\subsection{Métodos de recuperación de pulso: seguimiento de línea de base}
+\subsection{Métodos de Recuperación de Pulso: Seguimiento de Línea de Base}
 \label{S:mca-recuperacion-pulso}
 
-Tenemos cuatro posibles formas de tratar el \emph{pileup}, que se presentan en la
+Hay cuatro formas posibles de tratar el \emph{pileup}, que se presentan en la
 Fig.~\ref{f:mca-metodos-recuperacion}:
 \begin{enumerate}
   \item \textbf{No compensar}: calcular el estadístico de la superposición.
@@ -631,7 +632,7 @@ complejidad de HW.\label{f:mca-metodos-recuperacion}}
 \end{figure}
 
 La opción de descarte (2) puede ser más que suficiente si los pulsos son
-\textbf{independientes en el tiempo}. En ese caso tenemos una reducción en la
+\textbf{independientes en el tiempo}. En ese caso hay una reducción en la
 cantidad de eventos medidos (y, en consecuencia, en la significancia
 estadística), que se resuelve fácilmente aumentando el tiempo de medición.
 
@@ -659,7 +660,7 @@ que tienen un criterio de corrección:
     Sec.~\ref{S:implmca-recuperacion}.
 \end{itemize}
 
-\subsection{\texorpdfstring{\emph{Amplitude walk}}{\emph{Amplitude walk}}}
+\subsection{\texorpdfstring{\emph{Amplitude Walk}}{\emph{Amplitude Walk}}}
 \label{S:mca-amplitude-walk}
 
 Es la \textbf{diferencia temporal en el disparo} de eventos de una misma familia
@@ -680,16 +681,16 @@ Sin embargo, la detección del pulso de 1600~ADU ocurre \qty{8.8}{\nano\second}
 antes que la del de 400~ADU, y \qty{39.4}{\nano\second} antes que la del de
 150~ADU: el pulso más grande cruza el umbral primero porque sube más rápido.
 
-De esta forma tenemos una distribución de largos de la \textbf{ventana de tiempo
+De esta forma se obtiene una distribución de largos de la \textbf{ventana de tiempo
 previa al disparo}: la porción de la subida que queda antes del disparo depende
-de la amplitud. Generalmente nos importa su valor máximo, que corresponde a los
+de la amplitud. Generalmente interesa su valor máximo, que corresponde a los
 pulsos más chicos. Según el conformado esto puede no ser un problema; es peor
 para conformados con tiempos de subida lentos, especialmente para el CR-RC$^4$.
 El \emph{walk} también corre el cierre por histéresis, y mucho más, porque ese cruce
 ocurre sobre la cola exponencial: en la Fig.~\ref{f:mca-amplitude-walk}(a) los
 cierres de los tres pulsos se separan \qty{3.91}{\micro\second}.
 
-En nuestra implementación se decidió que la ventana de tiempo previa al disparo
+En la implementación de este trabajo se decidió que la ventana de tiempo previa al disparo
 sea fija: la señal se retrasa una cantidad configurable de ciclos antes de
 entrar a la ventana, de modo que el pie del pulso ya esté adentro cuando llega
 el disparo. Para la altura máxima es una buena decisión, porque la subida no se
@@ -704,26 +705,26 @@ señal con la línea de base restada (ver
 Sec.~\ref{S:implmca-linea-base}).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Tiempo muerto y tiempo vivo}
+\section{Tiempo Muerto y Tiempo Vivo}
 \label{S:mca-tiempo-muerto}
 
-Inicialmente definimos el tiempo muerto como \textbf{el tiempo en el cual el
+Inicialmente se define el tiempo muerto como \textbf{el tiempo en el cual el
 sistema no puede procesar un nuevo evento de la forma deseada}; el tiempo vivo
 es su complemento. Sus causas incluyen limitaciones en cada una de las secciones
 del sistema. Reducirlo es la razón principal de la existencia del MCA: como
 procesa cada evento en el hardware y sólo transfiere el histograma, su tiempo
 muerto es un orden de magnitud menor que el de la captura de trazas con el
 módulo de osciloscopio (OSC). En la Sec.~\ref{S:intro-hw-back-pressure}
-describimos cómo \textbf{medir} y diseñar un sistema para reducir al máximo el
+se describe cómo \textbf{medir} y diseñar un sistema para reducir al máximo el
 tiempo muerto de medición.
 
-\subsection{Modelos fundamentales de tiempo muerto}
+\subsection{Modelos Fundamentales de Tiempo Muerto}
 \label{S:mca-modelos-tiempo-muerto}
 
 Por el tiempo muerto, la tasa registrada $m$ es menor que la tasa real de
-eventos $n$. Para corregirla necesitamos un modelo que vincule ambas, y todo
-modelo depende del tiempo muerto $\tau$. En esta sección presentamos los dos
-modelos más sencillos y mostramos por qué \textbf{necesitamos determinar $\tau$
+eventos $n$. Para corregirla se necesita un modelo que vincule ambas, y todo
+modelo depende del tiempo muerto $\tau$. En esta sección se presentan los
+dos modelos más sencillos y se muestra por qué \textbf{es necesario determinar $\tau$
 con precisión}: la corrección amplifica cualquier error en $\tau$, y la
 amplificación crece con la tasa.
 
@@ -745,7 +746,7 @@ modelos. En el no paralizable cada período muerto dura $\tau$; en el
 paralizable los arribos perdidos lo extienden.\label{f:mca-tren-rho05}}
 \end{figure}
 
-Para cada uno de estos modelos podemos calcular los parámetros importantes, como
+Para cada uno de estos modelos pueden calcularse los parámetros importantes, como
 la fracción de tiempo vivo, la fracción de eventos aceptados, el largo promedio
 de la ventana muerta y, el más importante de todos, la \textbf{tasa registrada
 en función de la tasa incidente}. En la Tabla~\ref{t:mca-tiempo-muerto} se
@@ -780,7 +781,7 @@ Máximo                    & no tiene, es monótona
 \end{tabular}
 \end{table}
 
-En la Fig.~\ref{f:mca-tasa-registrada} representamos la \textbf{tasa medida
+En la Fig.~\ref{f:mca-tasa-registrada} se representa la \textbf{tasa medida
 normalizada} $m\tau$ \textbf{en función de la tasa incidente normalizada}
 $n\tau$, en el estado estacionario, para ambos modelos. El producto
 $\rho = n\tau$ es la cantidad promedio de eventos incidentes durante una ventana
@@ -813,7 +814,7 @@ Por otro lado, la tasa real no se mide: se \textbf{estima} invirtiendo el
 modelo, $\hat n(m, \tau)$, y esa estimación hereda los errores de las dos
 magnitudes que entran en ella. El error en la tasa medida $m$ es estadístico y
 se reduce midiendo más tiempo; el error en $\tau$ depende de qué tan bien
-conozcamos el sistema. Para ver cuánto pesa cada uno propagamos a primer orden:
+se conozca el sistema. Para ver cuánto pesa cada uno, se propaga a primer orden:
 \begin{equation}
   \delta \hat n = \frac{\partial \hat n}{\partial m}\,\delta m
                 + \frac{\partial \hat n}{\partial \tau}\,\delta \tau
@@ -827,7 +828,7 @@ sensibilidad}~\cite{GUM2008} de la medición, se calculan de forma directa:
   \frac{\partial \hat n}{\partial \tau} = \frac{m^2}{(1-m\tau)^2}
   \label{e:mca-sensibilidad-np}
 \end{equation}
-Pasamos a errores relativos, que son los que entrega la estadística de conteo y
+Se pasa a errores relativos, que son los que entrega la estadística de conteo y
 los que tiene sentido reportar, dividiendo por $\hat n$ y usando
 $n\tau = m\tau/(1-m\tau)$:
 \begin{equation}
@@ -868,7 +869,7 @@ producto y normalizando cada coeficiente de sensibilidad:
   \end{gathered}
   \label{e:mca-E}
 \end{equation}
-Llamamos a $E$ el \textbf{término de amplificación de error}. Es la pendiente de
+Se denomina $E$ al \textbf{término de amplificación de error}. Es la pendiente de
 la curva de calibración en escala logarítmica,
 $E = d\ln(n\tau)/d\ln(m\tau)$: la corrección amplifica los errores exactamente
 en la medida en que esa curva se aplana. Como $m$ y $\tau$ son magnitudes
@@ -896,13 +897,13 @@ no paralizable y de \qty{1}{\percent} en el paralizable; a $n\tau = 0,9$, en
 \qty{0.9}{\percent} y \qty{9}{\percent}, respectivamente. Además, este error es
 \textbf{sistemático}: a diferencia del de $m$, no se reduce aumentando el tiempo
 de medición. La incerteza en $\tau$ fija entonces un piso a la exactitud de la
-tasa corregida y, con él, la tasa máxima a la que podemos trabajar con una
-exactitud dada. Por eso \textbf{necesitamos determinar $\tau$ con precisión}, y
+tasa corregida y, con él, la tasa máxima a la que se puede trabajar con una
+exactitud dada. Por eso \textbf{es necesario determinar $\tau$ con precisión}, y
 no tomarlo de un valor nominal: un $\tau$ mal determinado produce variaciones
 grandes en las tasas corregidas, justamente en el régimen de tasas altas, que es
 donde la corrección más importa.
 
-Si graficamos ambos coeficientes obtenemos la
+Al graficar ambos coeficientes se obtiene la
 Fig.~\ref{f:mca-amplificacion}: el panel (a) muestra $E$, el factor que pesa el
 error en la tasa medida, y el (b) muestra $E-1$, el que pesa el error en el
 tiempo muerto, ambos contra $\rho = n\tau$. En el modelo no paralizable la
@@ -928,12 +929,11 @@ tasas o alguna medición auxiliar, no es posible decidir cuál de las dos
 correcciones es la correcta.
 
 \begin{destacado}
-Es así que nos propusimos que nuestro sistema tuviera la capacidad de
+Es así que se buscó que el sistema tuviera la capacidad de
 \textbf{reportar la distribución del tiempo muerto} y la cantidad de
 \textbf{eventos rechazados}, de modo de medir el tiempo muerto en cada
 adquisición en lugar de suponerlo, y de poder analizar posteriormente qué tan
-válidos son los resultados obtenidos y cuál de los dos modelos aplica a nuestro
-sistema.
+válidos son los resultados obtenidos y cuál de los dos modelos aplica al sistema.
 \end{destacado}
 
 Esto es necesario porque cuál de los modelos aplica mejor \textbf{depende de los
@@ -951,14 +951,14 @@ pulso encuentra al sistema libre y no se pierde ninguno; con arribos de Poisson,
 en cambio, se pierde una fracción $\approx n\tau$ a cualquier tasa, porque los
 arribos se agrupan. Una eficiencia medida con un generador periódico es una
 propiedad del estímulo y no del equipo, y no puede trasladarse a una fuente
-radiactiva. Por eso, para caracterizar el tiempo muerto usamos también trenes
+radiactiva. Por eso, para caracterizar el tiempo muerto se usaron también trenes
 de pulsos con arribos de Poisson.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Características de mérito del sistema}
+\section{Características de Mérito del Sistema}
 \label{S:mca-merito}
 
-Con estas caracterizamos la desviación, RMS o máxima, de la respuesta del
+Con estas se caracteriza la desviación, RMS o máxima, de la respuesta del
 sistema respecto de la esperada. La caracterización experimental consiste en
 inyectar una secuencia de pulsos conocida y analizar la distribución obtenida.
 En la Fig.~\ref{f:mca-merito} se presentan los tres parámetros más importantes
@@ -974,7 +974,7 @@ El mismo pico de referencia (línea de trazos) visto con cada defecto por
 separado. Datos sintéticos.\label{f:mca-merito}}
 \end{figure}
 
-\subsection{Resolución FWHM}
+\subsection{Resolución: Ancho a Media Altura}
 \label{S:mca-fwhm}
 
 Es el \textbf{ancho del pico a media altura}, de ahí su nombre: \emph{full width
@@ -986,7 +986,7 @@ y la única de las tres métricas que no se compensa por software, porque el
 ensanchamiento es aleatorio. Cuando el pico se ensancha, dos líneas cercanas
 dejan de separarse.
 
-\subsection{No linealidad integral (INL)}
+\subsection{No Linealidad Integral}
 \label{S:mca-inl}
 
 El amplificador ideal consiste en una ganancia lineal $G$, de forma que la
@@ -1014,10 +1014,10 @@ la calcula con la siguiente expresión
 \end{equation}
 y generalmente se la expresa en porcentaje del rango barrido o del fondo de
 escala. Como es un error sistemático, la INL se puede compensar con una
-calibración. La curva medida en nuestro sistema se presenta en la
+calibración. La curva medida en este sistema se presenta en la
 Sec.~\ref{S:res-inl-trapecio}.
 
-\subsection{No linealidad diferencial (DNL)}
+\subsection{No Linealidad Diferencial}
 \label{S:mca-dnl}
 
 Es la \textbf{variación} del \textbf{ancho de cada canal respecto del
@@ -1033,7 +1033,7 @@ señal}: deforma los picos, sesga el área y el centroide, y en el peor caso
 genera picos falsos. Cuando es periódica (típico de los ADC, en las transiciones
 de bits) produce un rizado regular en todo el espectro.
 
-\subsection{Resolución de par de pulsos}
+\subsection{Resolución de Par de Pulsos}
 \label{S:mca-par-pulsos}
 
 Es la capacidad de un sistema de \textbf{disparo} de distinguir dos pulsos
@@ -1043,18 +1043,18 @@ es la capacidad de recuperar los estadísticos de los pulsos originales a partir
 de su superposición; para ello, ver la
 Sec.~\ref{S:implmca-linea-base}.
 
-\subsection{Selección del tipo de bineado}
+\subsection{Selección del Tipo de Bineado}
 \label{S:mca-bineado}
 
-Podemos configurar el módulo de forma que el indexado de la memoria de
+El módulo puede configurarse de forma que el indexado de la memoria de
 acumulación tenga \textbf{dos índices en lugar de uno solo}, con lo que el
-histograma medido se vuelve 2D. Esto nos da dos opciones:
+histograma medido se vuelve 2D. Esto da dos opciones:
 \begin{enumerate}
   \item Histograma 1D de $2^N$ divisiones.
   \item Histograma 2D de $2^{N_1} \times 2^{N_2}$ divisiones.
 \end{enumerate}
 
-Como empleamos división uniforme en ambos casos, la demanda de memoria en el
+Como se emplea división uniforme en ambos casos, la demanda de memoria en el
 caso 2D escala con el producto de las divisiones, $2^{N_1+N_2}$. Con la misma
 memoria que un histograma 1D de $2^N$ canales, el 2D reparte los bits entre los
 dos ejes, $N_1 + N_2 = N$, y cada eje queda con mucha menos resolución.

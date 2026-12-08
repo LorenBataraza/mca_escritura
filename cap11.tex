@@ -1,14 +1,14 @@
 % Origen: Secciones/PI - Conclusiones y Futuros Pasos.md
-\chapter{Conclusiones y futuros pasos}
+\chapter{Conclusiones y Futuros Pasos}
 \label{C:conclusiones}
 
 % Figuras de ESTE capítulo + las compartidas. Siempre al principio del archivo.
 \graphicspath{{figs/cap11/}{figs/comunes/}}
 
 \begin{destacado}
-En este capítulo resumimos el sistema implementado: los parámetros fijados en la
+En este capítulo se resume el sistema implementado: los parámetros fijados en la
 síntesis y la ocupación de la FPGA, las figuras de mérito medidas del hardware y
-del software, y las conclusiones que sacamos de ellas. Cerramos con los pasos
+del software, y las conclusiones que se extraen de ellas. El capítulo cierra con los pasos
 que quedan para llevar el sistema a una medición con un detector real y para
 mejorarlo.
 \end{destacado}
@@ -17,16 +17,16 @@ mejorarlo.
 \section{Conclusiones}
 \label{S:concl}
 
-Implementamos un analizador multicanal y un osciloscopio por eventos sobre la
+Se implementaron un analizador multicanal y un osciloscopio por eventos sobre la
 Red Pitaya STEMlab 125-14. Todo el procesamiento de los pulsos corre en la PL:
 el disparo, la medición de la amplitud y de la forma, el histograma y la captura
 de las trazas. El PS se queda con el control, la adquisición y el guardado. El
 sistema final es el TOP de integración con el anillo de eventos
-(Cap.~\ref{C:top}), y lo caracterizamos
-con \codigo{gen\_pulsos} en el lazo digital y en el canal analógico
+(Cap.~\ref{C:top}), y se lo
+caracterizó con \codigo{gen\_pulsos} en el lazo digital y en el canal analógico
 OUT1 $\rightarrow$ IN1 (Cap.~\ref{C:resultados}).
 
-\subsection{Parámetros del sistema implementado}
+\subsection{Parámetros del Sistema Implementado}
 \label{S:concl-parametros}
 
 En la Tabla~\ref{t:concl-parametros} se presentan los parámetros fijados en la
@@ -79,15 +79,15 @@ FPGA & LUT & 14\,358 de 17\,600 (\qty{81.6}{\percent}) \\ \hline
 El diseño ocupa las 4400 \emph{slices} de la Zynq-7010, con el \qty{81.6}{\percent} de
 las LUT, y cierra el \emph{timing} a \qty{125}{\mega\hertz} con
 \qty{8}{\pico\second} de margen. Para hacer lugar al anillo y a
-\codigo{gen\_pulsos} sacamos la captura del osciloscopio por AXI, que el anillo
-reemplaza, y bajamos el MCA de 4 a 3 ranuras y de 4 a 3 formas, lo que costó
+\codigo{gen\_pulsos} se quitó la captura del osciloscopio por AXI, que el
+anillo reemplaza, y se bajó el MCA de 4 a 3 ranuras y de 4 a 3 formas, lo que costó
 cerca del \qty{1}{\percent} de la tasa en la línea. La placa quedó llena: un
 bloque nuevo pide sacar otro o pasar a una FPGA más grande.
 
-\subsection{Desempeño del hardware}
+\subsection{Desempeño del Hardware}
 \label{S:concl-hw}
 
-En la Tabla~\ref{t:concl-hw} se resumen las figuras de mérito que medimos con
+En la Tabla~\ref{t:concl-hw} se resumen las figuras de mérito que se midieron con
 \codigo{gen\_pulsos}. Salvo que se diga otra cosa, son con 3 ranuras, el banco
 de trapecios y la base fija.
 
@@ -139,7 +139,7 @@ Ajuste del polo-cero & error nulo en $\Delta M = +0,03$ a
 \end{tabularx}
 \end{table}
 
-De estas mediciones sacamos cinco conclusiones.
+De estas mediciones se extraen cinco conclusiones.
 
 \textbf{La cadena digital no agrega un error medible.} En el lazo digital la INL
 del trapecio queda por debajo de \qty{0.002}{\percent}~FS y las líneas se
@@ -184,16 +184,16 @@ rasgos suyos explican casi todo lo que el modo analógico agrega:
     no pasa de 0,43 a 0,53~M/s.
 \end{itemize}
 
-Estos dos rasgos son del montaje de generación interna, y todavía no separamos
-cuánto viene de la salida y cuánto de la entrada; con un detector sólo se usa la
+Estos dos rasgos son del montaje de generación interna, y todavía no se
+separó cuánto viene de la salida y cuánto de la entrada; con un detector sólo se usa la
 entrada. La conclusión, igual, vale para cualquier canal: antes de medir hay que
 caracterizarlo, y una cola lenta hay que compensarla antes del MCA, como el
 polo-cero compensa la caída del pulso.
 
-\subsection{Desempeño del software}
+\subsection{Desempeño del Software}
 \label{S:concl-sw}
 
-En el software medimos cuánto cuesta cada capa del camino de los datos. Los
+En el software se midió cuánto cuesta cada capa del camino de los datos. Los
 resultados se resumen en la Tabla~\ref{t:concl-sw}.
 
 \begin{table}[H]
@@ -252,11 +252,11 @@ segura para leer trazas de 32 muestras desde C está por debajo de 200~k/s.
 
 En resumen, el procesamiento en la PL rinde lo que permite la estadística de los
 arribos. Lo que queda por mejorar está en el canal analógico, en la estabilidad
-con la temperatura, que todavía no medimos, y en el camino de las trazas por el
+con la temperatura, que todavía no se midió, y en el camino de las trazas por el
 PS.
 
 %==============================================================================
-\section{Posibles futuros pasos}
+\section{Posibles Futuros Pasos}
 \label{S:concl-futuros}
 
 A continuación se describen algunos de los pasos que quedan para llevar el
@@ -271,7 +271,7 @@ sistema a una medición real y para mejorarlo.
     mismo detector y la misma fuente, contra un MCA digital comercial. Antes se
     puede comparar en papel con sus especificaciones, cuidando que las cifras
     sean comparables: la INL, por ejemplo, la dan sobre casi todo el rango, y la
-    nuestra está medida hasta 3200~ADU.
+    de este trabajo está medida hasta 3200~ADU.
   \item \textbf{Obtener \emph{feedback} de usuarios y comprobar la facilidad de uso de
     la API y la GUI.} Darle el sistema a usuarios del laboratorio con una tarea
     fija, como calibrar el canal, adquirir un espectro y guardar las trazas, y
@@ -301,7 +301,7 @@ sistema a una medición real y para mejorarlo.
   \item \textbf{Testear en otras plataformas con mayor cantidad de recursos.} La
     Zynq-7010 quedó llena. Probar el diseño en una plataforma con más recursos,
     como una con la Zynq-7020, que tiene unas tres veces más lógica, permitiría
-    recuperar la ranura y la forma del banco que sacamos, y agregar los bloques
+    recuperar la ranura y la forma del banco que se quitaron, y agregar los bloques
     de esta lista.
   \item \textbf{Agregar coincidencias y anticoincidencias.} Con dos detectores
     en IN1 e IN2, o con un detector y un blindaje activo. El análisis y el

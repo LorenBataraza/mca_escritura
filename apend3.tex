@@ -1,12 +1,12 @@
 % Origen: sección "Apéndice" de Secciones/PI - Implementacion Multitrigger.md
 % (Detalles de los submódulos, Mapa de memoria y Verificación).
-\chapter{Detalles del multitrigger}
+\chapter{Detalles del Multitrigger}
 \label{C:ap-mt}
 
 % Figuras de este apéndice + las compartidas.
 \graphicspath{{figs/apendices/}{figs/comunes/}}
 
-\section{Detalles de los submódulos}
+\section{Detalles de los Submódulos}
 \label{S:ap-mt-submodulos}
 
 A continuación se presentan las decisiones de diseño de los submódulos con
@@ -21,7 +21,7 @@ presenta la interfaz del módulo completo.
 Interfaz del multitrigger, \codigo{mt\_top}.\label{f:ap-mt-interfaz}}
 \end{figure}
 
-\subsection{Disparo por pendiente \texorpdfstring{\texttt{mt\_slope\_trig}}{mt\_slope\_trig}}
+\subsection{Disparo por Pendiente \texorpdfstring{\texttt{mt\_slope\_trig}}{mt\_slope\_trig}}
 \label{S:ap-mt-slope}
 
 Compara el umbral contra una derivada suavizada de la
@@ -47,7 +47,7 @@ re-arranque, y una toma más vieja que eso lee 0. Así $s$ es exactamente el
 filtro aplicado a una señal sin historia previa, y mientras la ventana de
 $2L + G$ muestras no se llena no sale ningún pulso.
 
-\subsection{Disparo por polo-cero \texorpdfstring{\texttt{mt\_pz\_trig}}{mt\_pz\_trig}}
+\subsection{Disparo por Polo-cero \texorpdfstring{\texttt{mt\_pz\_trig}}{mt\_pz\_trig}}
 \label{S:ap-mt-pz}
 
 Compara el umbral contra la salida de un trapecio corto con cancelación del
@@ -108,7 +108,7 @@ Estos registros vivían en el bus del osciloscopio, mezclados con los suyos y
 atados a su misma respuesta; pasarlos a un bus propio le da al multitrigger su
 propio borde.
 
-\section{Mapa de memoria}
+\section{Mapa de Memoria}
 \label{S:ap-mt-mapa}
 
 En la Tabla~\ref{t:ap-mt-mapa} se presentan los registros del multitrigger con

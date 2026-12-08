@@ -1,11 +1,11 @@
 % Origen: sección "Apéndice" de Secciones/PI - Hardware empleado.md
-\chapter{Complementos del hardware empleado}
+\chapter{Complementos del Hardware Empleado}
 \label{C:ap-hw}
 
 % Figuras de este apéndice + las compartidas.
-\graphicspath{{figs/apendices/}{figs/comunes/}}
+\graphicspath{{figs/apendices/}{figs/cap2/}{figs/comunes/}}
 
-\section{Criterios de selección de plataforma de HW}
+\section{Criterios de Selección de la Plataforma de Hardware}
 \label{S:ap-hw-criterios}
 
 % Ocupa más de una página: longtable, para que se corte entre filas.
@@ -62,7 +62,7 @@ ZynqBook~\citecap{Crockett2014}{4}.\label{t:ap-hw-criterios}} \\
   Expansibilidad \emph{(facilidad para integrar nueva funcionalidad)} \\ \hline
 \end{longtable}}
 
-\section{Detalles de las CLB}
+\section{Detalles de los Bloques Lógicos Configurables}
 \label{S:ap-hw-clb}
 
 Cada \emph{slice}, a su vez, contiene~\cite{UG474}:
@@ -89,7 +89,162 @@ Cada \emph{slice}, a su vez, contiene~\cite{UG474}:
     interconexión.
 \end{itemize}
 
-\section{Detalles de las entradas analógicas rápidas}
+\section{Procesador Cortex-A9}
+\label{S:hw-cortex-a9}
+
+El Cortex-A9, anunciado en 2007, fue el núcleo de alta gama de la arquitectura
+\textbf{ARMv7-A} (presentada en 2005 con el Cortex-A8) hasta la llegada del
+Cortex-A15. Está diseñado para correr sistemas operativos
+completos~\cite{DDI0388}. El Zynq-7010 de la placa trae \textbf{dos núcleos a
+667~MHz} (grado de velocidad $-1$)~\cite{DS190}. La jerarquía de memoria del
+procesador se presenta en la Fig.~\ref{f:hw-memoria-a9}.
+
+\begin{figure}[H]
+\centering\includegraphics{cap2_jerarquia_memoria_a9}
+\caption[Jerarquía de la memoria del APU]{%
+Jerarquía de la memoria del APU.\label{f:hw-memoria-a9}}
+\end{figure}
+
+El tamaño de cada bloque condiciona en gran medida el rendimiento real. En orden
+creciente de tamaño y de tiempo de acceso están la caché de nivel 1 (L1), la
+caché de nivel 2 (L2), la memoria en chip (OCM) y la DDR3 externa; sus
+características se presentan en la Tabla~\ref{t:hw-memorias}.
+
+\begin{table}[H]
+\centering
+\caption[Niveles de memoria del PS del Zynq-7010]{%
+Niveles de memoria del PS del Zynq-7010 en la STEMlab
+125-14~\cite{UG585}.\label{t:hw-memorias}}
+\small
+\begin{tabularx}{\textwidth}{|l|l|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+\encabezado \textbf{Nivel} & \textbf{Tamaño} & \textbf{Organización}
+  & \textbf{Alcance} \\ \hline
+\textbf{L1 instrucciones} & 32~KB por núcleo & 4 vías & privado de cada núcleo \\ \hline
+\textbf{L1 datos} & 32~KB por núcleo & 4 vías & privado de cada núcleo \\ \hline
+\textbf{L2 unificada} & 512~KB & 8 vías (controlador PL310)
+  & compartida por los dos núcleos \\ \hline
+\textbf{OCM} & 256~KB & SRAM en el die, sin caché
+  & los dos núcleos \textbf{y la PL} \\ \hline
+\textbf{DDR3 externa} & 512~MB en esta placa & 16 bits a 533~MHz
+  & $\sim$2,1~GB/s de pico teórico \\ \hline
+\end{tabularx}
+\end{table}
+
+Cada núcleo tiene una \emph{memory management unit} (MMU)~\cite{DDI0406C}, que
+traduce, página por página, las direcciones \textbf{virtuales} que usa el
+software a las direcciones \textbf{físicas} que salen al bus. Sus tareas son:
+\begin{enumerate}
+  \item \textbf{Aislamiento}: cada \textbf{proceso} tiene su propio mapa de
+    memoria virtual y no puede nombrar la memoria de otro proceso. Los dos
+    núcleos, en cambio, comparten la memoria física y el mismo \emph{kernel}; por eso
+    hace falta la SCU que se describe más abajo.
+  \item \textbf{Eficiencia en el manejo de memoria}: el sistema operativo asigna
+    la memoria en páginas, asocia cada región virtual contigua a páginas físicas
+    que pueden estar dispersas y puede reubicarlas sin que el programa se
+    entere.
+  \item \textbf{Manejo de atributos por página}: cada página cuenta con banderas
+    que determinan permisos (acceso: lectura/escritura/ejecución, y modo:
+    usuario/privilegiado) y el \textbf{tipo de memoria}; esta categoría se
+    explica en la Sec.~\ref{S:hw-modelo-memoria}.
+\end{enumerate}
+
+En este proyecto la MMU es el mecanismo por el cual el software llega a la PL:
+abrir \ruta{/dev/mem} y hacer \codigo{mmap} de \codigo{0x4000\_0000} le pide a
+la MMU una entrada de tabla que apunte a los registros de la PL, marcada como no
+cacheable.
+
+La \emph{Snoop Control Unit} (SCU)~\cite{DDI0407}, en cambio,
+\textbf{mantiene coherentes} las cachés L1 de datos de los dos núcleos, es
+decir, garantiza que cada dirección de memoria tenga un único valor vigente.
+Para lograrlo guarda una copia duplicada de los \emph{tags} de las dos L1, de forma que
+sabe en todo momento qué líneas tiene cada núcleo, y así puede husmear
+(\emph{snooping}) \textbf{sólo al que corresponde} en cada acceso conflictivo.
+Qué accesos identifica el sistema como conflictivos depende del esquema de
+coherencia por línea de caché; el más conocido es \textbf{MESI}
+(\emph{Modified / Exclusive / Shared / Invalid}). Para más detalles, ver el
+libro de Nagarajan et al.~\cite{Nagarajan2020}.
+
+Su arquitectura de conjunto de instrucciones (ISA) es la combinación de
+diferentes subconjuntos con objetivos específicos, presentados en la
+Tabla~\ref{t:hw-isa}~\cite{DDI0406C}.
+
+\begin{table}[H]
+\centering
+\caption[Conjuntos de instrucciones del Cortex-A9 y su uso en el proyecto]{%
+Diferentes conjuntos de ISA estándares, la funcionalidad y criterio de diseño
+empleados y la utilización de los mismos en el proyecto actual.
+\label{t:hw-isa}}
+\small
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+\encabezado \textbf{Conjunto} & \textbf{Qué es}
+  & \textbf{Utilización en el proyecto} \\ \hline
+\textbf{ARM (A32)} & Instrucciones de 32 bits de ancho fijo, ejecución
+  condicional en casi todas & Sólo si se compila con \codigo{-marm} \\ \hline
+\textbf{Thumb-2} & mezcla de 16 y 32 bits: $\sim$30~\% menos código con
+  rendimiento equivalente & El que genera gcc por defecto en armhf
+  (Ubuntu/Debian)~\cite{DebianArmHF}: el código de Linux y el de este proyecto
+  \\ \hline
+\textbf{VFPv3} & unidad de punto flotante IEEE-754, simple y \textbf{doble}
+  precisión, 32 registros de 64 bits & \codigo{double} de C, \codigo{float64}
+  de NumPy \\ \hline
+\textbf{NEON (Advanced SIMD)} & SIMD de 128 bits: 16 registros Q de 128 bits,
+  alias de 32 registros D de 64. Enteros de 8/16/32/64 bits y flotante de
+  \textbf{simple precisión} & Lo que vectoriza NumPy en float32 y en enteros;
+  no en float64, su tipo por defecto, porque NEON de ARMv7 no tiene doble
+  precisión \\ \hline
+\textbf{TrustZone} & extensiones de seguridad, mundo seguro/no seguro & --- \\ \hline
+\textbf{Jazelle / ThumbEE} & ejecución de \emph{bytecode}, heredados y obsoletos
+  & --- \\ \hline
+\end{tabularx}
+\end{table}
+
+\section{Entrada Analógica}
+\label{S:hw-adc}
+
+La señal digitalizada es la base del procesamiento en todo el dispositivo. La
+STEMlab 125-14 (y sus variantes Z7020 y 4-Input) usa el conversor
+analógico-digital (ADC) LTC2145-14 de Analog Devices~\cite{LTC2145}; los otros
+modelos cambian de conversor (Tabla~\ref{t:hw-modelos-pitaya}). Sus
+características principales se presentan en la Tabla~\ref{t:hw-ltc2145}.
+
+\begin{table}[H]
+\centering
+\caption[Características del ADC LTC2145-14 y del \emph{front-end} de entrada]{%
+Características principales del ADC LTC2145-14 y del \emph{front-end} de entrada de la
+STEMlab 125-14~\cite{LTC2145,RedPitayaDocs}.\label{t:hw-ltc2145}}
+\small
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.25\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+\encabezado & \textbf{Valor} \\ \hline
+ADC & Analog Devices (ex-Linear) \textbf{LTC2145-14}: dual, 14 bit, 125~MS/s,
+  salida paralela CMOS 1,8~V \\ \hline
+Rango a fondo de escala & \textbf{±1~V} (\emph{jumper} LV) o \textbf{±20~V} (\emph{jumper}
+  HV), por canal, DC \\ \hline
+Máximo absoluto & ±6~V (LV) / ±30~V (HV) \\ \hline
+Impedancia de entrada & 1~M$\Omega$ $\parallel$ 10~pF \\ \hline
+Ancho de banda & DC--50~MHz a $-3$~dB según la medición de Red
+  Pitaya~\cite{RedPitayaFastIn} (Fig.~\ref{f:ap-hw-respuesta-in}); la página
+  de la placa declara DC--60~MHz \\ \hline
+Resolución & 2~V / 16384 = \textbf{122~µV por código en LV} $\Rightarrow$
+  $\approx$ 8192 códigos por volt \\ \hline
+SNR / \emph{jitter} de apertura & \textbf{73,1~dBFS} · \textbf{0,08~ps rms}
+  ($\Rightarrow$ 1,28 cuentas rms de ruido propio) \\ \hline
+Codificación & \emph{offset binary} de \textbf{pendiente negativa}: el \emph{top} la
+  convierte a complemento a 2 \\ \hline
+\end{tabularx}
+\end{table}
+
+Es \textbf{dual}, de muestreo simultáneo de los dos canales, con salida paralela
+CMOS de 1,8~V y alimentación única de 1,8~V. Cada canal llega a la PL por 16
+líneas \codigo{LVCMOS18}: las 14 de datos, $D1[13:0]$ y $D2[13:0]$, y dos que
+salen de pines DNC (\emph{do not connect}) del ADC y no llevan dato en esta
+versión de la placa~\cite{RedPitayaSchematics}; el \emph{top} toma los 14 bits altos.
+Se puede observar en el lado este del bloque U2 de la
+Fig.~\ref{f:ap-hw-frontend}.
+
+\section{Detalles de las Entradas Analógicas Rápidas}
 \label{S:ap-hw-entradas}
 
 En la Fig.~\ref{f:ap-hw-frontend} aparece el \emph{front-end} analógico de las entradas
@@ -135,7 +290,7 @@ documentación de Red Pitaya~\cite{RedPitayaFastIn}. La caída de $-3$~dB está 
 aproximadamente 50~MHz.\label{f:ap-hw-respuesta-in}}
 \end{figure}
 
-\section{Detalles de la salida analógica rápida: DAC}
+\section{Detalles de la Salida Analógica Rápida}
 \label{S:ap-hw-dac}
 
 La STEMlab 125-14 tiene dos salidas analógicas rápidas, OUT1 y OUT2,
@@ -200,7 +355,7 @@ parte, redondea los flancos: un sistema de primer orden con su frecuencia de
 corte en 50~MHz tiene un tiempo de subida (10--90~\%) de
 $0{,}35/f_{-3\,\text{dB}} \approx 7$~ns.
 
-\subsection{El conversor AD9767}
+\subsection{El Conversor AD9767}
 \label{S:ap-hw-ad9767}
 
 El AD9767 es un DAC con salida en corriente. Cada canal entrega un par de
@@ -243,7 +398,7 @@ Los 35~ns de establecimiento son unas 4 muestras: un escalón del DAC no queda
 dentro del 0,1~\% de su valor final hasta la cuarta o quinta muestra, aparte de
 lo que agregue la etapa de salida.
 
-\subsection{Respuesta en frecuencia e impedancia de salida}
+\subsection{Respuesta en Frecuencia e Impedancia de Salida}
 \label{S:ap-hw-respuesta-dac}
 
 En la Fig.~\ref{f:ap-hw-dac-respuesta} se presenta la respuesta en frecuencia
@@ -283,9 +438,134 @@ con un coaxial sin terminar en el otro extremo, la línea queda desadaptada en
 las dos puntas y la señal rebota en el cable. Por la misma razón, la amplitud
 sin carga no se duplica, como pasaría con una fuente de 50~$\Omega$.
 
-La caracterización del canal OUT1 $\rightarrow$ IN1 que usamos en las pruebas de
+La caracterización del canal OUT1 $\rightarrow$ IN1 que se usó en las pruebas de
 generación interna por el canal analógico se presenta en la
 Sec.~\ref{S:res-setup-interna}.
+
+\section{Calibración Recomendada por Red Pitaya}
+\label{S:hw-calibracion}
+
+La placa sale calibrada de fábrica, y los valores se guardan en una memoria
+\textbf{EEPROM no volátil}, que los conserva con la placa apagada. Se puede usar
+la utilidad de línea de comandos \codigo{calib}~\cite{RedPitayaCalib} provista
+por Red Pitaya o la aplicación del bazar. Hay dos tipos de calibración,
+presentados en la Tabla~\ref{t:hw-calibracion}:
+
+\begin{table}[H]
+\centering
+\caption[Tipos de calibración de fábrica de Red Pitaya]{%
+Tipos de calibración de fábrica de Red Pitaya.\label{t:hw-calibracion}}
+\small
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.27\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+\encabezado \textbf{Tipo} & \textbf{Qué corrige} \\ \hline
+\textbf{Calibración DC} & \emph{Offset} y error de ganancia de ADCs y DACs
+  $\rightarrow$ que 1~V medido sean 1~V reales, y que el DAC entregue lo que se
+  le pide. \\ \hline
+\textbf{Calibración en frecuencia} (filtro de ecualización) & Desajuste de los
+  componentes del divisor RC de entrada (resistencias/condensadores del
+  \emph{front-end}), por separado para LV (1:1) y HV (1:20). Corrige la respuesta
+  plana en amplitud, típicamente visible como sobre/subimpulso en un escalón.
+  \\ \hline
+\end{tabularx}
+\end{table}
+
+La documentación de Red Pitaya recomienda recalibrar: tras el primer montaje, una
+vez al año (\emph{drift}), tras cambios ambientales grandes, o si las medidas dejan de
+ser consistentes. Siempre \textbf{a la temperatura normal de operación} de la
+placa.
+
+
+\section{Conectores de Expansión}
+\label{S:hw-conectores}
+
+La placa tiene dos conectores de expansión. El primero, E1, tiene 16 líneas digitales
+de 3,3~V (8 pares, DIO0 a DIO7) que la PL puede usar como entradas o como
+salidas; sus señales se presentan en la Tabla~\ref{t:hw-e1}. En este trabajo
+son la vía de las señales digitales externas. \codigo{DIO0\_P} es la entrada de
+\emph{trigger} externo (\codigo{trig\_ext}): con ella puede usarse la salida de otro
+instrumento, por ejemplo la salida de sincronismo de un generador o la de un
+discriminador, como disparo del sistema, y el multitrigger la usa como fuente de
+disparo o como veto del MCA. En sentido contrario, \codigo{DIO0\_N} puede sacar
+el \emph{trigger} del osciloscopio para disparar un instrumento externo. La dirección
+de cada línea la fija un registro del módulo de \emph{housekeeping}
+(\codigo{red\_pitaya\_hk}), y en \emph{reset} todas son entradas.
+
+En las restricciones del diseño (XDC), cada pin de E1 lleva tres propiedades de
+su \emph{buffer} de entrada/salida~\cite{UG471}:
+\begin{itemize}
+  \item \codigo{IOSTANDARD LVCMOS33}: niveles CMOS de 3,3~V; una entrada lee
+    \codigo{0} por debajo de $\sim$0,8~V y \codigo{1} por encima de
+    $\sim$2,0~V~\cite{DS187}. Una señal de 5~V daña el pin, así que un \emph{trigger}
+    TTL de 5~V necesita un adaptador de nivel, y uno NIM, un conversor NIM-TTL.
+  \item \codigo{DRIVE 8}: la corriente nominal del \emph{driver} de salida, 8~mA por
+    pin, manteniendo los niveles lógicos. Es un valor intermedio entre los que
+    admite LVCMOS33 (4, 8, 12 y 16~mA), suficiente para atacar la entrada de
+    otro instrumento a través de un cable corto.
+  \item \codigo{SLEW FAST}: la velocidad de transición del flanco de salida. El
+    \emph{buffer} tiene dos opciones, \codigo{SLOW} y \codigo{FAST}; \codigo{FAST} da
+    el flanco más abrupto que permite el banco. Es lo que conviene en una señal
+    de \emph{trigger}, porque un flanco más rápido cruza el umbral del receptor con
+    menos incertidumbre temporal (\emph{jitter}). Su costo es una mayor
+    variación de corriente (di/dt): más sobrepico, más acoplamiento a los pines
+    vecinos y, con un cable largo sin terminar, oscilaciones (\emph{ringing}).
+    Para una señal lenta o de control conviene \codigo{SLOW}.
+\end{itemize}
+
+\codigo{DRIVE} y \codigo{SLEW} sólo afectan a las líneas configuradas como
+salida.
+
+\begin{table}[H]
+\centering
+\caption[Señales del conector E1 en la STEMlab 125-14]{%
+Señales del conector E1 en la STEMlab 125-14~\cite{RedPitayaDocs}.
+\label{t:hw-e1}}
+\small
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\encabezado \textbf{Señal} & \textbf{Nombre puerto dentro del \emph{top}}
+  & \textbf{Pines Zynq (125-14)} \\ \hline
+DIO0\_P \ldots{} DIO7\_P & \codigo{exp\_p\_io[7:0]}
+  & G17, H16, J18, K17, L14, L16, K16, M14 \\ \hline
+DIO0\_N \ldots{} DIO7\_N & \codigo{exp\_n\_io[7:0]}
+  & G18, H17, H18, K18, L15, L17, J16, M15 \\ \hline
++3,3~V~$\times$ 2 & --- & --- \\ \hline
+\end{tabularx}
+\end{table}
+
+El segundo conector, E2, está orientado a interfaces analógicas de menor
+velocidad y a comunicaciones (Tabla~\ref{t:hw-e2}).
+
+\begin{table}[H]
+\centering
+\caption[Señales del conector E2 en la STEMlab 125-14]{%
+Señales del conector E2 en la STEMlab 125-14~\cite{RedPitayaDocs}.
+\label{t:hw-e2}}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.15\textwidth}|>{\raggedright\arraybackslash}p{0.13\textwidth}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{0.22\textwidth}|}
+\hline
+\encabezado \textbf{Grupo} & \textbf{Señales} & \textbf{De dónde salen}
+  & \textbf{Nivel / rango} \\ \hline
+Entradas analógicas lentas & AI0--AI3 & \textbf{XADC} del Zynq, pares
+  \codigo{VAUX0/1/8/9} $\rightarrow$ \codigo{vinp\_i[3:0]}/\codigo{vinn\_i[3:0]}
+  (pines B19/A20, C20/B20, E17/D18, E18/E19), vía divisores resistivos
+  & 0--7~V (la doc vieja decía 0--3,5~V), 12 bit, $\sim$100~kS/s por canal
+  \\ \hline
+Salidas analógicas lentas & AO0--AO3 & \textbf{PL}: \codigo{dac\_pwm\_o[3:0]}
+  (\codigo{red\_pitaya\_pdm} $\leftarrow$ \codigo{red\_pitaya\_ams}, \emph{slot} 4) +
+  filtro RC en la placa & 0--1,8~V, LVCMOS18, \codigo{DRIVE 12}, $\sim$3,2~MS/s
+  de actualización \\ \hline
+SPI & MOSI, MISO, SCK, CS & \textbf{SPI0 del PS por EMIO}: atraviesa la PL
+  (aparece en el \emph{block design}) & 3,3~V \\ \hline
+UART & TX, RX & \textbf{UART1 del PS por MIO 8--9}: no pasa por la PL
+  & 3,3~V \\ \hline
+I2C & SDA, SCL & \textbf{I2C0 del PS por MIO 50--51}: no pasa por la PL, y es
+  el mismo bus de la EEPROM de calibración & 3,3~V \\ \hline
+Alimentación & +5~V, +3,3~V, $-3,4$~V & rieles de la placa
+  & según la doc oficial: 500~mA en +5~V y +3,3~V, 50~mA en $-3,4$~V \\ \hline
+\end{tabularx}
+\end{table}
 
 % Las figuras y tablas son más largas que el texto: sin el \clearpage flotan
 % detrás de las referencias.

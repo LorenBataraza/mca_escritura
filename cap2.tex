@@ -1,25 +1,26 @@
 % Origen: Secciones/PI - Hardware empleado.md
-\chapter{Hardware empleado}
+\chapter{Hardware Empleado}
 \label{C:hw}
 
 % Figuras de ESTE capítulo + las compartidas. Siempre al principio del archivo.
 \graphicspath{{figs/cap2/}{figs/comunes/}}
 
 \begin{destacado}
-En este capítulo se describen (1) por qué necesitamos un módulo de aceleración de
+En este capítulo se describen (1) por qué se necesita un módulo de aceleración de
 hardware en vez de un microcontrolador, (2) qué plataformas de hardware
 programable existen, (3) la plataforma empleada, la Red Pitaya STEMlab 125-14, y
 la arquitectura de su SoC Zynq-7000, y (4) los periféricos de la placa.
+Los criterios de selección de la plataforma, los detalles de la lógica programable y del procesador, y los de las entradas y salidas analógicas, la calibración y los conectores se presentan en el Apéndice~\ref{C:ap-hw}.
 \end{destacado}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Por qué un módulo de aceleración de HW en vez de un microcontrolador}
+\section{Por Qué un Acelerador de Hardware en Lugar de un Microcontrolador}
 \label{S:hw-por-que-acelerador}
 
 La respuesta tiene múltiples razones; los dos factores decisivos son la
-\textbf{tasa de muestreo} y la \textbf{capacidad de procesamiento}. Partimos del
-criterio de diseño: ``el dispositivo debe ser capaz de \textbf{recuperar} pulsos
-con flancos del orden de los $\sim 100\,\text{ns}$''. Si deseamos más de 10
+\textbf{tasa de muestreo} y la \textbf{capacidad de procesamiento}. Se parte
+del criterio de diseño: ``el dispositivo debe ser capaz de \textbf{recuperar} pulsos
+con flancos del orden de los $\sim 100\,\text{ns}$''. Si se desean más de 10
 muestras en el flanco del pulso (\emph{samples per pulse}, $\text{spp}>10$), hay
 que muestrear a $10/100\,\text{ns} = 100$~MSPS o más para resolver su forma.
 
@@ -46,8 +47,8 @@ un conformado analógico con tiempos del orden de los microsegundos y a
 detectores de pico~\cite{Knoll2010}: circuitos analógicos que retienen el valor
 pico (o la carga) hasta una operación de descarga. Esto renuncia a medir la forma
 del pulso, pero es la solución adecuada si el spp es bajo. Si en cambio
-analizamos la \textbf{cantidad de ciclos de reloj disponibles por muestra},
-obtenemos lo presentado en la Tabla~\ref{t:hw-plataformas}.
+se analiza la \textbf{cantidad de ciclos de reloj disponibles por
+muestra}, se obtiene lo presentado en la Tabla~\ref{t:hw-plataformas}.
 
 \begin{table}[H]
 \centering
@@ -83,11 +84,11 @@ trabajo~\cite{STM32F407,STM32H723,TMS320F2837xD,RedPitayaDocs}.
 \end{tabularx}
 \end{table}
 
-Si suponemos que cada canal de muestreo dispone de todo el tiempo de ejecución,
-podemos estimar las operaciones que requiere cada muestra; la suma aproximada se
+Si se supone que cada canal de muestreo dispone de todo el tiempo de ejecución,
+pueden estimarse las operaciones que requiere cada muestra; la suma aproximada se
 presenta en la Tabla~\ref{t:hw-ops}. Con 4 ciclos por muestra, a un µC sólo le
 alcanza para leer el dato y guardarlo en memoria, sin nada del procesamiento que
-buscamos en este proyecto. La estimación además es optimista: supone una
+se busca en este proyecto. La estimación además es optimista: supone una
 operación por ciclo, sin saltos mal predichos ni esperas de memoria. Con los dos
 canales son entre 46 y 56 operaciones por par de muestras, es decir, unas
 6--7~Gop/s a 125~MSPS.
@@ -96,7 +97,7 @@ canales son entre 46 y 56 operaciones por par de muestras, es decir, unas
 \centering
 \caption[Operaciones por muestra del procesamiento en un µC]{%
 Estimación a primer orden de la cantidad de operaciones por muestra que
-requeriría el procesamiento de nuestro proyecto en un µC.\label{t:hw-ops}}
+requeriría el procesamiento de este proyecto en un µC.\label{t:hw-ops}}
 \small
 \begin{tabularx}{\textwidth}{|X|c|}
 \hline
@@ -146,7 +147,15 @@ un µC para este módulo:
 \end{itemize}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Módulos de aceleración de hardware}
+
+Este argumento decidió dónde va cada función: todo lo que se hace por
+muestra se implementó en la PL. Eso incluye las fuentes de disparo del
+multitrigger (Sec.~\ref{S:mt-fuentes}), la medición en ranuras del MCA
+(Sec.~\ref{S:implmca-estimadores}) y la captura de ventanas del osciloscopio
+(Sec.~\ref{S:osc-window-capture}). Como en la PL cada etapa dura un número fijo
+de ciclos, cada módulo cuenta su propio tiempo muerto con contadores en hardware
+(Sec.~\ref{S:implmca-particion} y Sec.~\ref{S:osc-tiempo-muerto}).
+\section{Módulos de Aceleración de Hardware}
 \label{S:hw-modulos-aceleracion}
 
 Estos son \textbf{procesadores especializados}~\cite{Crockett2014} que tienen
@@ -212,7 +221,7 @@ Sus usos son diversos, pero generalmente ocupan los siguientes nichos:
 \end{itemize}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Plataformas de HW programable}
+\section{Plataformas de Hardware Programable}
 \label{S:hw-plataformas-programables}
 
 Las FPGA nacieron en la década de los 80~\cite{Trimberger2015} como herramientas
@@ -247,16 +256,16 @@ relativo de los recursos lógicos de FPGA en años seleccionados.
 \label{f:hw-familias-fpgas}}
 \end{figure}
 
-Es así que decidimos que la familia de placas de desarrollo Red Pitaya, que
+Es así que se decidió que la familia de placas de desarrollo Red Pitaya, que
 contienen un SoC Zynq-7000, representa una buena plataforma de hardware para
 este proyecto. A continuación se la describe en mayor detalle.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Plataforma empleada: Red Pitaya}
+\section{Plataforma Empleada: Red Pitaya}
 \label{S:hw-red-pitaya}
 
 Una plataforma es un sistema especificado, con documentación y soporte, que
-puede utilizarse como herramienta para resolver un problema. Nuestro proyecto
+puede utilizarse como herramienta para resolver un problema. Este proyecto
 utiliza la Red Pitaya STEMlab 125-14; en la Fig.~\ref{f:hw-overview-pitaya} se
 presenta una breve descripción de la placa. El chip cuadrado del centro, debajo
 del disipador, es el SoC Zynq-7000: constituye el elemento central de
@@ -313,11 +322,11 @@ USB & USB-A 2.0 & \textbf{USB-A 2.0} & USB-A 2.0 & USB-A 2.0 & USB-A 2.0
 \end{tabularx}
 \end{table}
 
-En la Sec.~\ref{S:hw-perifericos} se describen en detalle los periféricos; vamos
-a arrancar describiendo al protagonista del sistema en la Sec.~\ref{S:hw-soc}.
+En la Sec.~\ref{S:hw-perifericos} se resumen los periféricos; la
+descripción comienza por el protagonista del sistema, en la Sec.~\ref{S:hw-soc}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Arquitectura SoC: FPGA + µC}
+\section{Arquitectura del Sistema en Chip: FPGA y Procesador}
 \label{S:hw-soc}
 
 Cuando se requería un hilo de trabajo secuencial y programable en una FPGA, se
@@ -343,9 +352,9 @@ eran la forma habitual de agregarle uno a una FPGA, y se siguen usando
   \item Múltiples \emph{cores} dedicados.
 \end{itemize}
 
-Esto nos dice algo muy importante de la estructura del HW: siempre que queremos
-un elemento de control, lo podemos sintetizar de manera independiente. Y esto
-ocurre muy a menudo; por ejemplo, cuando necesitamos mover grandes cantidades de
+Esto dice algo muy importante de la estructura del HW: siempre que se quiere
+un elemento de control, se lo puede sintetizar de manera independiente. Y esto
+ocurre muy a menudo; por ejemplo, cuando se necesita mover grandes cantidades de
 datos en paquetes y de manera no continua, se define un subsistema de memoria
 llamado DMA, \emph{Direct Memory Access}, el cual toma el rol del CPU pero para
 transferencias de datos. Este sería un acelerador pero de transferencia de
@@ -379,7 +388,7 @@ El punto a notar es que el Cortex-A9 doble rinde, en el mejor caso, entre 16 y
 24 veces lo que un \emph{softcore}; los dos núcleos de la placa, a 667~MHz, rinden unas
 12 veces lo que un MicroBlaze. Un \emph{softcore} con MMU, como el MicroBlaze, también
 puede correr Linux~\cite{UG984}: lo que cambia con el \emph{hardcore} es el
-rendimiento, que alcanza para que nuestro sistema deje de trabajar como un
+rendimiento, que alcanza para que el sistema deje de trabajar como un
 embebido y comience a funcionar como una computadora dedicada, con un sistema
 operativo completo.
 
@@ -423,10 +432,10 @@ Representación de un SoC. Extraído del ZynqBook~\cite{Crockett2014}.
 \label{f:hw-interconexiones-soc}}
 \end{figure}
 
-El procesador principal en este proyecto es la PL, así que vamos a comenzar
-describiendo sus características, recursos e interfaces externas.
+El procesador principal en este proyecto es la PL, así que se comienza describiendo
+sus características, recursos e interfaces externas.
 
-\subsection{Arquitectura de la lógica programable (PL)}
+\subsection{Arquitectura de la Lógica Programable}
 \label{S:hw-pl}
 
 Parte de la potencia de la FPGA es su flexibilidad, que se obtiene mediante la
@@ -510,11 +519,16 @@ Zynq~\cite{UG473,UG479,UG472,UG471,UG480}.\label{t:hw-hardmacros}}
 \end{tabularx}
 \end{table}
 
-En nuestra aplicación usamos tanto los recursos de entrada a la PL, con las
+En esta aplicación se usan tanto los recursos de entrada a la PL, con las
 conexiones del ADC, como los de salida de la PL, con la conexión al PS. Se
 describen en la Sec.~\ref{S:hw-interconexiones}.
 
-\subsection{Interconexiones presentes}
+Los recursos de la PL fijan los límites del diseño. La memoria de
+bloque disponible acota la cantidad de canales del histograma
+(Sec.~\ref{S:ap-mca-canales}), y la ocupación total obligó a bajar el banco del
+MCA de 4 a 3 ranuras y formas (Sec.~\ref{S:concl-parametros}).
+
+\subsection{Interconexiones Presentes}
 \label{S:hw-interconexiones}
 
 En la Fig.~\ref{f:hw-interfaces-zynq}(a) se presenta buena parte de las
@@ -579,11 +593,11 @@ utilizar IP dedicadas, los \emph{interconnects} de Xilinx~\cite{PG059}. La
 versión más empleada es el \textbf{\emph{crossbar}}, que puede observarse en la
 Fig.~\ref{f:hw-topologia}(a): tiene una forma ``matricial'', con filas, columnas
 y un interruptor en cada intersección que conecta ese vértice; canalizando bien
-las transacciones podemos conectar varios pares de elementos de forma
+las transacciones pueden conectarse varios pares de elementos de forma
 simultánea. En la Fig.~\ref{f:hw-topologia}(b) se presenta la topología
 estrella, que necesita muchas menos trazas a nivel de silicio pero sólo puede
-comunicar un par de puntos a la vez. Vamos a ver en la
-Sec.~\ref{S:intro-hw-bus-custom} que Red Pitaya utiliza esta topología para su bus \emph{custom}.
+comunicar un par de puntos a la vez. En la Sec.~\ref{S:intro-hw-bus-custom} se verá
+que Red Pitaya utiliza esta topología para su bus \emph{custom}.
 
 \begin{figure}[H]
 \centering\includegraphics{cap2_topologia_interconnect}
@@ -592,121 +606,15 @@ Tipos de \emph{interconnects} más utilizados dentro del HW. (a)~Interconexionad
 \emph{crossbar}. (b)~Interconexionado estrella.\label{f:hw-topologia}}
 \end{figure}
 
-\subsection{Procesador Cortex-A9}
-\label{S:hw-cortex-a9}
+El diseño usa dos de estas interfaces. Por GP0, el PS configura y
+lee todos los módulos a través del bus de Red Pitaya
+(Sec.~\ref{S:top-vista-general}). Por HP2, el anillo de eventos escribe las
+trazas en la DDR sin pasar por la CPU (Sec.~\ref{S:osc-anillo-eventos}).
 
-El Cortex-A9, anunciado en 2007, fue el núcleo de alta gama de la arquitectura
-\textbf{ARMv7-A} (presentada en 2005 con el Cortex-A8) hasta la llegada del
-Cortex-A15. Está diseñado para correr sistemas operativos
-completos~\cite{DDI0388}. El Zynq-7010 de la placa trae \textbf{dos núcleos a
-667~MHz} (grado de velocidad $-1$)~\cite{DS190}. La jerarquía de memoria del
-procesador se presenta en la Fig.~\ref{f:hw-memoria-a9}.
-
-\begin{figure}[H]
-\centering\includegraphics{cap2_jerarquia_memoria_a9}
-\caption[Jerarquía de la memoria del APU]{%
-Jerarquía de la memoria del APU.\label{f:hw-memoria-a9}}
-\end{figure}
-
-El tamaño de cada bloque condiciona en gran medida el rendimiento real. En orden
-creciente de tamaño y de tiempo de acceso están la caché de nivel 1 (L1), la
-caché de nivel 2 (L2), la memoria en chip (OCM) y la DDR3 externa; sus
-características se presentan en la Tabla~\ref{t:hw-memorias}.
-
-\begin{table}[H]
-\centering
-\caption[Niveles de memoria del PS del Zynq-7010]{%
-Niveles de memoria del PS del Zynq-7010 en la STEMlab
-125-14~\cite{UG585}.\label{t:hw-memorias}}
-\small
-\begin{tabularx}{\textwidth}{|l|l|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
-\hline
-\encabezado \textbf{Nivel} & \textbf{Tamaño} & \textbf{Organización}
-  & \textbf{Alcance} \\ \hline
-\textbf{L1 instrucciones} & 32~KB por núcleo & 4 vías & privado de cada núcleo \\ \hline
-\textbf{L1 datos} & 32~KB por núcleo & 4 vías & privado de cada núcleo \\ \hline
-\textbf{L2 unificada} & 512~KB & 8 vías (controlador PL310)
-  & compartida por los dos núcleos \\ \hline
-\textbf{OCM} & 256~KB & SRAM en el die, sin caché
-  & los dos núcleos \textbf{y la PL} \\ \hline
-\textbf{DDR3 externa} & 512~MB en esta placa & 16 bits a 533~MHz
-  & $\sim$2,1~GB/s de pico teórico \\ \hline
-\end{tabularx}
-\end{table}
-
-Cada núcleo tiene una \emph{memory management unit} (MMU)~\cite{DDI0406C}, que
-traduce, página por página, las direcciones \textbf{virtuales} que usa el
-software a las direcciones \textbf{físicas} que salen al bus. Sus tareas son:
-\begin{enumerate}
-  \item \textbf{Aislamiento}: cada \textbf{proceso} tiene su propio mapa de
-    memoria virtual y no puede nombrar la memoria de otro proceso. Los dos
-    núcleos, en cambio, comparten la memoria física y el mismo \emph{kernel}; por eso
-    hace falta la SCU que se describe más abajo.
-  \item \textbf{Eficiencia en el manejo de memoria}: el sistema operativo asigna
-    la memoria en páginas, asocia cada región virtual contigua a páginas físicas
-    que pueden estar dispersas y puede reubicarlas sin que el programa se
-    entere.
-  \item \textbf{Manejo de atributos por página}: cada página cuenta con banderas
-    que determinan permisos (acceso: lectura/escritura/ejecución, y modo:
-    usuario/privilegiado) y el \textbf{tipo de memoria}; esta categoría se
-    explica en la Sec.~\ref{S:hw-modelo-memoria}.
-\end{enumerate}
-
-En este proyecto la MMU es el mecanismo por el cual el software llega a la PL:
-abrir \ruta{/dev/mem} y hacer \codigo{mmap} de \codigo{0x4000\_0000} le pide a
-la MMU una entrada de tabla que apunte a los registros de la PL, marcada como no
-cacheable.
-
-La \emph{Snoop Control Unit} (SCU)~\cite{DDI0407}, en cambio,
-\textbf{mantiene coherentes} las cachés L1 de datos de los dos núcleos, es
-decir, garantiza que cada dirección de memoria tenga un único valor vigente.
-Para lograrlo guarda una copia duplicada de los \emph{tags} de las dos L1, de forma que
-sabe en todo momento qué líneas tiene cada núcleo, y así puede husmear
-(\emph{snooping}) \textbf{sólo al que corresponde} en cada acceso conflictivo.
-Qué accesos identifica el sistema como conflictivos depende del esquema de
-coherencia por línea de caché; el más conocido es \textbf{MESI}
-(\emph{Modified / Exclusive / Shared / Invalid}). Para más detalles, ver el
-libro de Nagarajan et al.~\cite{Nagarajan2020}.
-
-Su arquitectura de conjunto de instrucciones (ISA) es la combinación de
-diferentes subconjuntos con objetivos específicos, presentados en la
-Tabla~\ref{t:hw-isa}~\cite{DDI0406C}.
-
-\begin{table}[H]
-\centering
-\caption[Conjuntos de instrucciones del Cortex-A9 y su uso en el proyecto]{%
-Diferentes conjuntos de ISA estándares, la funcionalidad y criterio de diseño
-empleados y la utilización de los mismos en el proyecto actual.
-\label{t:hw-isa}}
-\small
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
-\hline
-\encabezado \textbf{Conjunto} & \textbf{Qué es}
-  & \textbf{Utilización en el proyecto} \\ \hline
-\textbf{ARM (A32)} & Instrucciones de 32 bits de ancho fijo, ejecución
-  condicional en casi todas & Sólo si se compila con \codigo{-marm} \\ \hline
-\textbf{Thumb-2} & mezcla de 16 y 32 bits: $\sim$30~\% menos código con
-  rendimiento equivalente & El que genera gcc por defecto en armhf
-  (Ubuntu/Debian)~\cite{DebianArmHF}: el código de Linux y el de este proyecto
-  \\ \hline
-\textbf{VFPv3} & unidad de punto flotante IEEE-754, simple y \textbf{doble}
-  precisión, 32 registros de 64 bits & \codigo{double} de C, \codigo{float64}
-  de NumPy \\ \hline
-\textbf{NEON (Advanced SIMD)} & SIMD de 128 bits: 16 registros Q de 128 bits,
-  alias de 32 registros D de 64. Enteros de 8/16/32/64 bits y flotante de
-  \textbf{simple precisión} & Lo que vectoriza NumPy en float32 y en enteros;
-  no en float64, su tipo por defecto, porque NEON de ARMv7 no tiene doble
-  precisión \\ \hline
-\textbf{TrustZone} & extensiones de seguridad, mundo seguro/no seguro & --- \\ \hline
-\textbf{Jazelle / ThumbEE} & ejecución de \emph{bytecode}, heredados y obsoletos
-  & --- \\ \hline
-\end{tabularx}
-\end{table}
-
-\subsection{Modelo de memoria}
+\subsection{Modelo de Memoria}
 \label{S:hw-modelo-memoria}
 
-ARMv7 distingue tres \textbf{tipos de memoria}, y el tipo lo fija la tabla de
+ARMv7 (la arquitectura del Cortex-A9, Sec.~\ref{S:hw-cortex-a9}) distingue tres \textbf{tipos de memoria}, y el tipo lo fija la tabla de
 páginas de la \emph{Memory Management Unit} (MMU):
 
 \begin{table}[H]
@@ -734,15 +642,20 @@ mapean desde el espacio de usuario con \codigo{mmap} sobre
 compilador emita instrucciones de acceso múltiple
 (\codigo{LDM}/\codigo{STM}) o de NEON: la arquitectura las permite, y en el bus
 AXI se convierten en ráfagas o accesos anchos que el esclavo de Red Pitaya no
-acepta. Si no lo tenemos en cuenta podemos tener problemas graves, como los
+acepta. Si no se lo tiene en cuenta, pueden surgir problemas graves, como los
 presentados en la Sec.~\ref{S:intro-hw-modos-falla}, que llegan hasta un reinicio completo
 del sistema.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Periféricos externos a la Red Pitaya}
+
+Este modelo obliga a usar barreras de memoria al leer el anillo de
+eventos, porque el PS debe leer los \emph{footers} antes que los datos
+(Sec.~\ref{S:osc-uso-anillo}). También es el origen del modo de falla por
+accesos anchos que la API evita (Sec.~\ref{S:sw-modos-fallo}).
+\section{Periféricos Externos a la Red Pitaya}
 \label{S:hw-perifericos}
 
-Para describirlos nos referimos al diagrama en bloques de la placa, presentado
+Para describirlos se toma como referencia el diagrama en bloques de la placa, presentado
 en la Fig.~\ref{f:hw-diagrama-bloques}.
 
 \begin{figure}[H]
@@ -752,173 +665,20 @@ en la Fig.~\ref{f:hw-diagrama-bloques}.
 Diagrama de bloques de la plataforma.\label{f:hw-diagrama-bloques}}
 \end{figure}
 
-\subsection{Entrada analógica presente: ADC}
-\label{S:hw-adc}
+La entrada analógica es el ADC LTC2145-14 de Analog Devices~\cite{LTC2145}:
+dual, de 14~bits y 125~MS/s, con muestreo simultáneo de los dos canales y un
+rango de ±1~V (\emph{jumper} LV) o ±20~V (\emph{jumper} HV). La placa sale calibrada
+de fábrica, con los coeficientes guardados en una EEPROM. De los dos conectores
+de expansión, el E1 lleva las líneas digitales de 3,3~V que la PL puede usar
+como entradas o salidas; en este trabajo, \codigo{DIO0\_P} es la entrada de
+\emph{trigger} externo, que el multitrigger usa como fuente de disparo o como veto
+del MCA. Los detalles del ADC, de la calibración y de los conectores se
+presentan en la Sec.~\ref{S:hw-adc}, la Sec.~\ref{S:hw-calibracion} y la
+Sec.~\ref{S:hw-conectores}.
 
-La señal digitalizada es la base del procesamiento en todo el dispositivo. La
-STEMlab 125-14 (y sus variantes Z7020 y 4-Input) usa el conversor
-analógico-digital (ADC) LTC2145-14 de Analog Devices~\cite{LTC2145}; los otros
-modelos cambian de conversor (Tabla~\ref{t:hw-modelos-pitaya}). Sus
-características principales se presentan en la Tabla~\ref{t:hw-ltc2145}.
-
-\begin{table}[H]
-\centering
-\caption[Características del ADC LTC2145-14 y del \emph{front-end} de entrada]{%
-Características principales del ADC LTC2145-14 y del \emph{front-end} de entrada de la
-STEMlab 125-14~\cite{LTC2145,RedPitayaDocs}.\label{t:hw-ltc2145}}
-\small
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.25\textwidth}|>{\raggedright\arraybackslash}X|}
-\hline
-\encabezado & \textbf{Valor} \\ \hline
-ADC & Analog Devices (ex-Linear) \textbf{LTC2145-14}: dual, 14 bit, 125~MS/s,
-  salida paralela CMOS 1,8~V \\ \hline
-Rango a fondo de escala & \textbf{±1~V} (\emph{jumper} LV) o \textbf{±20~V} (\emph{jumper}
-  HV), por canal, DC \\ \hline
-Máximo absoluto & ±6~V (LV) / ±30~V (HV) \\ \hline
-Impedancia de entrada & 1~M$\Omega$ $\parallel$ 10~pF \\ \hline
-Ancho de banda & DC--50~MHz a $-3$~dB según la medición de Red
-  Pitaya~\cite{RedPitayaFastIn} (Fig.~\ref{f:ap-hw-respuesta-in}); la página
-  de la placa declara DC--60~MHz \\ \hline
-Resolución & 2~V / 16384 = \textbf{122~µV por código en LV} $\Rightarrow$
-  $\approx$ 8192 códigos por volt \\ \hline
-SNR / \emph{jitter} de apertura & \textbf{73,1~dBFS} · \textbf{0,08~ps rms}
-  ($\Rightarrow$ 1,28 cuentas rms de ruido propio) \\ \hline
-Codificación & \emph{offset binary} de \textbf{pendiente negativa}: el \emph{top} la
-  convierte a complemento a 2 \\ \hline
-\end{tabularx}
-\end{table}
-
-Es \textbf{dual}, de muestreo simultáneo de los dos canales, con salida paralela
-CMOS de 1,8~V y alimentación única de 1,8~V. Cada canal llega a la PL por 16
-líneas \codigo{LVCMOS18}: las 14 de datos, $D1[13:0]$ y $D2[13:0]$, y dos que
-salen de pines DNC (\emph{do not connect}) del ADC y no llevan dato en esta
-versión de la placa~\cite{RedPitayaSchematics}; el \emph{top} toma los 14 bits altos.
-Se puede observar en el lado este del bloque U2 de la
-Fig.~\ref{f:ap-hw-frontend}, en el apéndice.
-
-\subsection{Calibración recomendada por Red Pitaya}
-\label{S:hw-calibracion}
-
-La placa sale calibrada de fábrica, y los valores se guardan en una memoria
-\textbf{EEPROM no volátil}, que los conserva con la placa apagada. Se puede usar
-la utilidad de línea de comandos \codigo{calib}~\cite{RedPitayaCalib} provista
-por Red Pitaya o la aplicación del bazar. Hay dos tipos de calibración,
-presentados en la Tabla~\ref{t:hw-calibracion}:
-
-\begin{table}[H]
-\centering
-\caption[Tipos de calibración de fábrica de Red Pitaya]{%
-Tipos de calibración de fábrica de Red Pitaya.\label{t:hw-calibracion}}
-\small
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.27\textwidth}|>{\raggedright\arraybackslash}X|}
-\hline
-\encabezado \textbf{Tipo} & \textbf{Qué corrige} \\ \hline
-\textbf{Calibración DC} & \emph{Offset} y error de ganancia de ADCs y DACs
-  $\rightarrow$ que 1~V medido sean 1~V reales, y que el DAC entregue lo que se
-  le pide. \\ \hline
-\textbf{Calibración en frecuencia} (filtro de ecualización) & Desajuste de los
-  componentes del divisor RC de entrada (resistencias/condensadores del
-  \emph{front-end}), por separado para LV (1:1) y HV (1:20). Corrige la respuesta
-  plana en amplitud, típicamente visible como sobre/subimpulso en un escalón.
-  \\ \hline
-\end{tabularx}
-\end{table}
-
-La documentación de Red Pitaya recomienda recalibrar: tras el primer montaje, una
-vez al año (\emph{drift}), tras cambios ambientales grandes, o si las medidas dejan de
-ser consistentes. Siempre \textbf{a la temperatura normal de operación} de la
-placa.
-
-\subsection{Conectores de expansión}
-\label{S:hw-conectores}
-
-Tenemos dos conectores de expansión. El primero, E1, tiene 16 líneas digitales
-de 3,3~V (8 pares, DIO0 a DIO7) que la PL puede usar como entradas o como
-salidas; sus señales se presentan en la Tabla~\ref{t:hw-e1}. Para nosotros son
-la vía de las señales digitales externas. \codigo{DIO0\_P} es la entrada de
-\emph{trigger} externo (\codigo{trig\_ext}): con ella podemos usar la salida de otro
-instrumento, por ejemplo la salida de sincronismo de un generador o la de un
-discriminador, como disparo del sistema, y el multitrigger la usa como fuente de
-disparo o como veto del MCA. En sentido contrario, \codigo{DIO0\_N} puede sacar
-el \emph{trigger} del osciloscopio para disparar un instrumento externo. La dirección
-de cada línea la fija un registro del módulo de \emph{housekeeping}
-(\codigo{red\_pitaya\_hk}), y en \emph{reset} todas son entradas.
-
-En las restricciones del diseño (XDC), cada pin de E1 lleva tres propiedades de
-su \emph{buffer} de entrada/salida~\cite{UG471}:
-\begin{itemize}
-  \item \codigo{IOSTANDARD LVCMOS33}: niveles CMOS de 3,3~V; una entrada lee
-    \codigo{0} por debajo de $\sim$0,8~V y \codigo{1} por encima de
-    $\sim$2,0~V~\cite{DS187}. Una señal de 5~V daña el pin, así que un \emph{trigger}
-    TTL de 5~V necesita un adaptador de nivel, y uno NIM, un conversor NIM-TTL.
-  \item \codigo{DRIVE 8}: la corriente nominal del \emph{driver} de salida, 8~mA por
-    pin, manteniendo los niveles lógicos. Es un valor intermedio entre los que
-    admite LVCMOS33 (4, 8, 12 y 16~mA), suficiente para atacar la entrada de
-    otro instrumento a través de un cable corto.
-  \item \codigo{SLEW FAST}: la velocidad de transición del flanco de salida. El
-    \emph{buffer} tiene dos opciones, \codigo{SLOW} y \codigo{FAST}; \codigo{FAST} da
-    el flanco más abrupto que permite el banco. Es lo que conviene en una señal
-    de \emph{trigger}, porque un flanco más rápido cruza el umbral del receptor con
-    menos incertidumbre temporal (\emph{jitter}). Su costo es una mayor
-    variación de corriente (di/dt): más sobrepico, más acoplamiento a los pines
-    vecinos y, con un cable largo sin terminar, oscilaciones (\emph{ringing}).
-    Para una señal lenta o de control conviene \codigo{SLOW}.
-\end{itemize}
-
-\codigo{DRIVE} y \codigo{SLEW} sólo afectan a las líneas configuradas como
-salida.
-
-\begin{table}[H]
-\centering
-\caption[Señales del conector E1 en la STEMlab 125-14]{%
-Señales del conector E1 en la STEMlab 125-14~\cite{RedPitayaDocs}.
-\label{t:hw-e1}}
-\small
-\begin{tabularx}{\textwidth}{|l|l|X|}
-\hline
-\encabezado \textbf{Señal} & \textbf{Nombre puerto dentro del \emph{top}}
-  & \textbf{Pines Zynq (125-14)} \\ \hline
-DIO0\_P \ldots{} DIO7\_P & \codigo{exp\_p\_io[7:0]}
-  & G17, H16, J18, K17, L14, L16, K16, M14 \\ \hline
-DIO0\_N \ldots{} DIO7\_N & \codigo{exp\_n\_io[7:0]}
-  & G18, H17, H18, K18, L15, L17, J16, M15 \\ \hline
-+3,3~V~$\times$ 2 & --- & --- \\ \hline
-\end{tabularx}
-\end{table}
-
-El segundo conector, E2, está orientado a interfaces analógicas de menor
-velocidad y a comunicaciones (Tabla~\ref{t:hw-e2}).
-
-\begin{table}[H]
-\centering
-\caption[Señales del conector E2 en la STEMlab 125-14]{%
-Señales del conector E2 en la STEMlab 125-14~\cite{RedPitayaDocs}.
-\label{t:hw-e2}}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.15\textwidth}|>{\raggedright\arraybackslash}p{0.13\textwidth}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{0.22\textwidth}|}
-\hline
-\encabezado \textbf{Grupo} & \textbf{Señales} & \textbf{De dónde salen}
-  & \textbf{Nivel / rango} \\ \hline
-Entradas analógicas lentas & AI0--AI3 & \textbf{XADC} del Zynq, pares
-  \codigo{VAUX0/1/8/9} $\rightarrow$ \codigo{vinp\_i[3:0]}/\codigo{vinn\_i[3:0]}
-  (pines B19/A20, C20/B20, E17/D18, E18/E19), vía divisores resistivos
-  & 0--7~V (la doc vieja decía 0--3,5~V), 12 bit, $\sim$100~kS/s por canal
-  \\ \hline
-Salidas analógicas lentas & AO0--AO3 & \textbf{PL}: \codigo{dac\_pwm\_o[3:0]}
-  (\codigo{red\_pitaya\_pdm} $\leftarrow$ \codigo{red\_pitaya\_ams}, \emph{slot} 4) +
-  filtro RC en la placa & 0--1,8~V, LVCMOS18, \codigo{DRIVE 12}, $\sim$3,2~MS/s
-  de actualización \\ \hline
-SPI & MOSI, MISO, SCK, CS & \textbf{SPI0 del PS por EMIO}: atraviesa la PL
-  (aparece en el \emph{block design}) & 3,3~V \\ \hline
-UART & TX, RX & \textbf{UART1 del PS por MIO 8--9}: no pasa por la PL
-  & 3,3~V \\ \hline
-I2C & SDA, SCL & \textbf{I2C0 del PS por MIO 50--51}: no pasa por la PL, y es
-  el mismo bus de la EEPROM de calibración & 3,3~V \\ \hline
-Alimentación & +5~V, +3,3~V, $-3,4$~V & rieles de la placa
-  & según la doc oficial: 500~mA en +5~V y +3,3~V, 50~mA en $-3,4$~V \\ \hline
-\end{tabularx}
-\end{table}
+El ADC de 14~bits es el punto de partida para elegir los 8192
+canales del espectro (Sec.~\ref{S:ap-mca-canales}), y la entrada de \emph{trigger}
+externo es una de las fuentes del multitrigger (Sec.~\ref{S:mt-fuentes}).
 
 % Bibliografía de este capítulo. Va al final del archivo, siempre.
 \bibliografiacapitulo
