@@ -21,64 +21,65 @@
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {6.1}{\ignorespaces Submódulos del multitrigger}}{84}{table.6.1}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {7.1}{\ignorespaces Contadores del tiempo muerto y de los eventos perdidos}}{94}{table.7.1}%
-\contentsline {table}{\numberline {7.2}{\ignorespaces Casilleros de la partición del tiempo de adquisición}}{95}{table.7.2}%
-\contentsline {table}{\numberline {7.3}{\ignorespaces Políticas para un pulso que se superpone con otro}}{98}{table.7.3}%
-\contentsline {table}{\numberline {7.4}{\ignorespaces Estimadores del bus de \emph {features}}}{106}{table.7.4}%
+\contentsline {table}{\numberline {7.1}{\ignorespaces Contadores del tiempo muerto y de los eventos perdidos}}{93}{table.7.1}%
+\contentsline {table}{\numberline {7.2}{\ignorespaces Casilleros de la partición del tiempo de adquisición}}{94}{table.7.2}%
+\contentsline {table}{\numberline {7.3}{\ignorespaces Políticas para un pulso que se superpone con otro}}{97}{table.7.3}%
+\contentsline {table}{\numberline {7.4}{\ignorespaces Estimadores del bus de \emph {features}}}{105}{table.7.4}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {8.1}{\ignorespaces Recursos que pueden agotarse en el anillo}}{130}{table.8.1}%
-\contentsline {table}{\numberline {8.2}{\ignorespaces \emph {Layout} de un \emph {slot} del anillo en DDR}}{136}{table.8.2}%
+\contentsline {table}{\numberline {8.1}{\ignorespaces Recursos que pueden agotarse en el anillo}}{129}{table.8.1}%
+\contentsline {table}{\numberline {8.2}{\ignorespaces \emph {Layout} de un \emph {slot} del anillo en DDR}}{135}{table.8.2}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {9.1}{\ignorespaces Configuración del MCA en las mediciones}}{143}{table.9.1}%
-\contentsline {table}{\numberline {9.2}{\ignorespaces DNL de cada espectro con alturas uniformes}}{149}{table.9.2}%
+\contentsline {table}{\numberline {9.1}{\ignorespaces Configuración del MCA en las mediciones}}{142}{table.9.1}%
+\contentsline {table}{\numberline {9.2}{\ignorespaces DNL de cada espectro con alturas uniformes}}{148}{table.9.2}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {10.1}{\ignorespaces Parámetros del sistema implementado}}{154}{table.10.1}%
-\contentsline {table}{\numberline {10.2}{\ignorespaces Figuras de mérito del MCA medidas con \codigo {gen\_pulsos}}}{156}{table.10.2}%
-\contentsline {table}{\numberline {10.3}{\ignorespaces Desempeño del software en la placa}}{158}{table.10.3}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {A.1}{\ignorespaces Guía de utilización según el tipo de usuario}}{162}{table.Alph1.1}%
-\contentsline {table}{\numberline {A.2}{\ignorespaces Diferencias entre mcpha y la aplicación de este trabajo}}{164}{table.Alph1.2}%
-\contentsline {table}{\numberline {A.3}{\ignorespaces Pestañas de la aplicación y su contenido}}{165}{table.Alph1.3}%
+\contentsline {table}{\numberline {A.1}{\ignorespaces Guía de utilización según el tipo de usuario}}{160}{table.Alph1.1}%
+\contentsline {table}{\numberline {A.2}{\ignorespaces Diferencias entre mcpha y la aplicación de este trabajo}}{162}{table.Alph1.2}%
+\contentsline {table}{\numberline {A.3}{\ignorespaces Pestañas de la aplicación y su contenido}}{163}{table.Alph1.3}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {B.1}{\ignorespaces Familias de detectores y sus parámetros característicos}}{176}{table.Alph2.1}%
-\contentsline {table}{\numberline {B.2}{\ignorespaces Principales aplicaciones del MCA 2D intracanal}}{177}{table.Alph2.2}%
+\contentsline {table}{\numberline {B.1}{\ignorespaces Familias de detectores y sus parámetros característicos}}{174}{table.Alph2.1}%
+\contentsline {table}{\numberline {B.2}{\ignorespaces Principales aplicaciones del MCA 2D intracanal}}{175}{table.Alph2.2}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {C.1}{\ignorespaces Criterios de selección de plataforma de HW}}{180}{table.Alph3.1}%
-\contentsline {table}{\numberline {C.2}{\ignorespaces Niveles de memoria del PS del Zynq-7010}}{183}{table.Alph3.2}%
-\contentsline {table}{\numberline {C.3}{\ignorespaces Conjuntos de instrucciones del Cortex-A9 y su uso en el proyecto}}{184}{table.Alph3.3}%
-\contentsline {table}{\numberline {C.4}{\ignorespaces Características del ADC LTC2145-14 y del \emph {front-end} de entrada}}{184}{table.Alph3.4}%
-\contentsline {table}{\numberline {C.5}{\ignorespaces Diafonía entre los canales IN1 e IN2}}{186}{table.Alph3.5}%
-\contentsline {table}{\numberline {C.6}{\ignorespaces Características de las salidas analógicas rápidas}}{188}{table.Alph3.6}%
-\contentsline {table}{\numberline {C.7}{\ignorespaces Características del DAC AD9767}}{190}{table.Alph3.7}%
-\contentsline {table}{\numberline {C.8}{\ignorespaces Tipos de calibración de fábrica de Red Pitaya}}{191}{table.Alph3.8}%
-\contentsline {table}{\numberline {C.9}{\ignorespaces Señales del conector E1 en la STEMlab 125-14}}{192}{table.Alph3.9}%
-\contentsline {table}{\numberline {C.10}{\ignorespaces Señales del conector E2 en la STEMlab 125-14}}{192}{table.Alph3.10}%
+\contentsline {table}{\numberline {C.1}{\ignorespaces Criterios de selección de plataforma de HW}}{178}{table.Alph3.1}%
+\contentsline {table}{\numberline {C.2}{\ignorespaces Niveles de memoria del PS del Zynq-7010}}{181}{table.Alph3.2}%
+\contentsline {table}{\numberline {C.3}{\ignorespaces Conjuntos de instrucciones del Cortex-A9 y su uso en el proyecto}}{182}{table.Alph3.3}%
+\contentsline {table}{\numberline {C.4}{\ignorespaces Características del ADC LTC2145-14 y del \emph {front-end} de entrada}}{182}{table.Alph3.4}%
+\contentsline {table}{\numberline {C.5}{\ignorespaces Diafonía entre los canales IN1 e IN2}}{184}{table.Alph3.5}%
+\contentsline {table}{\numberline {C.6}{\ignorespaces Características de las salidas analógicas rápidas}}{186}{table.Alph3.6}%
+\contentsline {table}{\numberline {C.7}{\ignorespaces Características del DAC AD9767}}{188}{table.Alph3.7}%
+\contentsline {table}{\numberline {C.8}{\ignorespaces Tipos de calibración de fábrica de Red Pitaya}}{189}{table.Alph3.8}%
+\contentsline {table}{\numberline {C.9}{\ignorespaces Señales del conector E1 en la STEMlab 125-14}}{190}{table.Alph3.9}%
+\contentsline {table}{\numberline {C.10}{\ignorespaces Señales del conector E2 en la STEMlab 125-14}}{190}{table.Alph3.10}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {D.1}{\ignorespaces Comparación de los esquemas de transferencia entre PL y PS}}{197}{table.Alph4.1}%
-\contentsline {table}{\numberline {D.2}{\ignorespaces Qué detecta cada técnica de verificación}}{199}{table.Alph4.2}%
+\contentsline {table}{\numberline {D.1}{\ignorespaces Comparación de los esquemas de transferencia entre PL y PS}}{195}{table.Alph4.1}%
+\contentsline {table}{\numberline {D.2}{\ignorespaces Qué detecta cada técnica de verificación}}{197}{table.Alph4.2}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {E.1}{\ignorespaces Bloques de registros de \codigo {integration\_cfg}}}{202}{table.Alph5.1}%
+\contentsline {table}{\numberline {E.1}{\ignorespaces Bloques de registros de \codigo {integration\_cfg}}}{200}{table.Alph5.1}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {F.1}{\ignorespaces Mapa de registros del multitrigger}}{208}{table.Alph6.1}%
-\contentsline {table}{\numberline {F.2}{\ignorespaces \emph {Testbenches} del multitrigger}}{209}{table.Alph6.2}%
+\contentsline {table}{\numberline {F.1}{\ignorespaces Mapa de registros del multitrigger}}{206}{table.Alph6.1}%
+\contentsline {table}{\numberline {F.2}{\ignorespaces \emph {Testbenches} del multitrigger}}{207}{table.Alph6.2}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {G.1}{\ignorespaces Recursos lógicos de la PL en los Zynq de Red Pitaya}}{216}{table.Alph7.1}%
-\contentsline {table}{\numberline {G.2}{\ignorespaces Inflación de $\sigma $ según los canales por FWHM}}{216}{table.Alph7.2}%
-\contentsline {table}{\numberline {G.3}{\ignorespaces Regmap del módulo \codigo {mca\_top}}}{217}{table.Alph7.3}%
+\contentsline {table}{\numberline {G.1}{\ignorespaces Recursos lógicos de la PL en los Zynq de Red Pitaya}}{214}{table.Alph7.1}%
+\contentsline {table}{\numberline {G.2}{\ignorespaces Inflación de $\sigma $ según los canales por FWHM}}{214}{table.Alph7.2}%
+\contentsline {table}{\numberline {G.3}{\ignorespaces Regmap del módulo \codigo {mca\_top}}}{215}{table.Alph7.3}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {H.1}{\ignorespaces Señales de \codigo {rp\_bram\_sm}}}{222}{table.Alph8.1}%
-\contentsline {table}{\numberline {H.2}{\ignorespaces Regmap del módulo \codigo {event\_ring\_top}}}{223}{table.Alph8.2}%
+\contentsline {table}{\numberline {H.1}{\ignorespaces Señales de \codigo {rp\_bram\_sm}}}{220}{table.Alph8.1}%
+\contentsline {table}{\numberline {H.2}{\ignorespaces Regmap del módulo \codigo {event\_ring\_top}}}{221}{table.Alph8.2}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {I.1}{\ignorespaces Espacio del \emph {kernel} y espacio de usuario}}{227}{table.Alph9.1}%
-\contentsline {table}{\numberline {I.2}{\ignorespaces Comparación de SO posibles en latencia}}{229}{table.Alph9.2}%
-\contentsline {table}{\numberline {I.3}{\ignorespaces Facilidades del SW que provee la distribución de Red Pitaya}}{231}{table.Alph9.3}%
-\contentsline {table}{\numberline {I.4}{\ignorespaces Estructura de nombres de la API}}{236}{table.Alph9.4}%
-\contentsline {table}{\numberline {I.5}{\ignorespaces Estructura de los archivos guardados}}{240}{table.Alph9.5}%
-\contentsline {table}{\numberline {I.6}{\ignorespaces Hilos de captura y sus tareas}}{244}{table.Alph9.6}%
-\contentsline {table}{\numberline {I.7}{\ignorespaces Cabecera de un bloque del \emph {stream} de datos}}{248}{table.Alph9.7}%
-\contentsline {table}{\numberline {I.8}{\ignorespaces Costo de llamada de las operaciones de \codigo {libmca}}}{249}{table.Alph9.8}%
-\contentsline {table}{\numberline {I.9}{\ignorespaces Estructuras internas de \codigo {libmca}}}{250}{table.Alph9.9}%
+\contentsline {table}{\numberline {I.1}{\ignorespaces Parámetros del sistema implementado}}{224}{table.Alph9.1}%
+\contentsline {table}{\numberline {I.2}{\ignorespaces Figuras de mérito del MCA medidas con \codigo {gen\_pulsos}}}{226}{table.Alph9.2}%
+\contentsline {table}{\numberline {I.3}{\ignorespaces Desempeño del software en la placa}}{227}{table.Alph9.3}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {J.1}{\ignorespaces Criterios de la AR 4.2.2 más cercanos a un MCA}}{256}{table.Alph10.1}%
-\contentsline {table}{\numberline {J.2}{\ignorespaces Ciclo de vida de la IEC 62566-2 frente a este trabajo}}{257}{table.Alph10.2}%
-\contentsline {table}{\numberline {J.3}{\ignorespaces Normas de medición y de equipo que guían el diseño del MCA}}{258}{table.Alph10.3}%
+\contentsline {table}{\numberline {J.1}{\ignorespaces Espacio del \emph {kernel} y espacio de usuario}}{229}{table.Alph10.1}%
+\contentsline {table}{\numberline {J.2}{\ignorespaces Comparación de SO posibles en latencia}}{231}{table.Alph10.2}%
+\contentsline {table}{\numberline {J.3}{\ignorespaces Facilidades del SW que provee la distribución de Red Pitaya}}{233}{table.Alph10.3}%
+\contentsline {table}{\numberline {J.4}{\ignorespaces Estructura de nombres de la API}}{238}{table.Alph10.4}%
+\contentsline {table}{\numberline {J.5}{\ignorespaces Estructura de los archivos guardados}}{242}{table.Alph10.5}%
+\contentsline {table}{\numberline {J.6}{\ignorespaces Hilos de captura y sus tareas}}{246}{table.Alph10.6}%
+\contentsline {table}{\numberline {J.7}{\ignorespaces Cabecera de un bloque del \emph {stream} de datos}}{250}{table.Alph10.7}%
+\contentsline {table}{\numberline {J.8}{\ignorespaces Costo de llamada de las operaciones de \codigo {libmca}}}{251}{table.Alph10.8}%
+\contentsline {table}{\numberline {J.9}{\ignorespaces Estructuras internas de \codigo {libmca}}}{252}{table.Alph10.9}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {K.1}{\ignorespaces Criterios de la AR 4.2.2 más cercanos a un MCA}}{258}{table.Alph11.1}%
+\contentsline {table}{\numberline {K.2}{\ignorespaces Ciclo de vida de la IEC 62566-2 frente a este trabajo}}{259}{table.Alph11.2}%
+\contentsline {table}{\numberline {K.3}{\ignorespaces Normas de medición y de equipo que guían el diseño del MCA}}{260}{table.Alph11.3}%

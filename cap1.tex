@@ -66,7 +66,7 @@ Fig.~\ref{f:mca-camino-datos} se presenta este camino de datos: por cada pulso
 aceptado viaja un único número, su amplitud, y el histograma suma una cuenta en
 el canal \codigo{amp\,\textgreater\textgreater\,6}. El desplazamiento a la
 derecha divide la amplitud por $2^6 = 64$, de modo que el rango de 0 a
-4095~ADU se agrupa en 64 canales. La tabla inferior lista los pulsos de la
+4095~ADU se agrupa en 64 canales. La tabla de la Fig.~\ref{f:mca-camino-datos} lista los pulsos de la
 Fig.~\ref{f:mca-senal} tal como los ve el histograma. El \#6 figura como
 rechazado porque no superó el umbral. Los detalles del mecanismo de
 transferencia de datos para el cálculo del estadístico y su publicación se
@@ -105,9 +105,9 @@ tiempo, a menos que se las reinicie de forma manual.
 \subsection{Distribución Diferencial de Alturas}
 \label{S:mca-dda}
 
-La salida del MCA es la \textbf{distribución diferencial de alturas} (DDA), que
+La salida del MCA es la \textbf{distribución diferencial de alturas}, que
 se escribe $dN/dH$ (Knoll~\citecap{Knoll2010}{4}). Si $H$ es la altura del pulso
-(o el estadístico que se esté histogramando), $dN/dH$ es la cantidad de pulsos
+(o el estadístico que se acumule en el histograma), $dN/dH$ es la cantidad de pulsos
 por unidad de altura alrededor de $H$. La cantidad de pulsos con alturas entre
 $H_1$ y $H_2$ es su área,
 \begin{equation}
@@ -345,11 +345,10 @@ siguientes razones:
   \end{enumerate}
 \end{itemize}
 
-De forma que la cadena utilizada en este proyecto se aproxima a la presentada en
+Por eso, la cadena utilizada en este proyecto se aproxima a la presentada en
 la Fig.~\ref{f:mca-cadena-pitaya}: la señal del amplificador de conformado entra
 a la Red Pitaya~\cite{RedPitayaDocs} por su entrada analógica (IN), y todos los
-elementos posteriores tienen lugar en el dominio digital. Además, el sistema
-digital retoma parte del conformado: la cancelación polo-cero y el conformado
+elementos posteriores tienen lugar en el dominio digital. Además, el sistema digital asume parte del conformado: la cancelación polo-cero y el conformado
 trapezoidal digitales~\cite{Jordanov1994} (ver
 Sec.~\ref{S:implmca-trapezoidal}).
 
@@ -448,9 +447,7 @@ perjudicar a otra.
     exponencial, y el conformado trapezoidal digital~\cite{Jordanov1994} la
     cancela cuando se conoce su constante de tiempo.
   \item \textbf{Pulsos bipolares}: el lóbulo negativo hace que el área neta del
-    pulso sea cero y evita que la línea de base se corra con la tasa, pero un
-    estimador que recorta la señal a valores positivos pierde la mitad del área,
-    y la segmentación de eventos se complica.
+    pulso sea cero y evita que la línea de base se corra con la tasa. A cambio, un estimador que recorta la señal a valores positivos sólo integra el lóbulo positivo, el lóbulo negativo de un pulso anterior le resta altura al siguiente y la segmentación de eventos se complica.
   \item \textbf{Disparo}: las formas de subida lenta, como la CR-RC$^4$, son las
     que más sufren el \emph{amplitude walk} (ver
     Sec.~\ref{S:mca-amplitude-walk}).
@@ -479,8 +476,7 @@ Cap.~\ref{C:implmca}.
 
 Es el mecanismo con el que se determina la \textbf{presencia de un evento}. A
 estos mecanismos se los llama \textbf{fuentes de disparo}: son señales de control
-para el flujo de datos (llamado \emph{datapath}). El sistema cuenta con
-múltiples fuentes, que se presentan a continuación:
+para el flujo de datos (llamado \emph{datapath}). Las más habituales son las siguientes:
 \begin{itemize}
   \item \emph{Triggers} por \textbf{condiciones sobre la señal digitalizada por el
     ADC}:
@@ -494,17 +490,15 @@ múltiples fuentes, que se presentan a continuación:
       la cola del pulso anterior cancelada, de modo que detecta un pulso chico
       montado sobre la cola de uno grande.
     \item Otros tipos habituales en los osciloscopios, como el disparo por ancho
-      de pulso o por ausencia de señal (\emph{timeout}), no se implementaron.
+      de pulso o por ausencia de señal (\emph{timeout}).
   \end{itemize}
   \item \textbf{\emph{Trigger} digital externo}: se utiliza alguna señal
     digital externa como fuente.
   \item \textbf{\emph{Trigger} manual}: el disparo se ordena por software.
-  \item \textbf{Generador de señales} (ASG): el generador del propio sistema
-    marca los momentos de interés de la señal que genera.
+  \item \textbf{Generador de señales} (ASG): el generador del propio instrumento marca los momentos de interés de la señal que genera.
 \end{itemize}
 
-Las fuentes se pueden combinar: el disparo de cada canal es el OR de las fuentes
-habilitadas por una máscara (ver Cap.~\ref{C:multitrigger}).
+Las fuentes pueden combinarse. Las que se implementaron en este trabajo, y cómo se combinan en cada canal, se presentan en el Cap.~\ref{C:multitrigger}.
 
 Una vez determinado el \textbf{inicio} de un evento hay que determinar su
 final. En la Sec.~\ref{S:mca-final-evento} se presentan los criterios de finalización.

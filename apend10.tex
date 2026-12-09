@@ -1,0 +1,190 @@
+% Origen: "Parámetros del Sistema Implementado" y las tablas de resultados de
+% Secciones/PI - Conclusiones y Futuros Pasos.md (pasaron del capítulo al
+% apéndice a pedido del usuario, 2026-12-09).
+\chapter{Parámetros y Resultados del Sistema Implementado}
+\label{C:ap-concl}
+
+% Figuras de este apéndice + las compartidas.
+\graphicspath{{figs/cap11/}{figs/apendices/}{figs/comunes/}}
+
+\begin{destacado}
+En este apéndice se presentan los parámetros del sistema implementado y las
+tablas con las figuras de mérito medidas del hardware y del software, que
+complementan el Cap.~\ref{C:conclusiones}.
+\end{destacado}
+
+%==============================================================================
+\section{Parámetros del Sistema Implementado}
+\label{S:concl-parametros}
+
+En la Tabla~\ref{t:concl-parametros} se presentan los parámetros fijados en la
+síntesis, que sólo cambian volviendo a sintetizar, y la ocupación de la FPGA.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{0.16\textwidth}%
+  |>{\raggedright\arraybackslash}p{0.22\textwidth}%
+  |>{\raggedright\arraybackslash}X|}
+\caption[Parámetros del sistema implementado]{%
+Parámetros del sistema implementado: los que fija la síntesis del TOP de
+integración con el anillo de eventos y su ocupación de la
+Zynq-7010.\label{t:concl-parametros}}\\
+
+\hline \encabezado \textbf{Bloque} & \textbf{Parámetro} & \textbf{Valor} \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline \encabezado \textbf{Bloque} & \textbf{Parámetro} & \textbf{Valor} \\ \hline
+\endhead
+Plataforma & placa & Red Pitaya STEMlab 125-14: Zynq-7010, con dos núcleos ARM
+  Cortex-A9 \\* \sincorte\hline
+ & ADC y DAC & 14 bits, 125~MS/s (\qty{8}{\nano\second} por muestra), y entrada
+  en LV, $\pm\qty{1}{\volt}$ (1~ADU $\approx$ \qty{122}{\micro\volt}) \\ \hline
+MCA & espectro 1D & 8192 canales, con contadores de 32 bits que saturan
+  \\ \hline
+ & mapa 2D & $128 \times 64$ canales (amplitud $\times$ forma) \\ \hline
+ & ranuras de medición & 3 \\ \hline
+ & banco de trapecios & 3 formas, $(k, m) = (64, 48)$, $(32, 24)$ y $(8, 8)$,
+  con un polo-cero común \\ \hline
+ & publicador & uno, de 18 ciclos por evento \\ \hline
+ & contabilidad del tiempo & \codigo{realtime} = \codigo{vetotime} +
+  \codigo{t\_win} + \codigo{t\_div} + \codigo{t\_rearm} + \codigo{livetime}, al
+  ciclo \\ \hline
+Multitrigger & fuentes de disparo & nivel, pendiente ($L = 8$, $G = 4$),
+  polo-cero ($k = 2$, $m = 1$), externa, generador y software, combinadas con
+  una máscara OR \\ \hline
+Osciloscopio & captura & por la BRAM, un evento por vez, y por el anillo de
+  eventos en la DDR \\ \hline
+ & ventanas del anillo & de $8 + 24$ a $32 + 992$ muestras (antes + después
+  del disparo) \\ \hline
+Generador & \codigo{gen\_pulsos} & tabla de 1024 alturas, con caída, subida y ruido
+  blanco programables, arribos periódicos o de Poisson y lazo digital \\ \hline
+FPGA & LUT & 14\,358 de 17\,600 (\qty{81.6}{\percent}) \\ \hline
+ & registros & 15\,513 de 35\,200 (\qty{44.1}{\percent}) \\ \hline
+ & \emph{slices} & 4400 de 4400 (\qty{100}{\percent}) \\ \hline
+ & BRAM (bloques de 36~kb) & 33 de 60 (\qty{55}{\percent}) \\ \hline
+ & DSP & 10 de 80 (\qty{12.5}{\percent}) \\* \sincorte\hline
+ & \emph{timing} & cierra a \qty{125}{\mega\hertz}, con WNS = \qty{+0.008}{\nano\second}
+  y WHS = \qty{+0.040}{\nano\second} \\ \hline
+\end{xltabular}
+\endgroup
+
+El diseño ocupa las 4400 \emph{slices} de la Zynq-7010, con el \qty{81.6}{\percent} de
+las LUT, y cierra el \emph{timing} a \qty{125}{\mega\hertz} con
+\qty{8}{\pico\second} de margen. Para hacer lugar al anillo y a
+\codigo{gen\_pulsos} se quitó la captura del osciloscopio por AXI, que el
+anillo reemplaza, y se bajó el MCA de 4 a 3 ranuras y de 4 a 3 formas, lo que costó
+cerca del \qty{1}{\percent} de la tasa en la línea. La placa quedó llena: un
+bloque nuevo pide sacar otro o pasar a una FPGA más grande.
+
+%==============================================================================
+\section{Figuras de Mérito del Hardware}
+\label{S:ap-concl-hw}
+
+En la Tabla~\ref{t:concl-hw} se resumen las figuras de mérito que se midieron
+con \codigo{gen\_pulsos}. Salvo que se diga otra cosa, son con 3 ranuras, el
+banco de trapecios y la base fija.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{0.27\textwidth}%
+  |>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\caption[Figuras de mérito del MCA medidas con \codigo{gen\_pulsos}]{%
+Figuras de mérito del MCA medidas con \codigo{gen\_pulsos}, en el lazo digital
+y en el canal analógico OUT1 $\rightarrow$ IN1 con \qty{50}{\ohm}. Las
+amplitudes van en ADU y las posiciones del histograma en canales. ---: todavía
+sin medir en ese modo.\label{t:concl-hw}}\\
+
+\hline \encabezado \textbf{Figura de mérito} & \textbf{Lazo digital} &
+  \textbf{Canal analógico} \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline \encabezado \textbf{Figura de mérito} & \textbf{Lazo digital} &
+  \textbf{Canal analógico} \\ \hline
+\endhead
+Tasa aceptada, con 3~M/s de entrada & 1,9~M/s & casi la misma \\* \sincorte\hline
+Tasa en la línea, con 3~M/s de entrada & 1,2~M/s con el ASG y el polo-cero, y
+  0,78~M/s con la pendiente & máximo de 0,43 a 0,53~M/s, con 1,5~M/s de entrada
+  \\ \hline
+Error de $\hat\lambda$, con 3~M/s de entrada & ASG $-\qty{1.7}{\percent}$,
+  polo-cero $-\qty{3.7}{\percent}$ y pendiente $-\qty{18}{\percent}$ &
+  polo-cero $+\qty{5.1}{\percent}$, por los disparos de más sobre el sobrepico
+  \\ \hline
+Separación de los disparos de un par & polo-cero \qty{40}{\nano\second} y
+  pendiente \qty{160}{\nano\second} & pendiente igual, y el polo-cero vuelve a
+  disparar \\ \hline
+Separación de un par con las dos amplitudes en su línea &
+  \qty{128}{\nano\second} (polo-cero) y \qty{160}{\nano\second} (pendiente), y
+  \qty{1.5}{\micro\second} con 1 ranura & pendiente igual, y el polo-cero no lo
+  resuelve \\ \hline
+Umbral (mitad de los pulsos disparan) & polo-cero 48~ADU y pendiente 81~ADU &
+  51 y 82~ADU \\ \hline
+\emph{Walk} del disparo & polo-cero \qty{8}{\nano\second} y pendiente
+  \qty{48}{\nano\second} & 16 y \qty{55}{\nano\second} \\ \hline
+INL del trapecio & $<\qty{0.002}{\percent}$~FS & $\pm\qty{0.008}{\percent}$~FS
+  hasta 3200~ADU, y $+\qty{0.66}{\percent}$ en 8000, donde satura el ADC
+  \\ \hline
+DNL del MCA & en la estadística de Poisson: \qty{1.76}{\percent} rms el trapecio
+  y \qty{2.03}{\percent} el pico & el trapecio, igual (\qty{1.76}{\percent}), y
+  el pico, \qty{3.41}{\percent}, por la DNL del ADC \\ \hline
+Ganancia de ruido, $k = 8$, 32 y 64 & 0,48, 0,24 y 0,18 & igual \\ \hline
+Piso de ruido $\sigma_0$, $k = 64$ & 0,06~ADU & 1,41~ADU \\ \hline
+Resolución en una línea de 1500~ADU, $k = 64$ y ruido 2,3~ADU & FWHM
+  \qty{0.07}{\percent} & FWHM \qty{0.24}{\percent} \\ \hline
+Corrimiento de la línea con la tasa & $< 1,5$ canales hasta 3~M/s &
+  $\sim 9$ canales a 400~k/s \\* \sincorte\hline
+Ajuste del polo-cero & error nulo en $\Delta M = +0,03$ a
+  $+\qty{0.06}{\percent}$ & --- \\ \hline
+\end{xltabular}
+\endgroup
+
+%==============================================================================
+\section{Desempeño del Software}
+\label{S:ap-concl-sw}
+
+En la Tabla~\ref{t:concl-sw} se presenta el costo de cada capa del camino de los
+datos, medido en la placa.
+
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{0.33\textwidth}%
+  |>{\raggedright\arraybackslash}X|}
+\caption[Desempeño del software en la placa]{%
+Desempeño del software en la placa, por capa del camino de los datos. ``Al día''
+es la tasa más alta del barrido sin descartes ni atraso, y ``saturado'', lo que lee
+la capa cuando no da abasto.\label{t:concl-sw}}\\
+
+\hline \encabezado \textbf{Camino} & \textbf{Medido} \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline \encabezado \textbf{Camino} & \textbf{Medido} \\ \hline
+\endhead
+leer un registro & \qty{1.5}{\micro\second} en C, \qty{56.8}{\micro\second} por
+  el \emph{binding} y \qty{10.5}{\micro\second} en Python puro \\* \sincorte\hline
+leer el espectro (8192 canales) & \qty{1.70}{\milli\second} en C,
+  \qty{1.88}{\milli\second} por el \emph{binding} y \qty{34.3}{\milli\second} en Python
+  puro, y \qty{3.5}{\milli\second} por la red \\ \hline
+osciloscopio por la BRAM, con el lazo en C & \qty{18.2}{\micro\second} de tiempo
+  muerto por evento (mediana), y 34~k/s guardados \\ \hline
+anillo, la PL sola & 1,42~M/s con ventanas de $8 + 24$ muestras, y 49~k/s con
+  $32 + 992$ \\ \hline
+anillo, el lector de C copiando & 753~k/s con $8 + 24$ \\ \hline
+anillo, el lector de C copiando y verificando & 300~k/s al día con $8 + 24$
+  (439~k/s saturado), y de 70 a 98~MB/s saturado \\ \hline
+anillo, la sesión de Python guardando en \ruta{.npz} & 100~k/s al día con
+  $8 + 24$ (167~k/s saturado en la SD y 203~k/s en \ruta{/dev/shm}), y 10~k/s con
+  $32 + 992$ \\* \sincorte\hline
+$10^8$ eventos con los dos núcleos ocupados & la PL sola a 1,4~M/s y el lector
+  de C a 200~k/s, sin descartes ni errores \\ \hline
+\end{xltabular}
+\endgroup
+
+% Bibliografía de este apéndice. Va al final del archivo, siempre.
+\bibliografiacapitulo
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: "template"
+%%% End:

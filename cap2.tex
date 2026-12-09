@@ -225,7 +225,7 @@ Sus usos son diversos, pero generalmente ocupan los siguientes nichos:
       guardarlo para después: a ese ritmo, la SRAM del orden de 1~MB de un
       STM32H7 se llena en unos 2~ms.
   \end{itemize}
-  \item Interfaz \textbf{directa con el mundo físico} (I/O):
+  \item \textbf{Interfaz directa con el mundo físico} (I/O):
   \begin{itemize}
     \item Requiere un \emph{timing} mucho más ajustado que el que puede
       cumplir una CPU. Incluye:
@@ -235,7 +235,7 @@ Sus usos son diversos, pero generalmente ocupan los siguientes nichos:
   \end{itemize}
   \item \textbf{Descarga de la CPU} (\emph{offload}): la CPU queda libre para
     configurar el hardware, leer los resultados, guardarlos y presentarlos.
-  \item Eficiencia energética (ops/W): se eliminan los \emph{fetch}/\emph{decode} de
+  \item \textbf{Eficiencia energética} (ops/W): se eliminan los \emph{fetch}/\emph{decode} de
     instrucciones y los accesos a caché.
   \item \textbf{Flexibilidad en el diseño} (propia de las FPGA): el hardware se
     reconfigura en campo con un \emph{bitstream} nuevo, sin cambiar la placa.
@@ -369,14 +369,7 @@ Antes de que el procesador viniera integrado en el mismo chip, los \emph{softcor
 eran la forma habitual de agregarle uno a una FPGA, y se siguen usando
 (MicroBlaze~\cite{UG984}, Nios, núcleos RISC-V) para las siguientes actividades:
 \begin{itemize}
-  \item Lógica lenta pero de muchos pasos y ramificaciones.
-
-    El ejemplo típico es una tarea que requiere un algoritmo recursivo. Es
-    común resolverla con un \emph{stack} dedicado por módulo, que tiene la
-    contra de ser una región de memoria de uso extremadamente bajo y
-    probablemente reducida para el trabajo de la tarea. Un CPU, en cambio,
-    puede usar una memoria compartida, como una RAM, y no tiene estas
-    limitaciones.
+  \item Lógica lenta pero de muchos pasos y ramificaciones. El ejemplo típico es un algoritmo recursivo. En hardware, cada módulo necesita su propia pila (\emph{stack}) de tamaño fijo, que casi siempre está vacía y puede quedar corta en el peor caso. Un procesador, en cambio, usa una pila en la RAM compartida y no tiene esta limitación.
   \item Iterar sin re-sintetizar.
   \item Configurabilidad e instrucciones \emph{custom}.
   \item Múltiples \emph{cores} dedicados.
@@ -443,11 +436,7 @@ Los diferentes periféricos y módulos se conectan a una \textbf{red de
 direccionamiento} interna del sistema llamada \emph{interconnect}, cuyo
 funcionamiento es análogo al de los \emph{switches} de una red de computadoras: su
 objeto es almacenar temporalmente (\emph{buffer}) y redireccionar las
-transacciones para que la comunicación en el sistema sea eficiente. El
-direccionamiento se hace mediante \textbf{direcciones}: cada módulo está
-\textbf{mapeado en memoria}, es decir, tiene un conjunto de direcciones fijas.
-Estas direcciones corresponden a registros clave expuestos al exterior, que
-generalmente se llaman de \textbf{control} o de \textbf{estado}.
+transacciones para que la comunicación en el sistema sea eficiente. Cada módulo está \textbf{mapeado en memoria}, es decir, tiene un conjunto fijo de \textbf{direcciones}. Estas corresponden a los registros que el módulo expone al exterior, que generalmente son de \textbf{control} o de \textbf{estado}.
 
 Todo lo que trabaje con el protocolo del \emph{interconnect} se puede conectar, y eso
 es parte de su capacidad de extensión: generalmente se lo define con capacidad
@@ -509,7 +498,7 @@ general. En la Sec.~\ref{S:ap-hw-clb} se describen más detalles. Estos
 bloques están distribuidos por el cuerpo de la FPGA. En la
 Fig.~\ref{f:hw-bloques-fpga}(b) se ve el \emph{fabric} en forma de L: la esquina
 faltante del rectángulo del die la ocupa físicamente el PS. El tejido está
-organizado en filas y columnas de dimensiones cuantizadas, y dentro de esa grilla
+organizado en filas y columnas de dimensiones fijas, y dentro de esa grilla
 se colocan bloques del mismo tipo a lo largo de columnas enteras (una columna de
 CLB, una columna de Block RAM, una columna de DSP), y las columnas están
 separadas por canales de interconexión a los que se accede por las matrices de

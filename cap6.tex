@@ -28,15 +28,14 @@ ellas, llamados sensores (o detectores), que ayudan a responder preguntas
 fundamentales como \textbf{de dónde proviene la radiación y cómo está
 compuesta}. La ciencia encargada de responder estas preguntas se conoce como
 \textbf{espectroscopía nuclear} y resulta indispensable en campos tan diversos
-como la protección radiológica de la población, la medicina nuclear, el
+como la protección radiológica, la medicina nuclear, el
 monitoreo ambiental, el análisis no destructivo de materiales en la industria y
 la investigación científica fundamental.
 
 En particular, esta ciencia se especializa en los \textbf{isótopos radiactivos}
-como fuentes de radiación. Cada uno tiene características bien específicas, de
+como fuentes de radiación. Cada uno tiene características propias, de
 forma que, si se las mide, pueden utilizarse como ``huella'' para saber si está
-presente. En este trabajo se propone un sistema electrónico capaz de medir esta
-``huella'' con la mayor precisión posible, para lo cual es necesario:
+presente. En este trabajo se propone un sistema electrónico capaz de medirla con la mayor precisión posible, para lo cual es necesario:
 \begin{enumerate}
   \item Procesar pulsos ultrarrápidos y superpuestos: puede haber cientos de
     miles o millones de detecciones por segundo superpuestas en el tiempo.
@@ -55,7 +54,7 @@ tres tareas.
 \section{Plataforma y Abordaje}
 \label{S:usr-abordaje}
 
-Las tres exigencias anteriores son temporales: a 125 millones de muestras por
+La primera y la tercera exigencia son temporales. A 125 millones de muestras por
 segundo, el sistema dispone de \qty{8}{\nano\second} por muestra. Un
 microcontrolador ejecuta sus instrucciones de a una y no alcanza a procesar cada
 muestra en ese tiempo (Cap.~\ref{C:hw}). Una \textbf{FPGA} (\emph{Field-Programmable
@@ -103,33 +102,33 @@ pulsos apilados.
 \section{Objetivos}
 \label{S:usr-objetivos}
 
-\textbf{Objetivo general.} Diseñar, implementar y caracterizar un analizador
+\textbf{Objetivo general}: diseñar, implementar y caracterizar un analizador
 multicanal digital sobre la plataforma Red Pitaya, que aproveche la
 arquitectura de su SoC para adquirir y procesar los pulsos de detectores de
 radiación, y que pueda ser operado y extendido por usuarios con distintos
 niveles de experiencia técnica.
 
-\textbf{Objetivos específicos.}
+\textbf{Objetivos específicos}:
 \begin{enumerate}
-  \item \textbf{Revisión bibliográfica y análisis de la plataforma.} Estudiar el
+  \item \textbf{Revisión bibliográfica y análisis de la plataforma}: estudiar el
     funcionamiento del MCA y de la cadena de medición, la arquitectura de los
     SoC y las FPGA aplicadas a la adquisición de pulsos, y las implementaciones
     de MCA existentes.
-  \item \textbf{Diseño e implementación en hardware.} Definir e implementar en
+  \item \textbf{Diseño e implementación en hardware}: definir e implementar en
     la PL la lógica de disparo, captura, discriminación y conteo multicanal de
     los pulsos.
-  \item \textbf{Software de adquisición.} Desarrollar en el PS los controladores
+  \item \textbf{Software de adquisición}: desarrollar en el PS los controladores
     y rutinas para configurar el hardware, leer histogramas y trazas, y
     gestionar el flujo de datos entre la PL y el PS.
-  \item \textbf{Interfaz de usuario y gestión de datos.} Desarrollar una
+  \item \textbf{Interfaz de usuario y gestión de datos}: desarrollar una
     aplicación que permita configurar los parámetros de adquisición y
     visualizar el espectro en tiempo real, y un sistema de guardado de las
     mediciones en archivos.
-  \item \textbf{Validación y caracterización.} Montar un banco de pruebas, medir
+  \item \textbf{Validación y caracterización}: montar un banco de pruebas, medir
     las figuras de mérito del sistema (tasa, resolución, linealidad, tiempo
     muerto) y documentar los protocolos de ensayo para asegurar su
     reproducibilidad.
-  \item \textbf{Documentación y difusión.} Publicar en un repositorio Git el
+  \item \textbf{Documentación y difusión}: publicar en un repositorio Git el
     código, los manuales de instalación, configuración y uso, y ejemplos.
 \end{enumerate}
 
@@ -137,14 +136,13 @@ niveles de experiencia técnica.
 \section{Desarrollo del Trabajo}
 \label{S:usr-desarrollo}
 
-\textbf{Estudio inicial.} El trabajo comenzó con el estudio de la cadena de
+\textbf{Estudio inicial}: el trabajo comenzó con el estudio de la cadena de
 medición de radiación y del MCA, con el libro de Knoll~\cite{Knoll2010} como
 referencia principal. De ese estudio surgieron los requisitos del
 Cap.~\ref{C:mca}.
 
-\textbf{Primer acercamiento.} El primer sistema se construyó sobre el proyecto
-\emph{mcpha} de Pavel Demin~\cite{DeminMCPHA}, que arma el sistema completo desde
-cero: los núcleos de hardware en la PL y el proyecto de Vivado, el cargador de
+\textbf{Primer acercamiento}: el primer sistema se construyó sobre el proyecto
+\emph{mcpha} de Pavel Demin~\cite{DeminMCPHA}, que arma desde cero el sistema completo. Incluye los núcleos de hardware en la PL y el proyecto de Vivado, el cargador de
 arranque (\emph{bootloader}) y la descripción del hardware para el \emph{kernel}
 (\emph{device tree}), y un sistema operativo propio, con la comunicación entre la PL
 y el PS por DMA. Esa transparencia lo hacía atractivo como punto de partida para
@@ -157,18 +155,16 @@ y de \textbf{verificar cada uno de esos pasos por separado} antes de construir
 sobre ellos, empezando por las propias herramientas de depuración: sobre una
 base no verificada no es posible saber en cuál de las capas está una falla.
 
-\textbf{Segundo acercamiento.} El trabajo continuó sobre el proyecto oficial de
+\textbf{Segundo acercamiento}: el trabajo continuó sobre el proyecto oficial de
 Red Pitaya (versión 0.94), que ya trae un bus interno verificado, un sistema
 operativo configurado y una estructura de módulos con mapas de registros que
 sirve de plantilla. Con la comunicación entre el PS y la PL resuelta, el
 esfuerzo pudo concentrarse en el hardware propio. Esta experiencia también
-ordenó el Cap.~\ref{C:hw} y el Cap.~\ref{C:intro-hw}: el primero describe la
-plataforma y el segundo, cómo se transfieren los datos sin perder eventos y el bus sobre los que se apoyan los módulos.
+ordenó el Cap.~\ref{C:hw} y el Cap.~\ref{C:intro-hw}: el primero describe la plataforma, y el segundo, cómo se transfieren los datos sin perder eventos y el bus sobre el que se apoyan los módulos.
 
-\textbf{Evolución de los módulos.} Los módulos no se diseñaron todos de entrada:
-cada uno surgió al intentar resolver una limitación de la etapa anterior.
+\textbf{Evolución de los módulos}: los módulos no se diseñaron todos de entrada. Cada uno surgió al intentar resolver una limitación de la etapa anterior.
 \begin{itemize}
-  \item \textbf{Disparo.} El primer cambio fue darle a cada canal de datos la
+  \item \textbf{Disparo}: el primer cambio fue darle a cada canal de datos la
     capacidad de tener en cuenta múltiples disparos a la vez, en lugar de una
     única fuente seleccionada. La primera fuente nueva fue un disparo por
     pendiente. Para combinar las fuentes se eligió una OR, porque es la única
@@ -177,17 +173,17 @@ cada uno surgió al intentar resolver una limitación de la etapa anterior.
     varias fuentes, lo que obligó a agregar una ventana de bloqueo y la
     posibilidad de que unas fuentes bloqueen a otras (escudo). Con esas
     funciones, la cadena de disparo se separó del osciloscopio y se convirtió en
-    un módulo propio, el multitrigger (Cap.~\ref{C:multitrigger}).
-  \item \textbf{Analizador multicanal.} La primera versión medía un pulso a la
+    un módulo propio, el multitrigger (MT, Cap.~\ref{C:multitrigger}).
+  \item \textbf{Analizador multicanal}: la primera versión medía un pulso a la
     vez y no tenía capacidad de discriminar la superposición entre pulsos
-    (\emph{pileup}) ni de compensarla: un pulso que llegaba mientras se medía el
+    (\emph{pileup}) ni de compensarla, así que un pulso que llegaba mientras se medía el
     anterior se perdía o contaminaba la medición. De ahí surgieron, en la versión
     actual, las ranuras de medición en paralelo, el retardo de la muestra y el
     banco de filtros trapezoidales. Con ventanas superpuestas, el cierre por
     histéresis dejó de tener sentido y se reemplazó por una compuerta fija
     (Cap.~\ref{C:implmca}).
-  \item \textbf{Osciloscopio.} La versión original del osciloscopio acotaba en
-    gran parte el flujo de datos que podía obtenerse: capturaba un evento por
+  \item \textbf{Osciloscopio}: la versión original del osciloscopio acotaba en
+    gran parte el flujo de datos que podía obtenerse. Capturaba un evento por
     armado, y el PS debía leer la traza palabra por palabra por el bus antes de
     volver a armarlo. Su variante con escritura en la DDR evita esa lectura,
     pero igual se detiene hasta que el PS lee dónde quedó el disparo, de modo
@@ -199,8 +195,8 @@ cada uno surgió al intentar resolver una limitación de la etapa anterior.
     segundo que el camino original (\num{439000} contra \num{4400} eventos por
     segundo, con ventanas de 32 muestras) (Cap.~\ref{C:osc} y
     Sec.~\ref{S:res-throughput-osc}).
-  \item \textbf{Integración.} El \textbf{módulo de integración} (TOP) es el
-    nivel superior del diseño en la PL: conecta los pines de la placa y el PS,
+  \item \textbf{Integración}: el \textbf{módulo de integración} (TOP) es el
+    nivel superior del diseño en la PL. Conecta los pines de la placa y el PS,
     arma las redes de reloj y de \emph{reset}, e instancia y conecta todos los
     módulos entre sí y con el bus de registros. Partiendo del de Red Pitaya, se
     le agregaron selectores sobre la cadena de procesamiento digital, para que
@@ -209,7 +205,7 @@ cada uno surgió al intentar resolver una limitación de la etapa anterior.
     (Cap.~\ref{C:top}).
 \end{itemize}
 
-\textbf{Caracterización.} Inicialmente, el sistema se caracterizó con un
+\textbf{Caracterización}: inicialmente, el sistema se caracterizó con un
 generador de ondas externo (Rigol DG-4162), controlado desde la propia Red
 Pitaya por USB y conectado a las entradas analógicas por cable coaxial. Fue el
 primer sistema de medición real, pero tenía dos limitaciones: no podía generar
@@ -223,7 +219,7 @@ dentro de la PL y se aísla el error del procesamiento, y el \textbf{lazo
 analógico}, en el que la salida OUT1 se conecta a la entrada IN1 y se suman los
 efectos del \emph{front-end}, el ADC, el DAC y el cable (Cap.~\ref{C:resultados}).
 
-\textbf{Software.} En paralelo con el hardware se desarrollaron la API de
+\textbf{Software}: en paralelo con el hardware se desarrollaron la API de
 captura en C (\codigo{libmca}) y su interfaz en Python, un servidor de red
 escrito en Python (a diferencia del servidor en C de \emph{mcpha}) y la aplicación
 gráfica \codigo{mcamon}, adaptada de la interfaz de \emph{mcpha} al hardware de este
@@ -231,7 +227,7 @@ trabajo. La necesidad de que el sistema fuera usado por personas con distintos
 perfiles dio origen a la guía de usuario (Sec.~\ref{S:usr-guia} y
 Apéndice~\ref{C:sw}).
 
-\textbf{Normativa.} Por último, se relevó la normativa nacional e internacional
+\textbf{Normativa}: por último, se relevó la normativa nacional e internacional
 aplicable a este tipo de instrumentos (Apéndice~\ref{C:normativa}).
 
 %==============================================================================
@@ -240,8 +236,7 @@ aplicable a este tipo de instrumentos (Apéndice~\ref{C:normativa}).
 
 Cada módulo se desarrolló con el mismo ciclo: requisito funcional, diseño RTL,
 verificación por simulación con bancos de prueba, síntesis y cierre de
-\emph{timing}, y prueba en la placa, primero con generación interna y luego a través
-del canal analógico. Las limitaciones que aparecían en una etapa se convertían
+\emph{timing}, y prueba en la placa, primero en el lazo digital y luego a través del canal analógico. Las limitaciones que aparecían en una etapa se convertían
 en requisitos de la versión siguiente del módulo.
 
 La Parte~\ref{P:hw} comienza con los conceptos de diseño comunes a todos los
@@ -286,7 +281,7 @@ Resultados y Conclusiones, presenta la caracterización del sistema
 (Cap.~\ref{C:resultados}) y las conclusiones y los pasos futuros
 (Cap.~\ref{C:conclusiones}). Los apéndices contienen la guía de usuario y la
 aplicación (Apéndice~\ref{C:ap-app}), los complementos de cada capítulo
-(Apéndices~\ref{C:ap-mca} a~\ref{C:ap-osc}), el software (Apéndice~\ref{C:sw})
+(Apéndices~\ref{C:ap-mca} a~\ref{C:ap-concl}), el software (Apéndice~\ref{C:sw})
 y la normativa aplicable (Apéndice~\ref{C:normativa}). Quien sólo quiera operar
 el sistema puede pasar directamente a la Sec.~\ref{S:usr-guia}, donde se indica
 qué leer según el perfil de uso.

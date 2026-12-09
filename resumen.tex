@@ -4,8 +4,7 @@ partir de la distribución de energías de la radiación que emite. Su instrumen
 central es el analizador multicanal (MCA), que mide cada pulso de un detector y
 acumula los resultados en un histograma. Hacerlo con precisión exige procesar
 pulsos rápidos y superpuestos, a tasas de hasta millones por segundo, y conocer
-el tiempo durante el cual el instrumento, ocupado con un pulso, no puede medir
-los siguientes (tiempo muerto).
+el tiempo durante el cual el instrumento no puede medir (tiempo muerto).
 
 En este trabajo se diseñó e implementó un MCA digital sobre la placa Red Pitaya
 STEMlab 125-14 (SoC Zynq-7010 y ADC de 14~bits a 125~MS/s), junto con un
@@ -13,23 +12,18 @@ osciloscopio por eventos (OSC) que guarda la traza completa de cada pulso. Todo
 el procesamiento de los pulsos se resolvió en la lógica programable (PL), y el
 procesador (PS) quedó a cargo del control, la adquisición y el guardado. El
 desarrollo partió del proyecto oficial de Red Pitaya y modificó sus módulos en
-tres frentes. El disparo pasó a un módulo propio, el multitrigger, que permite
-que cada canal de datos tenga en cuenta varias fuentes de disparo a la vez
-(nivel, pendiente, polo-cero o una señal externa) y que unas fuentes bloqueen a
-otras. El MCA pasó de medir un pulso a la vez, sin capacidad de discriminar ni
-compensar la superposición de pulsos (\emph{pileup}), a medir hasta tres en ranuras
-paralelas, con un banco de tres filtros trapezoidales que recupera la amplitud
-de los pulsos apilados, y entrega un espectro de 8192 canales y un mapa de
-amplitud $\times$ forma. El osciloscopio, que capturaba un evento por armado y
-acotaba el flujo de datos hacia el PS, pasó a escribir cada evento en su propio
-casillero de un anillo en la memoria DDR, de modo que la PL sigue capturando
-mientras el PS lee. Así, el sistema tiene dos caminos de datos independientes:
-el MCA acumula el histograma dentro de la PL y el PS lo lee por el bus de
-registros, mientras que el OSC escribe las trazas directamente en la memoria del
-PS. El diseño ocupa toda la FPGA y cierra el \emph{timing} a \qty{125}{\mega\hertz}.
-Para operarlo se desarrollaron una interfaz de programación (API) en C y Python,
-un servidor de red y una aplicación gráfica, y para caracterizarlo, un generador
-de pulsos en la PL.
+tres frentes. El disparo pasó a un módulo propio, el multitrigger, que combina
+en cada canal varias fuentes de disparo (nivel, pendiente, polo-cero o una
+señal externa). El MCA pasó de medir un pulso a la vez a medir hasta tres en
+ranuras paralelas, con un banco de filtros trapezoidales que recupera la
+amplitud de los pulsos superpuestos (\emph{pileup}), y entrega un espectro de
+8192 canales y un mapa de amplitud $\times$ forma. El osciloscopio pasó a
+escribir cada evento en su propio casillero de un anillo en la memoria DDR, de
+modo que la PL sigue capturando mientras el PS lee. El diseño ocupa toda la FPGA
+y cierra el \emph{timing} a \qty{125}{\mega\hertz}. Para operarlo se
+desarrollaron una interfaz de programación (API) en C y Python, un servidor de
+red y una aplicación gráfica, y para caracterizarlo, un generador de pulsos en
+la PL.
 
 En el lazo digital, la cadena de medición no agrega un error medible: la no
 linealidad integral del conformado trapezoidal queda por debajo de
@@ -40,10 +34,9 @@ El límite pasa a ser el apilamiento de los pulsos y no el tiempo muerto. En el
 canal analógico, el límite es la respuesta al escalón de la placa: el sobrepico
 y la caída lenta. El OSC guarda desde Python 100~k/s trazas de 32 muestras,
 limitado por el PS, y su lector en C lee unas 100 veces más eventos que el
-camino original de Red Pitaya. El MCA no tiene esa limitación, porque acumula el
-histograma en la PL. Quedan como próximos pasos compensar la caída lenta del
-canal, estabilizar el espectro frente a la temperatura y validar el sistema con
-un detector real frente a un MCA comercial.
+camino original de Red Pitaya. Quedan como próximos pasos compensar la caída
+lenta del canal, estabilizar el espectro frente a la temperatura y validar el
+sistema con un detector real frente a un MCA comercial.
 \end{resumen}
 
 

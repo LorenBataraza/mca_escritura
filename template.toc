@@ -81,157 +81,162 @@
 \contentsline {subsubsection}{Señal de Re-armado de Cada Fuente}{85}{section*.67}%
 \contentsline {subsubsection}{Relanzamiento del Sistema con la OR}{85}{section*.68}%
 \contentsline {subsubsection}{Cuándo Mide los Pulsos Perdidos}{85}{section*.69}%
-\contentsline {section}{Referencias}{86}{section*.72}%
-\contentsline {chapter}{\numberline {7}Implementación del Analizador Multicanal}{88}{chapter.7}%
-\contentsline {section}{\numberline {7.1}Punto de Partida y Evolución}{89}{section.7.1}%
-\contentsline {section}{\numberline {7.2}Flujo de Utilización del Módulo}{89}{section.7.2}%
-\contentsline {section}{\numberline {7.3}Vista General del Módulo}{90}{section.7.3}%
-\contentsline {section}{\numberline {7.4}Análisis de Eventos Perdidos}{92}{section.7.4}%
-\contentsline {section}{\numberline {7.5}Partición del Tiempo de Adquisición}{95}{section.7.5}%
-\contentsline {section}{\numberline {7.6}Métodos de Recuperación del Pulso}{97}{section.7.6}%
-\contentsline {subsection}{\numberline {7.6.1}Cálculo Secuencial de Estimadores}{98}{subsection.7.6.1}%
-\contentsline {subsection}{\numberline {7.6.2}Recuperación de la Línea de Base}{99}{subsection.7.6.2}%
-\contentsline {subsubsection}{Metodologías Básicas de Recuperación de la Línea de Base}{99}{section*.76}%
-\contentsline {subsubsection}{Metodologías Avanzadas de Recuperación de la Línea de Base}{100}{section*.77}%
-\contentsline {subsection}{\numberline {7.6.3}Utilización de Trapecios en el Multitrigger y en el Analizador}{100}{subsection.7.6.3}%
-\contentsline {subsection}{\numberline {7.6.4}Recuperación por Conformación}{101}{subsection.7.6.4}%
-\contentsline {subsection}{\numberline {7.6.5}Utilización del Banco de Trapecios}{103}{subsection.7.6.5}%
-\contentsline {section}{\numberline {7.7}Detalles de Submódulos}{105}{section.7.7}%
-\contentsline {subsection}{\numberline {7.7.1}Utilización de Ranuras y Elección de Estimadores}{105}{subsection.7.7.1}%
-\contentsline {subsection}{\numberline {7.7.2}Segmentación de Eventos: \texttt {mca\_window}}{107}{subsection.7.7.2}%
-\contentsline {subsection}{\numberline {7.7.3}Determinación de Estadísticos: \texttt {mca\_slot}}{109}{subsection.7.7.3}%
-\contentsline {subsection}{\numberline {7.7.4}Publicación a Histograma: \texttt {mca\_publish}}{112}{subsection.7.7.4}%
-\contentsline {subsection}{\numberline {7.7.5}Divisor Restaurador: \texttt {mca\_div\_restore}}{114}{subsection.7.7.5}%
-\contentsline {subsection}{\numberline {7.7.6}Módulo de \emph {Zoom}: \texttt {mca\_zoom}}{114}{subsection.7.7.6}%
-\contentsline {subsection}{\numberline {7.7.7}Discriminador: \texttt {mca\_discriminator}}{115}{subsection.7.7.7}%
-\contentsline {subsection}{\numberline {7.7.8}Módulo de Histograma: \texttt {mca\_hist}}{115}{subsection.7.7.8}%
-\contentsline {section}{Referencias}{116}{section*.89}%
-\contentsline {chapter}{\numberline {8}Implementación del Osciloscopio}{117}{chapter.8}%
-\contentsline {section}{\numberline {8.1}Función del Osciloscopio}{117}{section.8.1}%
-\contentsline {subsection}{\numberline {8.1.1}Punto de Partida y Evolución}{118}{subsection.8.1.1}%
-\contentsline {subsection}{\numberline {8.1.2}Caminos de Datos}{118}{subsection.8.1.2}%
-\contentsline {subsection}{\numberline {8.1.3}Vista General del Osciloscopio Base}{118}{subsection.8.1.3}%
-\contentsline {subsection}{\numberline {8.1.4}Flujo de Funcionamiento Básico}{120}{subsection.8.1.4}%
-\contentsline {section}{\numberline {8.2}Cambios Realizados al Osciloscopio}{122}{section.8.2}%
-\contentsline {section}{\numberline {8.3}Versión Anillo de Eventos}{123}{section.8.3}%
-\contentsline {subsection}{\numberline {8.3.1}Funcionamiento del \emph {Footer}}{124}{subsection.8.3.1}%
-\contentsline {subsection}{\numberline {8.3.2}Utilización del Osciloscopio con Anillo}{125}{subsection.8.3.2}%
-\contentsline {subsection}{\numberline {8.3.3}Panorama del Osciloscopio con Anillo}{126}{subsection.8.3.3}%
-\contentsline {section}{\numberline {8.4}Funcionamiento del Módulo de \emph {Ring} de Eventos}{127}{section.8.4}%
-\contentsline {subsection}{\numberline {8.4.1}Cálculo de Tiempo Muerto y Contadores Presentes}{130}{subsection.8.4.1}%
-\contentsline {section}{\numberline {8.5}Detalles de Submódulos}{131}{section.8.5}%
-\contentsline {subsection}{\numberline {8.5.1}Módulo de Captura de Ventana: \texttt {event\_window\_capture}}{131}{subsection.8.5.1}%
-\contentsline {subsection}{\numberline {8.5.2}\emph {Buffer} Elástico: \texttt {event\_stage\_fifo}}{135}{subsection.8.5.2}%
-\contentsline {subsection}{\numberline {8.5.3}Módulo de Escritura: \texttt {event\_slot\_writer}}{136}{subsection.8.5.3}%
-\contentsline {section}{Referencias}{138}{section*.106}%
-\contentsline {part}{III\hspace {1em}Resultados y Conclusiones}{139}{part.3}%
-\contentsline {chapter}{\numberline {9}Resultados de Mérito}{140}{chapter.9}%
-\contentsline {section}{\numberline {9.1}Etapas de Experimentos y Validación}{140}{section.9.1}%
-\contentsline {section}{\numberline {9.2}Resultados de Generación Externa Controlada}{141}{section.9.2}%
-\contentsline {subsection}{\numberline {9.2.1}\emph {Setup} de Generación Interna}{141}{subsection.9.2.1}%
-\contentsline {section}{\numberline {9.3}Resultados de Generación Interna}{143}{section.9.3}%
-\contentsline {subsection}{\numberline {9.3.1}Comparación de la Tasa de Medición Obtenida vs.\ la Excitada}{143}{subsection.9.3.1}%
-\contentsline {subsection}{\numberline {9.3.2}Error de Tasa Estimada}{144}{subsection.9.3.2}%
-\contentsline {subsection}{\numberline {9.3.3}Medición de la Resolución de Pico en Función del Ruido}{145}{subsection.9.3.3}%
-\contentsline {subsection}{\numberline {9.3.4}Medición de la Resolución de Par de Pulsos y Sobreestimación de Pulsos}{145}{subsection.9.3.4}%
-\contentsline {subsection}{\numberline {9.3.5}Medición del Corrimiento del Centroide}{146}{subsection.9.3.5}%
-\contentsline {subsection}{\numberline {9.3.6}Medición de la No Linealidad Integral del Conformado Trapezoidal}{147}{subsection.9.3.6}%
-\contentsline {subsection}{\numberline {9.3.7}Medición del \emph {Walk} de Disparo}{147}{subsection.9.3.7}%
-\contentsline {subsection}{\numberline {9.3.8}Medición de la No Linealidad Diferencial}{148}{subsection.9.3.8}%
-\contentsline {subsection}{\numberline {9.3.9}Sensibilidad al Ajuste del Polo-cero}{149}{subsection.9.3.9}%
-\contentsline {subsection}{\numberline {9.3.10}Medición de Deriva del Canal Analógico}{150}{subsection.9.3.10}%
-\contentsline {section}{\numberline {9.4}\emph {Throughput} para el Osciloscopio}{150}{section.9.4}%
-\contentsline {chapter}{\numberline {10}Conclusiones y Futuros Pasos}{154}{chapter.10}%
-\contentsline {section}{\numberline {10.1}Conclusiones}{154}{section.10.1}%
-\contentsline {subsection}{\numberline {10.1.1}Parámetros del Sistema Implementado}{154}{subsection.10.1.1}%
-\contentsline {subsection}{\numberline {10.1.2}Desempeño del Hardware}{156}{subsection.10.1.2}%
-\contentsline {subsection}{\numberline {10.1.3}Desempeño del Software}{158}{subsection.10.1.3}%
-\contentsline {section}{\numberline {10.2}Posibles Futuros Pasos}{159}{section.10.2}%
-\contentsline {chapter}{\numberline {A}Guía de Usuario y Aplicación}{161}{appendix.Alph1}%
-\contentsline {section}{\numberline {A.1}Guía de Usuario}{161}{section.Alph1.1}%
-\contentsline {subsection}{\numberline {A.1.1}Pasos Requeridos para la Utilización}{162}{subsection.Alph1.1.1}%
-\contentsline {section}{\numberline {A.2}Aplicación Cliente en Python}{163}{section.Alph1.2}%
-\contentsline {section}{\numberline {A.3}Capturas de la Aplicación}{166}{section.Alph1.3}%
-\contentsline {section}{Referencias}{175}{section*.132}%
-\contentsline {chapter}{\numberline {B}Complementos del Analizador Multicanal}{176}{appendix.Alph2}%
-\contentsline {section}{\numberline {B.1}Posibles Detectores Empleados}{176}{section.Alph2.1}%
-\contentsline {section}{\numberline {B.2}Aplicaciones del Analizador Multicanal Bidimensional}{177}{section.Alph2.2}%
-\contentsline {section}{Referencias}{179}{section*.134}%
-\contentsline {chapter}{\numberline {C}Complementos del Hardware Empleado}{180}{appendix.Alph3}%
-\contentsline {section}{\numberline {C.1}Criterios de Selección de la Plataforma de Hardware}{180}{section.Alph3.1}%
-\contentsline {section}{\numberline {C.2}Detalles de los Bloques Lógicos Configurables}{181}{section.Alph3.2}%
-\contentsline {section}{\numberline {C.3}Procesador Cortex-A9}{182}{section.Alph3.3}%
-\contentsline {section}{\numberline {C.4}Entrada Analógica}{184}{section.Alph3.4}%
-\contentsline {section}{\numberline {C.5}Detalles de las Entradas Analógicas Rápidas}{185}{section.Alph3.5}%
-\contentsline {section}{\numberline {C.6}Detalles de la Salida Analógica Rápida}{187}{section.Alph3.6}%
-\contentsline {subsection}{\numberline {C.6.1}El Conversor AD9767}{189}{subsection.Alph3.6.1}%
-\contentsline {subsection}{\numberline {C.6.2}Respuesta en Frecuencia e Impedancia de Salida}{190}{subsection.Alph3.6.2}%
-\contentsline {section}{\numberline {C.7}Calibración Recomendada por Red Pitaya}{191}{section.Alph3.7}%
-\contentsline {section}{\numberline {C.8}Conectores de Expansión}{191}{section.Alph3.8}%
-\contentsline {section}{Referencias}{194}{section*.141}%
-\contentsline {chapter}{\numberline {D}Complementos de Conceptos de Diseño de Hardware}{195}{appendix.Alph4}%
-\contentsline {section}{\numberline {D.1}Diseño Digital}{195}{section.Alph4.1}%
-\contentsline {section}{\numberline {D.2}\emph {Waveforms}}{195}{section.Alph4.2}%
-\contentsline {section}{\numberline {D.3}Mecanismos de Transferencia de Datos}{196}{section.Alph4.3}%
-\contentsline {section}{\numberline {D.4}Verificación}{198}{section.Alph4.4}%
-\contentsline {subsection}{\numberline {D.4.1}Técnicas de Verificación}{199}{subsection.Alph4.4.1}%
-\contentsline {subsection}{\numberline {D.4.2}Exploración del Espacio de Entrada}{200}{subsection.Alph4.4.2}%
-\contentsline {section}{Referencias}{200}{section*.144}%
-\contentsline {chapter}{\numberline {E}Detalles de la Integración del Sistema}{202}{appendix.Alph5}%
-\contentsline {section}{\numberline {E.1}Registros de Integración}{202}{section.Alph5.1}%
-\contentsline {chapter}{\numberline {F}Detalles del Multitrigger}{204}{appendix.Alph6}%
-\contentsline {section}{\numberline {F.1}Detalles de los Submódulos}{204}{section.Alph6.1}%
-\contentsline {subsection}{\numberline {F.1.1}Disparo por Pendiente \texttt {mt\_slope\_trig}}{205}{subsection.Alph6.1.1}%
-\contentsline {subsection}{\numberline {F.1.2}Disparo por Polo-cero \texttt {mt\_pz\_trig}}{206}{subsection.Alph6.1.2}%
-\contentsline {subsection}{\numberline {F.1.3}Escudo \texttt {trigger\_shield}}{206}{subsection.Alph6.1.3}%
-\contentsline {subsection}{\numberline {F.1.4}Selección de fuentes \texttt {mt\_trig\_src} y lógica de eventos \texttt {mt\_event\_logic}}{207}{subsection.Alph6.1.4}%
-\contentsline {subsection}{\numberline {F.1.5}Configuración \texttt {mt\_cfg}}{208}{subsection.Alph6.1.5}%
-\contentsline {section}{\numberline {F.2}Mapa de Memoria}{208}{section.Alph6.2}%
-\contentsline {section}{\numberline {F.3}Verificación}{209}{section.Alph6.3}%
-\contentsline {section}{Referencias}{210}{section*.148}%
-\contentsline {chapter}{\numberline {G}Detalles del Analizador Multicanal}{211}{appendix.Alph7}%
-\contentsline {section}{\numberline {G.1}Detección de Solape en Hardware}{211}{section.Alph7.1}%
-\contentsline {section}{\numberline {G.2}Modelos de Tiempo Muerto}{212}{section.Alph7.2}%
-\contentsline {section}{\numberline {G.3}Contadores de Ocupación de las Ranuras}{213}{section.Alph7.3}%
-\contentsline {section}{\numberline {G.4}Primera Versión del Analizador Multicanal}{213}{section.Alph7.4}%
-\contentsline {section}{\numberline {G.5}Elección de la Cantidad de Canales}{214}{section.Alph7.5}%
-\contentsline {subsection}{\numberline {G.5.1}Presupuesto de Memoria por Canal}{215}{subsection.Alph7.5.1}%
-\contentsline {section}{\numberline {G.6}Poder Resolutivo de Fisher en la Elección del Bineado}{216}{section.Alph7.6}%
-\contentsline {section}{\numberline {G.7}Mapa de Registros}{217}{section.Alph7.7}%
-\contentsline {section}{Referencias}{220}{section*.152}%
-\contentsline {chapter}{\numberline {H}Detalles del Osciloscopio}{221}{appendix.Alph8}%
-\contentsline {section}{\numberline {H.1}Versión Básica}{221}{section.Alph8.1}%
-\contentsline {subsection}{\numberline {H.1.1}Máquina de Estados de la Captura en Memoria de Bloque}{221}{subsection.Alph8.1.1}%
-\contentsline {section}{\numberline {H.2}Mapa de Registros de la Versión con Anillo de Eventos}{223}{section.Alph8.2}%
-\contentsline {chapter}{\numberline {I}Software}{226}{appendix.Alph9}%
-\contentsline {section}{\numberline {I.1}Capas de Software}{226}{section.Alph9.1}%
-\contentsline {subsection}{\numberline {I.1.1}Elección del Sistema Operativo}{228}{subsection.Alph9.1.1}%
-\contentsline {subsection}{\numberline {I.1.2}Facilidades del Linux}{229}{subsection.Alph9.1.2}%
-\contentsline {subsection}{\numberline {I.1.3}Funcionalidades de Software Presentes}{230}{subsection.Alph9.1.3}%
-\contentsline {subsection}{\numberline {I.1.4}Modos de Fallo en el Hardware Implementado}{231}{subsection.Alph9.1.4}%
-\contentsline {section}{\numberline {I.2}Interfaz de Programación de Aplicaciones}{232}{section.Alph9.2}%
-\contentsline {section}{\numberline {I.3}\emph {Driver} en C: \texttt {libmca}}{233}{section.Alph9.3}%
-\contentsline {subsection}{\numberline {I.3.1}Bloques Implementados y Métodos de \emph {Handlers}}{235}{subsection.Alph9.3.1}%
-\contentsline {subsection}{\numberline {I.3.2}Adquisición de un Evento mediante la Interfaz de Programación}{237}{subsection.Alph9.3.2}%
-\contentsline {subsection}{\numberline {I.3.3}\emph {Binding} y Clases de Sesión Python}{237}{subsection.Alph9.3.3}%
-\contentsline {section}{\numberline {I.4}Guardado de Archivos del Analizador y del Osciloscopio}{239}{section.Alph9.4}%
-\contentsline {subsection}{\numberline {I.4.1}Contenido de los Archivos de Trazas del Osciloscopio}{241}{subsection.Alph9.4.1}%
-\contentsline {subsubsection}{Trazas en Formato \texttt {.npz}}{241}{section*.162}%
-\contentsline {subsubsection}{Metodología de Escritura}{242}{section*.164}%
-\contentsline {subsubsection}{Localización de Guardado}{243}{section*.166}%
-\contentsline {subsubsection}{\emph {Script} de Guardado de Trazas de Datos}{243}{section*.167}%
-\contentsline {subsubsection}{Flujo de Sesión de Adquisición}{245}{section*.170}%
-\contentsline {section}{\numberline {I.5}Protocolo de Red}{247}{section.Alph9.5}%
-\contentsline {subsection}{\numberline {I.5.1}Modo de Exportación de Datos del \emph {Ring}}{247}{subsection.Alph9.5.1}%
-\contentsline {section}{\numberline {I.6}Resultados de \emph {Benchmark}}{249}{section.Alph9.6}%
-\contentsline {subsection}{\numberline {I.6.1}Resultados de \emph {Benchmark} para \texttt {libmca}}{249}{subsection.Alph9.6.1}%
-\contentsline {subsection}{\numberline {I.6.2}Guardado de Archivos en Disco}{249}{subsection.Alph9.6.2}%
-\contentsline {section}{\numberline {I.7}Estructuras Internas de \texttt {libmca}}{250}{section.Alph9.7}%
-\contentsline {section}{\numberline {I.8}Detalle de los Hilos de Captura}{253}{section.Alph9.8}%
-\contentsline {section}{Referencias}{253}{section*.178}%
-\contentsline {chapter}{\numberline {J}Verificación de Normativa Nacional e Internacional}{255}{appendix.Alph10}%
-\contentsline {section}{\numberline {J.1}Normativa de la Autoridad Regulatoria Nuclear}{255}{section.Alph10.1}%
-\contentsline {section}{\numberline {J.2}Normativa del Organismo Internacional de Energía Atómica}{257}{section.Alph10.2}%
-\contentsline {section}{\numberline {J.3}Normas de Medición y de Equipo}{258}{section.Alph10.3}%
-\contentsline {section}{Referencias}{258}{section*.180}%
-\contentsline {chapter}{Agradecimientos}{261}{section*.181}%
+\contentsline {section}{Referencias}{86}{section*.71}%
+\contentsline {chapter}{\numberline {7}Implementación del Analizador Multicanal}{87}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Punto de Partida y Evolución}{88}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Flujo de Utilización del Módulo}{88}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Vista General del Módulo}{89}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Análisis de Eventos Perdidos}{91}{section.7.4}%
+\contentsline {section}{\numberline {7.5}Partición del Tiempo de Adquisición}{94}{section.7.5}%
+\contentsline {section}{\numberline {7.6}Métodos de Recuperación del Pulso}{96}{section.7.6}%
+\contentsline {subsection}{\numberline {7.6.1}Cálculo Secuencial de Estimadores}{97}{subsection.7.6.1}%
+\contentsline {subsection}{\numberline {7.6.2}Recuperación de la Línea de Base}{98}{subsection.7.6.2}%
+\contentsline {subsubsection}{Metodologías Básicas de Recuperación de la Línea de Base}{98}{section*.75}%
+\contentsline {subsubsection}{Metodologías Avanzadas de Recuperación de la Línea de Base}{99}{section*.76}%
+\contentsline {subsection}{\numberline {7.6.3}Utilización de Trapecios en el Multitrigger y en el Analizador}{99}{subsection.7.6.3}%
+\contentsline {subsection}{\numberline {7.6.4}Recuperación por Conformación}{100}{subsection.7.6.4}%
+\contentsline {subsection}{\numberline {7.6.5}Utilización del Banco de Trapecios}{102}{subsection.7.6.5}%
+\contentsline {section}{\numberline {7.7}Detalles de Submódulos}{104}{section.7.7}%
+\contentsline {subsection}{\numberline {7.7.1}Utilización de Ranuras y Elección de Estimadores}{104}{subsection.7.7.1}%
+\contentsline {subsection}{\numberline {7.7.2}Segmentación de Eventos: \texttt {mca\_window}}{106}{subsection.7.7.2}%
+\contentsline {subsection}{\numberline {7.7.3}Determinación de Estadísticos: \texttt {mca\_slot}}{108}{subsection.7.7.3}%
+\contentsline {subsection}{\numberline {7.7.4}Publicación a Histograma: \texttt {mca\_publish}}{111}{subsection.7.7.4}%
+\contentsline {subsection}{\numberline {7.7.5}Divisor Restaurador: \texttt {mca\_div\_restore}}{113}{subsection.7.7.5}%
+\contentsline {subsection}{\numberline {7.7.6}Módulo de \emph {Zoom}: \texttt {mca\_zoom}}{113}{subsection.7.7.6}%
+\contentsline {subsection}{\numberline {7.7.7}Discriminador: \texttt {mca\_discriminator}}{114}{subsection.7.7.7}%
+\contentsline {subsection}{\numberline {7.7.8}Módulo de Histograma: \texttt {mca\_hist}}{114}{subsection.7.7.8}%
+\contentsline {section}{Referencias}{115}{section*.88}%
+\contentsline {chapter}{\numberline {8}Implementación del Osciloscopio}{116}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Función del Osciloscopio}{116}{section.8.1}%
+\contentsline {subsection}{\numberline {8.1.1}Punto de Partida y Evolución}{117}{subsection.8.1.1}%
+\contentsline {subsection}{\numberline {8.1.2}Caminos de Datos}{117}{subsection.8.1.2}%
+\contentsline {subsection}{\numberline {8.1.3}Vista General del Osciloscopio Base}{117}{subsection.8.1.3}%
+\contentsline {subsection}{\numberline {8.1.4}Flujo de Funcionamiento Básico}{119}{subsection.8.1.4}%
+\contentsline {section}{\numberline {8.2}Cambios Realizados al Osciloscopio}{121}{section.8.2}%
+\contentsline {section}{\numberline {8.3}Versión Anillo de Eventos}{122}{section.8.3}%
+\contentsline {subsection}{\numberline {8.3.1}Funcionamiento del \emph {Footer}}{123}{subsection.8.3.1}%
+\contentsline {subsection}{\numberline {8.3.2}Utilización del Osciloscopio con Anillo}{124}{subsection.8.3.2}%
+\contentsline {subsection}{\numberline {8.3.3}Panorama del Osciloscopio con Anillo}{125}{subsection.8.3.3}%
+\contentsline {section}{\numberline {8.4}Funcionamiento del Módulo de \emph {Ring} de Eventos}{126}{section.8.4}%
+\contentsline {subsection}{\numberline {8.4.1}Cálculo de Tiempo Muerto y Contadores Presentes}{129}{subsection.8.4.1}%
+\contentsline {section}{\numberline {8.5}Detalles de Submódulos}{130}{section.8.5}%
+\contentsline {subsection}{\numberline {8.5.1}Módulo de Captura de Ventana: \texttt {event\_window\_capture}}{130}{subsection.8.5.1}%
+\contentsline {subsection}{\numberline {8.5.2}\emph {Buffer} Elástico: \texttt {event\_stage\_fifo}}{134}{subsection.8.5.2}%
+\contentsline {subsection}{\numberline {8.5.3}Módulo de Escritura: \texttt {event\_slot\_writer}}{135}{subsection.8.5.3}%
+\contentsline {section}{Referencias}{137}{section*.105}%
+\contentsline {part}{III\hspace {1em}Resultados y Conclusiones}{138}{part.3}%
+\contentsline {chapter}{\numberline {9}Resultados de Mérito}{139}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Etapas de Experimentos y Validación}{139}{section.9.1}%
+\contentsline {section}{\numberline {9.2}Resultados de Generación Externa Controlada}{140}{section.9.2}%
+\contentsline {subsection}{\numberline {9.2.1}\emph {Setup} de Generación Interna}{140}{subsection.9.2.1}%
+\contentsline {section}{\numberline {9.3}Resultados de Generación Interna}{142}{section.9.3}%
+\contentsline {subsection}{\numberline {9.3.1}Comparación de la Tasa de Medición Obtenida vs.\ la Excitada}{142}{subsection.9.3.1}%
+\contentsline {subsection}{\numberline {9.3.2}Error de Tasa Estimada}{143}{subsection.9.3.2}%
+\contentsline {subsection}{\numberline {9.3.3}Medición de la Resolución de Pico en Función del Ruido}{144}{subsection.9.3.3}%
+\contentsline {subsection}{\numberline {9.3.4}Medición de la Resolución de Par de Pulsos y Sobreestimación de Pulsos}{144}{subsection.9.3.4}%
+\contentsline {subsection}{\numberline {9.3.5}Medición del Corrimiento del Centroide}{145}{subsection.9.3.5}%
+\contentsline {subsection}{\numberline {9.3.6}Medición de la No Linealidad Integral del Conformado Trapezoidal}{146}{subsection.9.3.6}%
+\contentsline {subsection}{\numberline {9.3.7}Medición del \emph {Walk} de Disparo}{146}{subsection.9.3.7}%
+\contentsline {subsection}{\numberline {9.3.8}Medición de la No Linealidad Diferencial}{147}{subsection.9.3.8}%
+\contentsline {subsection}{\numberline {9.3.9}Sensibilidad al Ajuste del Polo-cero}{148}{subsection.9.3.9}%
+\contentsline {subsection}{\numberline {9.3.10}Medición de Deriva del Canal Analógico}{149}{subsection.9.3.10}%
+\contentsline {section}{\numberline {9.4}\emph {Throughput} para el Osciloscopio}{149}{section.9.4}%
+\contentsline {chapter}{\numberline {10}Conclusiones y Futuros Pasos}{153}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Cumplimiento de los Objetivos}{153}{section.10.1}%
+\contentsline {section}{\numberline {10.2}Conclusiones}{154}{section.10.2}%
+\contentsline {subsection}{\numberline {10.2.1}Desempeño del Hardware}{154}{subsection.10.2.1}%
+\contentsline {subsection}{\numberline {10.2.2}Desempeño del Software}{155}{subsection.10.2.2}%
+\contentsline {section}{\numberline {10.3}Posibles Futuros Pasos}{156}{section.10.3}%
+\contentsline {part}{IV\hspace {1em}Apéndices}{158}{part.4}%
+\contentsline {chapter}{\numberline {A}Guía de Usuario y Aplicación}{159}{appendix.Alph1}%
+\contentsline {section}{\numberline {A.1}Guía de Usuario}{159}{section.Alph1.1}%
+\contentsline {subsection}{\numberline {A.1.1}Pasos Requeridos para la Utilización}{160}{subsection.Alph1.1.1}%
+\contentsline {section}{\numberline {A.2}Aplicación Cliente en Python}{161}{section.Alph1.2}%
+\contentsline {section}{\numberline {A.3}Capturas de la Aplicación}{164}{section.Alph1.3}%
+\contentsline {section}{Referencias}{173}{section*.131}%
+\contentsline {chapter}{\numberline {B}Complementos del Analizador Multicanal}{174}{appendix.Alph2}%
+\contentsline {section}{\numberline {B.1}Posibles Detectores Empleados}{174}{section.Alph2.1}%
+\contentsline {section}{\numberline {B.2}Aplicaciones del Analizador Multicanal Bidimensional}{175}{section.Alph2.2}%
+\contentsline {section}{Referencias}{177}{section*.133}%
+\contentsline {chapter}{\numberline {C}Complementos del Hardware Empleado}{178}{appendix.Alph3}%
+\contentsline {section}{\numberline {C.1}Criterios de Selección de la Plataforma de Hardware}{178}{section.Alph3.1}%
+\contentsline {section}{\numberline {C.2}Detalles de los Bloques Lógicos Configurables}{179}{section.Alph3.2}%
+\contentsline {section}{\numberline {C.3}Procesador Cortex-A9}{180}{section.Alph3.3}%
+\contentsline {section}{\numberline {C.4}Entrada Analógica}{182}{section.Alph3.4}%
+\contentsline {section}{\numberline {C.5}Detalles de las Entradas Analógicas Rápidas}{183}{section.Alph3.5}%
+\contentsline {section}{\numberline {C.6}Detalles de la Salida Analógica Rápida}{185}{section.Alph3.6}%
+\contentsline {subsection}{\numberline {C.6.1}El Conversor AD9767}{187}{subsection.Alph3.6.1}%
+\contentsline {subsection}{\numberline {C.6.2}Respuesta en Frecuencia e Impedancia de Salida}{188}{subsection.Alph3.6.2}%
+\contentsline {section}{\numberline {C.7}Calibración Recomendada por Red Pitaya}{189}{section.Alph3.7}%
+\contentsline {section}{\numberline {C.8}Conectores de Expansión}{189}{section.Alph3.8}%
+\contentsline {section}{Referencias}{192}{section*.140}%
+\contentsline {chapter}{\numberline {D}Complementos de Conceptos de Diseño de Hardware}{193}{appendix.Alph4}%
+\contentsline {section}{\numberline {D.1}Diseño Digital}{193}{section.Alph4.1}%
+\contentsline {section}{\numberline {D.2}\emph {Waveforms}}{193}{section.Alph4.2}%
+\contentsline {section}{\numberline {D.3}Mecanismos de Transferencia de Datos}{194}{section.Alph4.3}%
+\contentsline {section}{\numberline {D.4}Verificación}{196}{section.Alph4.4}%
+\contentsline {subsection}{\numberline {D.4.1}Técnicas de Verificación}{197}{subsection.Alph4.4.1}%
+\contentsline {subsection}{\numberline {D.4.2}Exploración del Espacio de Entrada}{198}{subsection.Alph4.4.2}%
+\contentsline {section}{Referencias}{198}{section*.143}%
+\contentsline {chapter}{\numberline {E}Detalles de la Integración del Sistema}{200}{appendix.Alph5}%
+\contentsline {section}{\numberline {E.1}Registros de Integración}{200}{section.Alph5.1}%
+\contentsline {chapter}{\numberline {F}Detalles del Multitrigger}{202}{appendix.Alph6}%
+\contentsline {section}{\numberline {F.1}Detalles de los Submódulos}{202}{section.Alph6.1}%
+\contentsline {subsection}{\numberline {F.1.1}Disparo por Pendiente \texttt {mt\_slope\_trig}}{203}{subsection.Alph6.1.1}%
+\contentsline {subsection}{\numberline {F.1.2}Disparo por Polo-cero \texttt {mt\_pz\_trig}}{204}{subsection.Alph6.1.2}%
+\contentsline {subsection}{\numberline {F.1.3}Escudo \texttt {trigger\_shield}}{204}{subsection.Alph6.1.3}%
+\contentsline {subsection}{\numberline {F.1.4}Selección de fuentes \texttt {mt\_trig\_src} y lógica de eventos \texttt {mt\_event\_logic}}{205}{subsection.Alph6.1.4}%
+\contentsline {subsection}{\numberline {F.1.5}Configuración \texttt {mt\_cfg}}{206}{subsection.Alph6.1.5}%
+\contentsline {section}{\numberline {F.2}Mapa de Memoria}{206}{section.Alph6.2}%
+\contentsline {section}{\numberline {F.3}Verificación}{207}{section.Alph6.3}%
+\contentsline {section}{Referencias}{208}{section*.147}%
+\contentsline {chapter}{\numberline {G}Detalles del Analizador Multicanal}{209}{appendix.Alph7}%
+\contentsline {section}{\numberline {G.1}Detección de Solape en Hardware}{209}{section.Alph7.1}%
+\contentsline {section}{\numberline {G.2}Modelos de Tiempo Muerto}{210}{section.Alph7.2}%
+\contentsline {section}{\numberline {G.3}Contadores de Ocupación de las Ranuras}{211}{section.Alph7.3}%
+\contentsline {section}{\numberline {G.4}Primera Versión del Analizador Multicanal}{211}{section.Alph7.4}%
+\contentsline {section}{\numberline {G.5}Elección de la Cantidad de Canales}{212}{section.Alph7.5}%
+\contentsline {subsection}{\numberline {G.5.1}Presupuesto de Memoria por Canal}{213}{subsection.Alph7.5.1}%
+\contentsline {section}{\numberline {G.6}Poder Resolutivo de Fisher en la Elección del Bineado}{214}{section.Alph7.6}%
+\contentsline {section}{\numberline {G.7}Mapa de Registros}{215}{section.Alph7.7}%
+\contentsline {section}{Referencias}{218}{section*.151}%
+\contentsline {chapter}{\numberline {H}Detalles del Osciloscopio}{219}{appendix.Alph8}%
+\contentsline {section}{\numberline {H.1}Versión Básica}{219}{section.Alph8.1}%
+\contentsline {subsection}{\numberline {H.1.1}Máquina de Estados de la Captura en Memoria de Bloque}{219}{subsection.Alph8.1.1}%
+\contentsline {section}{\numberline {H.2}Mapa de Registros de la Versión con Anillo de Eventos}{221}{section.Alph8.2}%
+\contentsline {chapter}{\numberline {I}Parámetros y Resultados del Sistema Implementado}{224}{appendix.Alph9}%
+\contentsline {section}{\numberline {I.1}Parámetros del Sistema Implementado}{224}{section.Alph9.1}%
+\contentsline {section}{\numberline {I.2}Figuras de Mérito del Hardware}{225}{section.Alph9.2}%
+\contentsline {section}{\numberline {I.3}Desempeño del Software}{227}{section.Alph9.3}%
+\contentsline {chapter}{\numberline {J}Software}{228}{appendix.Alph10}%
+\contentsline {section}{\numberline {J.1}Capas de Software}{228}{section.Alph10.1}%
+\contentsline {subsection}{\numberline {J.1.1}Elección del Sistema Operativo}{230}{subsection.Alph10.1.1}%
+\contentsline {subsection}{\numberline {J.1.2}Facilidades del Linux}{231}{subsection.Alph10.1.2}%
+\contentsline {subsection}{\numberline {J.1.3}Funcionalidades de Software Presentes}{232}{subsection.Alph10.1.3}%
+\contentsline {subsection}{\numberline {J.1.4}Modos de Fallo en el Hardware Implementado}{233}{subsection.Alph10.1.4}%
+\contentsline {section}{\numberline {J.2}Interfaz de Programación de Aplicaciones}{234}{section.Alph10.2}%
+\contentsline {section}{\numberline {J.3}\emph {Driver} en C: \texttt {libmca}}{235}{section.Alph10.3}%
+\contentsline {subsection}{\numberline {J.3.1}Bloques Implementados y Métodos de \emph {Handlers}}{237}{subsection.Alph10.3.1}%
+\contentsline {subsection}{\numberline {J.3.2}Adquisición de un Evento mediante la Interfaz de Programación}{239}{subsection.Alph10.3.2}%
+\contentsline {subsection}{\numberline {J.3.3}\emph {Binding} y Clases de Sesión Python}{239}{subsection.Alph10.3.3}%
+\contentsline {section}{\numberline {J.4}Guardado de Archivos del Analizador y del Osciloscopio}{241}{section.Alph10.4}%
+\contentsline {subsection}{\numberline {J.4.1}Contenido de los Archivos de Trazas del Osciloscopio}{243}{subsection.Alph10.4.1}%
+\contentsline {subsubsection}{Trazas en Formato \texttt {.npz}}{243}{section*.161}%
+\contentsline {subsubsection}{Metodología de Escritura}{244}{section*.163}%
+\contentsline {subsubsection}{Localización de Guardado}{245}{section*.165}%
+\contentsline {subsubsection}{\emph {Script} de Guardado de Trazas de Datos}{245}{section*.166}%
+\contentsline {subsubsection}{Flujo de Sesión de Adquisición}{247}{section*.169}%
+\contentsline {section}{\numberline {J.5}Protocolo de Red}{249}{section.Alph10.5}%
+\contentsline {subsection}{\numberline {J.5.1}Modo de Exportación de Datos del \emph {Ring}}{249}{subsection.Alph10.5.1}%
+\contentsline {section}{\numberline {J.6}Resultados de \emph {Benchmark}}{251}{section.Alph10.6}%
+\contentsline {subsection}{\numberline {J.6.1}Resultados de \emph {Benchmark} para \texttt {libmca}}{251}{subsection.Alph10.6.1}%
+\contentsline {subsection}{\numberline {J.6.2}Guardado de Archivos en Disco}{251}{subsection.Alph10.6.2}%
+\contentsline {section}{\numberline {J.7}Estructuras Internas de \texttt {libmca}}{252}{section.Alph10.7}%
+\contentsline {section}{\numberline {J.8}Detalle de los Hilos de Captura}{255}{section.Alph10.8}%
+\contentsline {section}{Referencias}{255}{section*.177}%
+\contentsline {chapter}{\numberline {K}Verificación de Normativa Nacional e Internacional}{257}{appendix.Alph11}%
+\contentsline {section}{\numberline {K.1}Normativa de la Autoridad Regulatoria Nuclear}{257}{section.Alph11.1}%
+\contentsline {section}{\numberline {K.2}Normativa del Organismo Internacional de Energía Atómica}{259}{section.Alph11.2}%
+\contentsline {section}{\numberline {K.3}Normas de Medición y de Equipo}{260}{section.Alph11.3}%
+\contentsline {section}{Referencias}{260}{section*.179}%
+\contentsline {chapter}{Agradecimientos}{263}{section*.180}%

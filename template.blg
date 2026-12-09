@@ -1,199 +1,143 @@
 [0] Config.pm:306> INFO - This is Biber 2.18
 [0] Config.pm:309> INFO - Logfile is 'template.blg'
-[41] biber:340> INFO - === Tue Dec  8, 2026, 23:57:20
-[51] Biber.pm:418> INFO - Reading 'template.bcf'
+[40] biber:340> INFO - === Wed Dec  9, 2026, 10:16:32
+[48] Biber.pm:418> INFO - Reading 'template.bcf'
+[89] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
+[90] Biber.pm:978> INFO - Found 0 citekeys in bib section 1
+[90] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
+[90] Biber.pm:978> INFO - Found 0 citekeys in bib section 2
+[90] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
+[90] Biber.pm:978> INFO - Found 0 citekeys in bib section 3
+[90] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
+[90] Biber.pm:978> INFO - Found 0 citekeys in bib section 4
+[90] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
+[90] Biber.pm:978> INFO - Found 0 citekeys in bib section 5
+[90] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
+[90] Biber.pm:978> INFO - Found 2 citekeys in bib section 6
+[90] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
+[90] Biber.pm:978> INFO - Found 13 citekeys in bib section 7
+[90] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
+[91] Biber.pm:978> INFO - Found 25 citekeys in bib section 8
+[91] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
+[91] Biber.pm:978> INFO - Found 13 citekeys in bib section 9
+[91] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
+[91] Biber.pm:978> INFO - Found 6 citekeys in bib section 10
+[91] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
+[92] Biber.pm:978> INFO - Found 6 citekeys in bib section 11
+[92] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
+[92] Biber.pm:978> INFO - Found 7 citekeys in bib section 12
+[92] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
+[92] Biber.pm:978> INFO - Found 5 citekeys in bib section 13
+[92] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
+[92] Biber.pm:978> INFO - Found 0 citekeys in bib section 14
+[92] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
+[92] Biber.pm:978> INFO - Found 0 citekeys in bib section 15
+[92] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
+[92] Biber.pm:978> INFO - Found 3 citekeys in bib section 16
+[92] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
+[92] Biber.pm:978> INFO - Found 1 citekeys in bib section 17
+[92] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
+[93] Biber.pm:978> INFO - Found 18 citekeys in bib section 18
 [93] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
-[93] Biber.pm:978> INFO - Found 0 citekeys in bib section 1
+[93] Biber.pm:978> INFO - Found 12 citekeys in bib section 19
 [93] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
-[93] Biber.pm:978> INFO - Found 0 citekeys in bib section 2
+[93] Biber.pm:978> INFO - Found 0 citekeys in bib section 20
 [93] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
-[93] Biber.pm:978> INFO - Found 0 citekeys in bib section 3
+[93] Biber.pm:978> INFO - Found 8 citekeys in bib section 21
 [93] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
-[93] Biber.pm:978> INFO - Found 0 citekeys in bib section 4
+[93] Biber.pm:978> INFO - Found 1 citekeys in bib section 22
 [93] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
-[93] Biber.pm:978> INFO - Found 0 citekeys in bib section 5
+[93] Biber.pm:978> INFO - Found 0 citekeys in bib section 23
 [93] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
-[93] Biber.pm:978> INFO - Found 2 citekeys in bib section 6
+[93] Biber.pm:978> INFO - Found 0 citekeys in bib section 24
 [93] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
-[93] Biber.pm:978> INFO - Found 13 citekeys in bib section 7
-[93] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
-[94] Biber.pm:978> INFO - Found 25 citekeys in bib section 8
+[94] Biber.pm:978> INFO - Found 7 citekeys in bib section 25
 [94] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
-[94] Biber.pm:978> INFO - Found 13 citekeys in bib section 9
-[95] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
-[95] Biber.pm:978> INFO - Found 6 citekeys in bib section 10
-[95] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
-[95] Biber.pm:978> INFO - Found 6 citekeys in bib section 11
-[95] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
-[95] Biber.pm:978> INFO - Found 7 citekeys in bib section 12
-[95] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
-[95] Biber.pm:978> INFO - Found 5 citekeys in bib section 13
-[95] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
-[95] Biber.pm:978> INFO - Found 0 citekeys in bib section 14
-[95] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
-[95] Biber.pm:978> INFO - Found 0 citekeys in bib section 15
-[95] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
-[95] Biber.pm:978> INFO - Found 3 citekeys in bib section 16
-[95] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
-[95] Biber.pm:978> INFO - Found 1 citekeys in bib section 17
-[95] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
-[96] Biber.pm:978> INFO - Found 18 citekeys in bib section 18
-[96] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
-[96] Biber.pm:978> INFO - Found 12 citekeys in bib section 19
-[96] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
-[96] Biber.pm:978> INFO - Found 0 citekeys in bib section 20
-[96] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
-[96] Biber.pm:978> INFO - Found 8 citekeys in bib section 21
-[96] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
-[96] Biber.pm:978> INFO - Found 1 citekeys in bib section 22
-[96] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
-[96] Biber.pm:978> INFO - Found 0 citekeys in bib section 23
-[96] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
-[96] Biber.pm:978> INFO - Found 7 citekeys in bib section 24
-[96] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
-[97] Biber.pm:978> INFO - Found 16 citekeys in bib section 25
-[97] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
-[97] Biber.pm:978> INFO - Found 0 citekeys in bib section 26
-[97] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
-[177] Biber.pm:4401> INFO - Processing section 6
-[183] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 6
-[186] bibtex.pm:1713> INFO - LaTeX decoding ...
-[226] bibtex.pm:1518> INFO - Found BibTeX data source 'mibib.bib'
-[246] Biber.pm:1669> INFO - Datamodel validation starting
-[247] Biber.pm:1718> INFO - Datamodel validation complete
-[251] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[251] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
-[251] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
-[255] Biber.pm:4401> INFO - Processing section 7
-[256] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 7
-[281] Biber.pm:1669> INFO - Datamodel validation starting
-[282] Biber.pm:1718> INFO - Datamodel validation complete
-[290] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[290] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
-[290] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
-[294] Biber.pm:4401> INFO - Processing section 8
-[294] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 8
-[340] Biber.pm:1669> INFO - Datamodel validation starting
-[341] Biber.pm:1718> INFO - Datamodel validation complete
-[352] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
-[352] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[352] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
-[358] Biber.pm:4401> INFO - Processing section 9
-[359] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 9
-[385] Biber.pm:1669> INFO - Datamodel validation starting
-[386] Biber.pm:1718> INFO - Datamodel validation complete
-[394] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
-[394] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[394] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
-[398] Biber.pm:4401> INFO - Processing section 10
-[398] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 10
-[410] Biber.pm:1669> INFO - Datamodel validation starting
-[410] Biber.pm:1718> INFO - Datamodel validation complete
-[415] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[416] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
-[416] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
-[418] Biber.pm:4401> INFO - Processing section 11
-[418] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 11
-[428] Biber.pm:1669> INFO - Datamodel validation starting
-[429] Biber.pm:1718> INFO - Datamodel validation complete
-[434] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[434] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
-[434] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
-[437] Biber.pm:4401> INFO - Processing section 12
-[437] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 12
-[450] Biber.pm:1669> INFO - Datamodel validation starting
-[450] Biber.pm:1718> INFO - Datamodel validation complete
-[456] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
-[456] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[456] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
-[458] Biber.pm:4401> INFO - Processing section 13
-[458] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 13
-[470] Biber.pm:1669> INFO - Datamodel validation starting
-[471] Biber.pm:1718> INFO - Datamodel validation complete
-[476] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[476] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
-[476] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
-[478] Biber.pm:4401> INFO - Processing section 16
-[478] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 16
-[483] Biber.pm:1669> INFO - Datamodel validation starting
-[483] Biber.pm:1718> INFO - Datamodel validation complete
-[488] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
-[488] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[488] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
-[489] Biber.pm:4401> INFO - Processing section 17
-[489] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 17
-[492] Biber.pm:1669> INFO - Datamodel validation starting
-[492] Biber.pm:1718> INFO - Datamodel validation complete
-[496] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
-[496] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[496] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
-[497] Biber.pm:4401> INFO - Processing section 18
-[498] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 18
-[530] Biber.pm:1669> INFO - Datamodel validation starting
-[531] Biber.pm:1718> INFO - Datamodel validation complete
-[540] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[541] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
-[541] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
-[546] Biber.pm:4401> INFO - Processing section 19
-[546] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 19
-[573] Biber.pm:1669> INFO - Datamodel validation starting
-[573] Biber.pm:1718> INFO - Datamodel validation complete
-[581] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[581] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
-[581] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
-[585] Biber.pm:4401> INFO - Processing section 21
-[585] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 21
-[600] Biber.pm:1669> INFO - Datamodel validation starting
-[601] Biber.pm:1718> INFO - Datamodel validation complete
-[607] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
-[608] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[608] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
-[611] Biber.pm:4401> INFO - Processing section 22
-[611] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 22
-[613] Biber.pm:1669> INFO - Datamodel validation starting
-[614] Biber.pm:1718> INFO - Datamodel validation complete
-[618] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
-[618] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[618] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
-[619] Biber.pm:4401> INFO - Processing section 24
-[619] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 24
-[637] Biber.pm:1669> INFO - Datamodel validation starting
-[637] Biber.pm:1718> INFO - Datamodel validation complete
-[643] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
-[644] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[644] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
-[646] Biber.pm:4401> INFO - Processing section 25
-[647] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 25
-[672] Biber.pm:1669> INFO - Datamodel validation starting
-[673] Biber.pm:1718> INFO - Datamodel validation complete
-[681] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
-[682] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[682] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
-[686] bbl.pm:654> INFO - Writing 'template.bbl' with encoding 'UTF-8'
-[720] bbl.pm:757> INFO - Output to template.bbl
-[720] Biber.pm:130> WARN - Datamodel: Entry 'DeminMCPHA' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined
-[720] Biber.pm:130> WARN - Datamodel: Entry 'AmptekDPPMCA' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined
-[720] Biber.pm:130> WARN - Datamodel: Entry 'RedPitayaDocs' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined
-[720] Biber.pm:130> WARN - Datamodel: Entry 'RedPitayaDocs' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined
-[720] Biber.pm:130> WARN - Datamodel: Entry 'RedPitayaFPGA' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined
-[720] Biber.pm:130> WARN - Datamodel: Entry 'LinuxMMU' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined
-[720] Biber.pm:130> WARN - Datamodel: Entry 'RedPitayaFPGA' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined
-[720] Biber.pm:130> WARN - Datamodel: Entry 'RedPitayaFPGA' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined
-[720] Biber.pm:130> WARN - Datamodel: Entry 'RedPitayaDocs' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined
-[720] Biber.pm:130> WARN - Datamodel: Entry 'RedPitayaFPGA' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined
-[720] Biber.pm:130> WARN - Datamodel: Entry 'DeminMCPHA' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined
-[720] Biber.pm:130> WARN - Datamodel: Entry 'RepoMultitrigger' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined
-[720] Biber.pm:130> WARN - Datamodel: Entry 'RedPitayaFPGA' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined
-[720] Biber.pm:130> WARN - Datamodel: Entry 'RepoReleases' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined
-[720] Biber.pm:130> WARN - Datamodel: Entry 'RedPitayaQuickStart' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined
-[720] Biber.pm:130> WARN - Datamodel: Entry 'DeminMCPHA' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined
-[720] Biber.pm:130> WARN - Datamodel: Entry 'DebianArmHF' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined
-[720] Biber.pm:130> WARN - Datamodel: Entry 'RedPitayaDocs' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined
-[720] Biber.pm:130> WARN - Datamodel: Entry 'RedPitayaFastIn' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined
-[720] Biber.pm:130> WARN - Datamodel: Entry 'RedPitayaSchematics' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined
-[720] Biber.pm:130> WARN - Datamodel: Entry 'RedPitayaFastOut' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined
-[720] Biber.pm:130> WARN - Datamodel: Entry 'RedPitayaCalib' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined
-[720] Biber.pm:130> WARN - Datamodel: Entry 'RepoMultitrigger' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined
-[720] Biber.pm:130> WARN - Datamodel: Entry 'RedPitayaFPGA' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined
-[720] Biber.pm:130> WARN - Datamodel: Entry 'LEGENDHDF5' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined
-[720] Biber.pm:132> INFO - WARNINGS: 25
+[94] Biber.pm:978> INFO - Found 16 citekeys in bib section 26
+[94] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
+[94] Biber.pm:978> INFO - Found 0 citekeys in bib section 27
+[94] Biber.pm:978> INFO - Found 0 citekeys in bib section 0
+[173] Biber.pm:4401> INFO - Processing section 6
+[179] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 6
+[181] bibtex.pm:1713> INFO - LaTeX decoding ...
+[220] bibtex.pm:1518> INFO - Found BibTeX data source 'mibib.bib'
+[245] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[245] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
+[245] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
+[249] Biber.pm:4401> INFO - Processing section 7
+[249] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 7
+[279] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
+[280] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[280] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
+[283] Biber.pm:4401> INFO - Processing section 8
+[284] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 8
+[333] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
+[333] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[333] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
+[339] Biber.pm:4401> INFO - Processing section 9
+[340] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 9
+[371] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
+[371] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[371] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
+[375] Biber.pm:4401> INFO - Processing section 10
+[376] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 10
+[392] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
+[392] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[392] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
+[394] Biber.pm:4401> INFO - Processing section 11
+[394] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 11
+[409] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
+[409] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[409] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
+[411] Biber.pm:4401> INFO - Processing section 12
+[411] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 12
+[427] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
+[427] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[427] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
+[430] Biber.pm:4401> INFO - Processing section 13
+[430] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 13
+[446] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[446] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
+[446] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
+[448] Biber.pm:4401> INFO - Processing section 16
+[449] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 16
+[457] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[457] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
+[457] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
+[459] Biber.pm:4401> INFO - Processing section 17
+[459] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 17
+[465] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[465] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
+[465] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
+[465] Biber.pm:4401> INFO - Processing section 18
+[466] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 18
+[506] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[506] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
+[506] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
+[511] Biber.pm:4401> INFO - Processing section 19
+[511] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 19
+[544] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[544] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
+[544] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
+[547] Biber.pm:4401> INFO - Processing section 21
+[547] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 21
+[567] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[567] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
+[567] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
+[570] Biber.pm:4401> INFO - Processing section 22
+[570] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 22
+[576] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[576] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
+[576] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
+[577] Biber.pm:4401> INFO - Processing section 25
+[577] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 25
+[600] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
+[600] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[600] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
+[603] Biber.pm:4401> INFO - Processing section 26
+[603] Biber.pm:4592> INFO - Looking for bibtex file 'mibib.bib' for section 26
+[634] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[634] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
+[634] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
+[638] bbl.pm:654> INFO - Writing 'template.bbl' with encoding 'UTF-8'
+[673] bbl.pm:757> INFO - Output to template.bbl

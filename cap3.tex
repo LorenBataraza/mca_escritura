@@ -337,25 +337,7 @@ llegue a IN1 en ese lapso se pierde contado como \emph{livetime}. Lo mismo pasa 
 fuentes sobre la misma señal y umbrales distintos: con la de umbral bajo
 desarmada, un pulso que no alcanza el umbral alto se pierde. En esos casos
 $\mathtt{t\_rearm}$ es una cota inferior. También lo es con las fuentes que no
-exponen su estado (nivel, externa), que cuentan como siempre armadas. Los tres
-casos se presentan en la Fig.~\ref{f:mt-relanzamiento-or}.
-
-\begin{figure}[H]
-\centering\includegraphics{cap3_relanzamiento_or}
-\caption[Tiempo de relanzamiento con dos fuentes en la máscara OR]{%
-Tiempo de relanzamiento con dos fuentes, A y B, en la máscara OR. Cada fuente
-re-arma según su propia señal $y_i$ y sus umbrales ($a_i = 1$: armada), y
-\codigo{trig\_arm} es $a_A \vee a_B$, así que \codigo{t\_rearm} (rojo) es el
-tiempo en que las dos están desarmadas a la vez. (a) Las dos ven todos los
-pulsos: el pulso 2 entra por A con B desarmada, el 3 se pierde y queda contado
-en \codigo{t\_rearm}, y el valor es exacto. (b) B mira otro canal: está siempre
-armada, \codigo{trig\_arm} no baja y el pulso 2 se pierde contado como
-\emph{livetime}. (c) B tiene el umbral más alto: con A desarmada, el pulso
-grande (4) entra por B y el chico (2) se pierde contado como \emph{livetime}.
-Es la ecuación del Schmitt aplicada a un trapecio por pulso, sin latencias, sin
-el enganche \codigo{adc\_trg\_dis} y sin el tiempo muerto del
-MCA.\label{f:mt-relanzamiento-or}}
-\end{figure}
+exponen su estado (nivel, externa), que cuentan como siempre armadas.
 
 % Bibliografía de este capítulo. Va al final del archivo, siempre.
 \bibliografiacapitulo

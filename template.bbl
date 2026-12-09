@@ -48,7 +48,6 @@
       \verb{url}
       \verb https://github.com/RedPitaya/RedPitaya-FPGA
       \endverb
-      \warn{\item Datamodel: Entry 'RedPitayaFPGA' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined}
     \endentry
     \entry{RedPitayaDocs}{online}{}
       \name{author}{1}{}{%
@@ -79,7 +78,6 @@
       \verb{url}
       \verb https://redpitaya.readthedocs.io/en/latest/developerGuide/hardware/ORIG_GEN/125-14/top.html
       \endverb
-      \warn{\item Datamodel: Entry 'RedPitayaDocs' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined}
     \endentry
     \entry{UG585}{manual}{}
       \name{author}{1}{}{%
@@ -298,7 +296,6 @@
       \verb{url}
       \verb https://github.com/RedPitaya/RedPitaya-FPGA
       \endverb
-      \warn{\item Datamodel: Entry 'RedPitayaFPGA' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined}
     \endentry
     \entry{Muller1973}{article}{}
       \name{author}{1}{}{%
@@ -386,7 +383,6 @@
       \verb{url}
       \verb https://pavel-demin.github.io/red-pitaya-notes/mcpha/
       \endverb
-      \warn{\item Datamodel: Entry 'DeminMCPHA' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined}
     \endentry
     \entry{Wolff1982}{article}{}
       \name{author}{1}{}{%
@@ -487,7 +483,6 @@
       \verb{url}
       \verb https://github.com/LorenBataraza/RedPitaya-FPGA/tree/multitrigger
       \endverb
-      \warn{\item Datamodel: Entry 'RepoMultitrigger' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined}
     \endentry
     \entry{Brooks1959}{article}{}
       \name{author}{1}{}{%
@@ -674,7 +669,6 @@
       \verb{url}
       \verb https://github.com/RedPitaya/RedPitaya-FPGA
       \endverb
-      \warn{\item Datamodel: Entry 'RedPitayaFPGA' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined}
     \endentry
     \entry{AMBAAXI}{manual}{}
       \name{author}{1}{}{%
@@ -721,7 +715,6 @@
       \verb{url}
       \verb https://github.com/LorenBataraza/RedPitaya-FPGA/releases
       \endverb
-      \warn{\item Datamodel: Entry 'RepoReleases' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined}
     \endentry
     \entry{RedPitayaQuickStart}{online}{}
       \name{author}{1}{}{%
@@ -751,7 +744,6 @@
       \verb{url}
       \verb https://redpitaya.readthedocs.io/en/latest/quickStart/quickStart.html
       \endverb
-      \warn{\item Datamodel: Entry 'RedPitayaQuickStart' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined}
     \endentry
     \entry{DeminMCPHA}{online}{}
       \name{author}{1}{}{%
@@ -783,7 +775,6 @@
       \verb{url}
       \verb https://pavel-demin.github.io/red-pitaya-notes/mcpha/
       \endverb
-      \warn{\item Datamodel: Entry 'DeminMCPHA' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined}
     \endentry
   \enddatalist
 \endrefsection
@@ -1082,7 +1073,6 @@
       \verb{url}
       \verb https://wiki.debian.org/ArmHardFloatPort
       \endverb
-      \warn{\item Datamodel: Entry 'DebianArmHF' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined}
     \endentry
     \entry{LTC2145}{manual}{}
       \name{author}{1}{}{%
@@ -1136,7 +1126,6 @@
       \verb{url}
       \verb https://redpitaya.readthedocs.io/en/latest/developerGuide/hardware/ORIG_GEN/125-14/top.html
       \endverb
-      \warn{\item Datamodel: Entry 'RedPitayaDocs' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined}
     \endentry
     \entry{RedPitayaFastIn}{online}{}
       \name{author}{1}{}{%
@@ -1167,7 +1156,6 @@
       \verb{url}
       \verb https://redpitaya.readthedocs.io/en/latest/developerGuide/hardware/ORIG_GEN/measurements/STEMlab-125-14/fast_analog_inputs.html
       \endverb
-      \warn{\item Datamodel: Entry 'RedPitayaFastIn' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined}
     \endentry
     \entry{RedPitayaSchematics}{online}{}
       \name{author}{1}{}{%
@@ -1197,7 +1185,6 @@
       \verb{url}
       \verb https://downloads.redpitaya.com/doc/Schematics/Schematics_STEM_125-14_v1.1.pdf
       \endverb
-      \warn{\item Datamodel: Entry 'RedPitayaSchematics' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined}
     \endentry
     \entry{AD9767}{manual}{}
       \name{author}{1}{}{%
@@ -1249,7 +1236,6 @@
       \verb{url}
       \verb https://redpitaya.readthedocs.io/en/latest/developerGuide/hardware/ORIG_GEN/measurements/STEMlab-125-14/fast_analog_outputs.html
       \endverb
-      \warn{\item Datamodel: Entry 'RedPitayaFastOut' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined}
     \endentry
     \entry{RedPitayaCalib}{online}{}
       \name{author}{1}{}{%
@@ -1279,7 +1265,6 @@
       \verb{url}
       \verb https://redpitaya.readthedocs.io/en/latest/appsFeatures/command_line_tools/utils/calib_util.html
       \endverb
-      \warn{\item Datamodel: Entry 'RedPitayaCalib' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined}
     \endentry
     \entry{UG471}{manual}{}
       \name{author}{1}{}{%
@@ -1745,7 +1730,6 @@
       \verb{url}
       \verb https://github.com/LorenBataraza/RedPitaya-FPGA/tree/multitrigger
       \endverb
-      \warn{\item Datamodel: Entry 'RepoMultitrigger' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined}
     \endentry
     \entry{Jordanov1994}{article}{}
       \name{author}{2}{}{%
@@ -1918,7 +1902,6 @@
       \verb{url}
       \verb https://github.com/RedPitaya/RedPitaya-FPGA
       \endverb
-      \warn{\item Datamodel: Entry 'RedPitayaFPGA' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined}
     \endentry
     \entry{Bergeron2003}{book}{}
       \name{author}{1}{}{%
@@ -1983,7 +1966,7 @@
   \enddatalist
 \endrefsection
 
-\refsection{24}
+\refsection{25}
   \datalist[entry]{none/global//global/global}
     \entry{Crockett2014}{book}{}
       \name{author}{4}{}{%
@@ -2055,7 +2038,6 @@
       \verb{url}
       \verb https://legend-exp.github.io/legend-data-format-specs/dev/hdf5
       \endverb
-      \warn{\item Datamodel: Entry 'LEGENDHDF5' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined}
     \endentry
     \entry{NumpyNEP1}{online}{}
       \name{author}{1}{}{%
@@ -2247,7 +2229,7 @@
   \enddatalist
 \endrefsection
 
-\refsection{25}
+\refsection{26}
   \datalist[entry]{none/global//global/global}
     \entry{Ley24804}{misc}{}
       \name{author}{1}{}{%
@@ -2700,7 +2682,6 @@
       \verb{url}
       \verb https://pavel-demin.github.io/red-pitaya-notes/mcpha/
       \endverb
-      \warn{\item Datamodel: Entry 'DeminMCPHA' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined}
     \endentry
   \enddatalist
 \endrefsection
@@ -2788,7 +2769,6 @@
       \verb{url}
       \verb https://www.amptek.com/software/dp5-digital-pulse-processor-software/dppmca-display-acquisition-software
       \endverb
-      \warn{\item Datamodel: Entry 'AmptekDPPMCA' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined}
     \endentry
     \entry{Oppenheim2010}{book}{}
       \name{author}{2}{}{%
@@ -2851,7 +2831,6 @@
       \verb{url}
       \verb https://redpitaya.readthedocs.io/en/latest/developerGuide/hardware/ORIG_GEN/125-14/top.html
       \endverb
-      \warn{\item Datamodel: Entry 'RedPitayaDocs' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined}
     \endentry
     \entry{Jordanov1994}{article}{}
       \name{author}{2}{}{%
@@ -3214,7 +3193,6 @@
       \verb{url}
       \verb https://redpitaya.readthedocs.io/en/latest/developerGuide/hardware/ORIG_GEN/125-14/top.html
       \endverb
-      \warn{\item Datamodel: Entry 'RedPitayaDocs' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined}
     \endentry
     \entry{Crockett2014}{book}{}
       \name{author}{4}{}{%
@@ -3630,7 +3608,6 @@
       \verb{url}
       \verb https://github.com/RedPitaya/RedPitaya-FPGA
       \endverb
-      \warn{\item Datamodel: Entry 'RedPitayaFPGA' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined}
     \endentry
     \entry{PG059}{manual}{}
       \name{author}{1}{}{%
@@ -3707,7 +3684,6 @@
       \verb{url}
       \verb https://github.com/torvalds/linux/blob/master/arch/arm/mm/mmu.c
       \endverb
-      \warn{\item Datamodel: Entry 'LinuxMMU' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined}
     \endentry
     \entry{LTC2145}{manual}{}
       \name{author}{1}{}{%
@@ -4017,7 +3993,6 @@
       \verb{url}
       \verb https://github.com/RedPitaya/RedPitaya-FPGA
       \endverb
-      \warn{\item Datamodel: Entry 'RedPitayaFPGA' (mibib.bib): Missing mandatory field - one of 'date, year' must be defined}
     \endentry
     \entry{Cummings2008}{inproceedings}{}
       \name{author}{1}{}{%
