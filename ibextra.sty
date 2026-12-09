@@ -18,6 +18,36 @@
 \usepackage{fontawesome5}    % \faExclamationTriangle
 \usepackage{float}           % [H]: figura fija donde est\'{a} (capturas paso a paso)
 \usepackage{longtable}       % tablas que siguen en la p\'{a}gina siguiente (estructuras de libmca)
+\usepackage{xltabular}      % longtable con columnas X: todas las tablas se parten entre p\'{a}ginas
+% Tablas partibles (el usuario lo pidi\'{o}, 2026-12-08): en vez de table[H], que pasa
+% entera a la p\'{a}gina siguiente y deja un blanco, cada tabla es un xltabular
+% (o longtable si era un tabular) que sigue en la p\'{a}gina siguiente repitiendo el
+% encabezado, con el ep\'{\i}grafe ``(continuaci\'{o}n)''. Esquema:
+%   \begingroup \small
+%   \begin{xltabular}{\textwidth}{|l|X|}
+%   \caption[corto]{Largo.\label{t:x}}\\ \hline \encabezado A & B \\ \hline
+%   \endfirsthead
+%   \caption[]{(continuaci\'{o}n)}\\ \hline \encabezado A & B \\ \hline
+%   \endhead
+%   fila 1 \\* \sincorte\hline  ... pen\'{u}ltima \\* \sincorte\hline  \'{u}ltima \\ \hline
+%   \end{xltabular} \endgroup
+% La primera y la pen\'{u}ltima fila terminan en \\* \sincorte\hline para que ni el
+% encabezado ni la \'{u}ltima fila queden solos en una p\'{a}gina. \sincorte hace falta
+% porque la \hline de longtable deja cortar entre sus dos reglas aunque haya \\*.
+% Mismo espaciado que ten\'{\i}an las tablas [H].
+\AtBeginDocument{%
+  \setlength{\LTpre}{\intextsep}%
+  \setlength{\LTpost}{\sepdebajotabla}%
+  \setlength{\LTcapwidth}{\textwidth}}
+\newif\if@ibsincorte
+\newcommand{\sincorte}{\noalign{\global\@ibsincortetrue}}
+\AtEndPreamble{%
+\patchcmd{\LT@@hline}%
+  {\gdef\LT@sep{\penalty-\@lowpenalty\vskip-\arrayrulewidth}}%
+  {\if@ibsincorte\gdef\LT@sep{\penalty\@M\vskip-\arrayrulewidth}%
+   \else\gdef\LT@sep{\penalty-\@lowpenalty\vskip-\arrayrulewidth}\fi
+   \global\@ibsincortefalse}%
+  {}{\PackageWarningNoLine{ibextra}{No pude parchear \string\LT@@hline}}}
 \usepackage{fancyvrb}        % entorno comando: l\'{\i}neas de terminal en su propio rengl\'{o}n
 \usepackage{fvextra}         % breaklines: cortar l\'{\i}neas largas dentro de comando
 \usepackage{tcolorbox}       % fondo del entorno comando y del entorno destacado

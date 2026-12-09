@@ -31,7 +31,7 @@ eventos que a la SD de la placa.
 \section{Capas de Software}
 \label{S:sw-capas}
 
-El sistema cuenta con múltiples capas de SW; mientras más capas hay,
+El sistema cuenta con múltiples capas de SW: mientras más capas hay,
 generalmente se tiene más acceso a abstracciones que vuelven el desarrollo más
 encarable. La diferencia fundamental está en subdividirlo en dos grandes
 secciones: el \textbf{espacio del \emph{kernel}} del sistema operativo (SO) y el
@@ -43,18 +43,24 @@ ejecución}: dentro de ARMv7-A hay dos, privilegiado (PL1) y no privilegiado
 importantes.
 
 % En la nota la tabla no tiene epígrafe: este es provisorio.
-\begin{table}[H]
-\centering
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{0.2\textwidth}%
+  |>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
 \caption[Espacio del \emph{kernel} y espacio de usuario]{%
 Diferencias entre el espacio del \emph{kernel} y el espacio de
-usuario.\label{t:sw-kernel-usuario}}
-\small
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.2\textwidth}%
-  |>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+usuario.\label{t:sw-kernel-usuario}}\\
+
 \hline \encabezado & \textbf{Espacio del \emph{kernel}} & \textbf{Espacio de usuario}
   \\ \hline
-\textbf{Privilegio de ejecución} & nivel privilegiado & nivel no privilegiado
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline \encabezado & \textbf{Espacio del \emph{kernel}} & \textbf{Espacio de usuario}
   \\ \hline
+\endhead
+\textbf{Privilegio de ejecución} & nivel privilegiado & nivel no privilegiado
+  \\* \sincorte\hline
 \textbf{Memoria} & toda la física, más la propia del \emph{kernel} & sólo su espacio
   virtual, aislado de los demás procesos \\ \hline
 \textbf{Acceso al hardware} & directo & sólo a través del \emph{kernel} (llamadas al
@@ -66,12 +72,12 @@ usuario.\label{t:sw-kernel-usuario}}
 \textbf{Lenguaje} & C (pero sin biblioteca estándar) & cualquiera: C, Python,
   etc. \\ \hline
 \textbf{Ciclo de desarrollo} & compilar contra los encabezados del \emph{kernel}
-  exacto, cargar el módulo, depurar con \codigo{printk} & editar y ejecutar;
-  depuradores y \emph{profilers} estándar \\ \hline
+  exacto, cargar el módulo, depurar con \codigo{printk} & editar y ejecutar, con
+  depuradores y \emph{profilers} estándar \\* \sincorte\hline
 \textbf{Tareas típicas} & \emph{drivers}, planificación, gestión de memoria, pila de
   red & aplicaciones, servicios, análisis de datos \\ \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+\endgroup
 
 El \emph{kernel} incluye el código fuente del mismo, estructuras internas del sistema,
 API de llamadas, árbol de procesos y sistema de archivos. Todas estas son
@@ -108,7 +114,7 @@ de sistemas operativos y su posición en el espectro.
 \centering\includegraphics{cap10_espectro_smp_amp}
 \caption[Ejemplos de SO en el espectro SMP-AMP]{%
 Ejemplos de SO y posición en el espectro SMP-AMP. Standalone representa el
-punto más extremo en \emph{real-time}; RTOS es un SO orientado a aplicaciones
+punto más extremo en \emph{real-time}, mientras que RTOS es un SO orientado a aplicaciones
 \emph{real-time}.\label{f:sw-espectro-smp-amp}}
 \end{figure}
 
@@ -121,28 +127,35 @@ aplicaciones que requieren tiempos de respuesta mínimos, como accionadores
 mecánicos. Las opciones principales de sistemas operativos se presentan en la
 Tabla~\ref{t:sw-alternativas-os}.
 
-\begin{table}[H]
-\centering
-\caption[Comparación de SO posibles en latencia]{%
-Tabla comparativa de SO posibles en latencia.\label{t:sw-alternativas-os}}
+\begingroup
 \small
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.17\textwidth}%
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{0.17\textwidth}%
   |>{\raggedright\arraybackslash}p{0.15\textwidth}%
   |>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X%
   |>{\raggedright\arraybackslash}p{0.14\textwidth}|}
+\caption[Comparación de SO posibles en latencia]{%
+Tabla comparativa de SO posibles en latencia.\label{t:sw-alternativas-os}}\\
+
 \hline \encabezado \textbf{Opción} & \textbf{Configura\-ción típica en Zynq} &
   \textbf{Latencia de peor caso} & \textbf{Qué provee} &
   \textbf{Costo de desarrollo} \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline \encabezado \textbf{Opción} & \textbf{Configura\-ción típica en Zynq} &
+  \textbf{Latencia de peor caso} & \textbf{Qué provee} &
+  \textbf{Costo de desarrollo} \\ \hline
+\endhead
 \textbf{Standalone} (\emph{bare-metal}) & un núcleo, o AMP & determinística: no
-  hay nada entre el programa y el hardware & \emph{drivers} básicos de Xilinx (BSP); no
-  hay red, archivos ni procesos & alto: todo se escribe a mano, en C \\ \hline
+  hay nada entre el programa y el hardware & \emph{drivers} básicos de Xilinx (BSP), y no
+  hay red, archivos ni procesos & alto: todo se escribe a mano, en C \\* \sincorte\hline
 \textbf{FreeRTOS} & AMP & acotada y garantizada por diseño & \emph{scheduler}
-  por prioridades, colas, semáforos; red y sistema de archivos como bibliotecas
-  aparte & medio-alto \\ \hline
+  por prioridades, colas, semáforos, con red y sistema de archivos como bibliotecas
+  aparte & medio-alto \\* \sincorte\hline
 \textbf{Linux de propósito general} & SMP & sin cota & procesos, memoria
   virtual, red, sistema de archivos, Python, ssh & bajo \\ \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+\endgroup
 
 Todos los requerimientos sensibles en latencia se transfirieron a la PL, así que
 la opción de \emph{high-speed performance} es más que ideal como punto de
@@ -156,7 +169,7 @@ usuario.
 \label{S:sw-facilidades-linux}
 
 Los servicios más importantes del mismo se presentan en la
-Fig.~\ref{f:sw-kernel-linux}; estos incluyen el manejo de la memoria virtual, la
+Fig.~\ref{f:sw-kernel-linux}. Estos incluyen el manejo de la memoria virtual, la
 estructura de procesos (flujo de ejecución) y el \emph{scheduler}, y los \emph{drivers}
 de IO de red y de memoria primaria y secundaria.
 
@@ -185,18 +198,24 @@ especializada para embebidos. Todo ese esfuerzo fue infructuoso, pero mostró
 lo importante que es tener estas funcionalidades elementales funcionando de
 forma correcta para comenzar un desarrollo mínimo.
 
-\begin{table}[H]
-\centering
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{0.27\textwidth}%
+  |>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{0.15\textwidth}|}
 \caption[Facilidades del SW que provee la distribución de Red Pitaya]{%
 Tabla de facilidades del SW que provee la distribución de Red Pitaya de
-antemano.\label{t:sw-facilidades}}
-\small
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.27\textwidth}%
-  |>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{0.15\textwidth}|}
+antemano.\label{t:sw-facilidades}}\\
+
 \hline \encabezado \textbf{Facilidad} & \textbf{Beneficio} &
   \textbf{Quién la provee} \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline \encabezado \textbf{Facilidad} & \textbf{Beneficio} &
+  \textbf{Quién la provee} \\ \hline
+\endhead
 \textbf{\ruta{/dev/mem} + \codigo{mmap}} & acceder a la PL sin escribir un \emph{driver}
-  particular & \emph{kernel} (\emph{mainline}) \\ \hline
+  particular & \emph{kernel} (\emph{mainline}) \\* \sincorte\hline
 Ubuntu ARM + Python 3.10 + NumPy & un entorno de trabajo completo en la placa,
   sin compilar nada & distribución \\ \hline
 \codigo{systemd}, ssh, rsync & servicios que arrancan solos y despliegue por
@@ -213,11 +232,11 @@ Las regiones de DDR ya reservadas & \codigo{buffer@1000000} (2~MB, para la
   aplica el \emph{overlay} de \emph{device tree} en un comando & \\ \hline
 \textbf{\codigo{monitor}} (\ruta{/opt/redpitaya/bin/}) & leer/escribir un
   registro de la PL desde la \emph{shell}, y con \codigo{-f} el \textbf{modelo de placa
-  grabado en la EEPROM} & \\ \hline
+  grabado en la EEPROM} & \\* \sincorte\hline
 \textbf{\codigo{scpi-server}} (TCP 5000) & manejar la placa como un instrumento
   de banco desde MATLAB, LabVIEW o Python & \\ \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+\endgroup
 
 A continuación se describen algunos errores encontrados a nivel de HW
 (especialmente en el proyecto de Red Pitaya) y cómo se los evitó.
@@ -230,7 +249,7 @@ Todo el software trabaja dentro del espacio de usuario: no se escribió un
 memoria física, dentro del espacio de direcciones del proceso.
 \begin{enumerate}
   \item \textbf{Lecturas masivas}: no se limita el tipo de operaciones que puede
-    hacer el PS sobre la región de memoria de la PL; en especial, el modelo de
+    hacer el PS sobre la región de memoria de la PL. En especial, el modelo de
     memoria \emph{Device} únicamente habla del reordenamiento y de las propiedades de
     cacheo. No se impide que el compilador emita instrucciones de acceso
     múltiple (\codigo{LDM}/\codigo{STM}) o de NEON. Muchos de los \emph{drivers} de
@@ -243,7 +262,7 @@ memoria física, dentro del espacio de direcciones del proceso.
 
 La existencia de estos modos de fallo según la utilización del usuario es lo que
 impulsa la creación de un \emph{driver} en el espacio del \emph{kernel}. Esto no es más que
-seguir la API del sistema operativo en cuestión; en este trabajo se
+seguir la API del sistema operativo en cuestión. En este trabajo se
 implementó una API propia en el espacio de usuario que evita los modos de falla
 identificados.
 
@@ -317,7 +336,7 @@ contención y el reparto del servicio: este patrón es el \emph{singleton}.
 La ventaja de dividirlo por secciones en estos seis niveles es que pueden
 realizarse \emph{tests} para cada una de las capas individuales (\emph{unit testing}).
 Para el funcionamiento correcto de la API se necesita tener cargado el \emph{bitstream} del
-HW correcto, el diseñado en este trabajo; esto incluye la versión de los módulos
+HW correcto, el diseñado en este trabajo. Esto incluye la versión de los módulos
 individuales y la del \emph{top} de integración.
 
 %==============================================================================
@@ -326,7 +345,7 @@ individuales y la del \emph{top} de integración.
 
 Se llama \codigo{libmca}, pero cuenta con \emph{handlers} para todos los submódulos
 instanciados dentro del módulo de integración. La idea principal consiste en
-asociar cada recurso compartido a una estructura \emph{singleton} dada; por esto
+asociar cada recurso compartido a una estructura \emph{singleton} dada. Por esto
 se plantea:
 \begin{itemize}
   \item Nivel 1, el mapeo: se abre \ruta{/dev/mem} y se mapea la región física
@@ -359,8 +378,8 @@ se plantea:
     \emph{handle} se comprueba el \emph{magic} del bloque.
 \end{itemize}
 
-Los detalles de estas clases se presentan en la Fig.~\ref{f:sw-clases-base};
-esta figura también muestra la existencia de \codigo{mca\_api.h}, que contiene
+Los detalles de estas clases se presentan en la Fig.~\ref{f:sw-clases-base}.
+Esta figura también muestra la existencia de \codigo{mca\_api.h}, que contiene
 la \emph{metadata} de la versión de la API y los códigos de error de las llamadas a las
 funciones. En la parte superior aparece cómo utilizar esta librería: a la
 derecha, la forma estándar de C mediante un \codigo{\#include}, y a la
@@ -392,25 +411,31 @@ Clases fundamentales en la librería \codigo{libmca}. Se presentan las clases
 \codigo{gen\_pulsos}.\label{f:sw-bloques}}
 \end{figure}
 
-\begin{table}[H]
-\centering
-\caption[Estructura de nombres de la API]{%
-Estructura de nombres de la API.\label{t:sw-api-nombres}}
+\begingroup
 \small
-\begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}p{0.3\textwidth}%
+\begin{xltabular}{\textwidth}{|l|>{\raggedright\arraybackslash}p{0.3\textwidth}%
   |>{\raggedright\arraybackslash}X|}
+\caption[Estructura de nombres de la API]{%
+Estructura de nombres de la API.\label{t:sw-api-nombres}}\\
+
 \hline \encabezado \textbf{Capa} & \textbf{Qué dice} & \textbf{Valores}
   \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline \encabezado \textbf{Capa} & \textbf{Qué dice} & \textbf{Valores}
+  \\ \hline
+\endhead
 1 $\cdot$ módulo & bloque que utiliza & \codigo{mca\_} $\cdot$
   \codigo{osciloscope\_} $\cdot$ \codigo{osciloscope\_ring\_} $\cdot$
-  \codigo{multitrigger\_} \\ \hline
+  \codigo{multitrigger\_} \\* \sincorte\hline
 2 $\cdot$ tipo de API & clase de operación & cfg/\emph{status} $\cdot$
   \codigo{read\_} $\cdot$ \codigo{write\_file\_} / \codigo{save\_file\_}
-  \\ \hline
+  \\* \sincorte\hline
 3 $\cdot$ campo & el registro o la operación concreta & \codigo{thr},
   \codigo{gate\_long}, \codigo{histogram}, \ldots \\ \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+\endgroup
 
 Muchos de estos elementos tienen estructuras internas, por ejemplo
 \codigo{osciloscope\_lote\_t}, que no se detallan en profundidad en este
@@ -424,7 +449,7 @@ Hay un ciclo de software que \textbf{abstrae} la implementación específica
 del flujo de adquisición. En el módulo osciloscopio, por ejemplo, el flujo es el
 mismo con las dos interfaces de comunicación, la BRAM y el \emph{ring} en DDR, aunque
 cada una tiene su propio mecanismo de transferencia. La API se encarga de los
-pasos que dependen de la implementación; estos se describen en la
+pasos que dependen de la implementación. Estos se describen en la
 Sec.~\ref{S:osc-flujo-basico} (BRAM), la Sec.~\ref{S:osc-uso-anillo} (\emph{ring}) y
 la
 Sec.~\ref{S:implmca-flujo} para cada módulo.
@@ -444,7 +469,7 @@ Lazos de adquisición por software. (a) El osciloscopio por la BRAM: Python llam
 a \codigo{arm()} una vez, a \codigo{read\_batch()} una vez por \emph{batch} y a
 \codigo{close()} al final. Adentro de \codigo{read\_batch}, \codigo{libmca} lee
 un evento por vuelta, en C y sin el GIL, y re-arma el osciloscopio después de
-cada uno. (b) El osciloscopio por el \emph{ring}: el mismo lazo de Python; adentro, un
+cada uno. (b) El osciloscopio por el \emph{ring}: el mismo lazo de Python, y adentro, un
 bloque de \emph{slots} por vuelta, y nadie re-arma desde el PS.\label{f:sw-lazos}}
 \end{figure}
 
@@ -452,7 +477,7 @@ bloque de \emph{slots} por vuelta, y nadie re-arma desde el PS.\label{f:sw-lazos
 \label{S:sw-binding}
 
 Esta es una capa que expone cada función de C como una función de Python, con el
-mismo nombre y los mismos argumentos; funciona a partir de linkear el binario
+mismo nombre y los mismos argumentos. Funciona a partir de linkear el binario
 compilado \ruta{libmca.so}. Sólo traduce los tipos (enteros, structs, arreglos
 de NumPy) y convierte los códigos de error de C (\codigo{MCA\_E*}) en las
 excepciones habituales de Python (\codigo{ValueError}, \codigo{TimeoutError},
@@ -467,7 +492,7 @@ evento} y \textbf{cómo se coordina la corrida}:
     implementaciones:
   \begin{itemize}
     \item \codigo{BramSource} lee la ventana de cada evento de la BRAM del
-      osciloscopio;
+      osciloscopio.
     \item \codigo{RingSource} lee los eventos que el event\_ring dejó en la DDR.
   \end{itemize}
     En las dos, el lazo que espera el disparo y lee los datos está en C, y cada
@@ -475,16 +500,16 @@ evento} y \textbf{cómo se coordina la corrida}:
   \item \textbf{\codigo{Annotator}, los anotadores.} Agregan a cada evento
     columnas que no vienen de la fuente:
   \begin{itemize}
-    \item Valores constantes de la corrida (\codigo{ConstantAnnotator});
+    \item Valores constantes de la corrida (\codigo{ConstantAnnotator}).
     \item Mediciones lentas, como una temperatura o una posición, que un hilo
       propio lee y deja en una caché (\codigo{CachedAnnotator}).
   \end{itemize}
   \item \textbf{\codigo{AcquisitionSession}, la sesión.} Coordina una corrida
     completa:
   \begin{itemize}
-    \item Arma el esquema del evento a partir de la fuente y los anotadores;
+    \item Arma el esquema del evento a partir de la fuente y los anotadores.
     \item Reserva un \emph{pool} de lotes (\codigo{EventBatch}) según un presupuesto de
-      RAM, preasignados por el SO;
+      RAM, preasignados por el SO.
     \item Lanza dos hilos: el lector (\codigo{ReaderThread}), que llena lotes
       desde la fuente, y el escritor (\codigo{ChunkWriter}), que guarda en disco
       cada lote lleno.
@@ -555,33 +580,39 @@ pueden ser leídos en forma independiente. Por esto hay un mca-writer y un
 \codigo{AcquisitionSession}. En la Tabla~\ref{t:sw-archivos} se presentan los
 diferentes archivos de salida.
 
-\begin{table}[H]
-\centering
-\caption[Estructura de los archivos guardados]{%
-Estructura de archivos guardados.\label{t:sw-archivos}}
+\begingroup
 \small
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.2\textwidth}%
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{0.2\textwidth}%
   |>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{0.32\textwidth}|}
+\caption[Estructura de los archivos guardados]{%
+Estructura de archivos guardados.\label{t:sw-archivos}}\\
+
 \hline \encabezado \textbf{Formato} & \textbf{Estructura} & \textbf{Escritor}
   \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline \encabezado \textbf{Formato} & \textbf{Estructura} & \textbf{Escritor}
+  \\ \hline
+\endhead
 \codigo{chunk\_\%06d.npz} & \codigo{wave} int16 \codigo{(eventos, canal,
   muestra)} + una columna por campo escalar + \codigo{meta} como \emph{array} 0-d &
-  \codigo{ChunkWriter} \\ \hline
+  \codigo{ChunkWriter} \\* \sincorte\hline
 \codigo{evt\_\%06d.lh5} & lo mismo en LH5: una tabla \codigo{raw} con las columnas
   y una \codigo{waveform\_inN} por canal, y \codigo{meta} como texto JSON &
   \codigo{ChunkWriter} \\ \hline
 \ruta{run_summary.json} & los totales de la corrida &
   \codigo{AcquisitionSession} \\ \hline
-\ruta{.csv} & el espectro con la \emph{metadata} en cabecera \codigo{\#}; \textbf{el
+\ruta{.csv} & el espectro con la \emph{metadata} en cabecera \codigo{\#}. \textbf{El
   formato por defecto}, se abre en Excel u Origin &
-  \codigo{mca\_write\_file\_histogram} \\ \hline
+  \codigo{mca\_write\_file\_histogram} \\* \sincorte\hline
 \ruta{.npz} / \ruta{.json} & el espectro estructurado &
   \codigo{mca\_save\_file\_*} \\ \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+\endgroup
 
 Para aprovechar el formato binario del \ruta{.npz} se necesita un programa de
-lectura; este está incluido en la API, con la estructura de datos deseada.
+lectura. Este está incluido en la API, con la estructura de datos deseada.
 
 \subsection{Contenido de los Archivos de Trazas del Osciloscopio}
 \label{S:sw-contenido-trazas}
@@ -589,11 +620,11 @@ lectura; este está incluido en la API, con la estructura de datos deseada.
 Una corrida del osciloscopio es una tabla de eventos, con la misma configuración
 de principio a fin. Cada evento tiene:
 \begin{itemize}
-  \item \textbf{La ventana del evento}: las muestras alrededor del disparo;
+  \item \textbf{La ventana del evento}: las muestras alrededor del disparo.
   \item \textbf{Sus datos escalares}, que cambian en cada evento y declara la
     fuente: cuándo llegó (\codigo{t\_ns}), dónde estaba el puntero de escritura
     (\codigo{wp}), qué fuente disparó (\codigo{snap}) y cuántos eventos se
-    descartaron antes (\codigo{gap});
+    descartaron antes (\codigo{gap}).
   \item \textbf{Las columnas de los anotadores}: el tiempo muerto
     (\codigo{dead\_ns}), valores fijos de la corrida, o mediciones lentas, como
     una temperatura, con su antigüedad (\codigo{\textless p\textgreater\_age\_ns}).
@@ -611,13 +642,13 @@ lo pide.
 
 Se estructura cada \emph{batch} con tres índices, \codigo{(evento, canal, muestra)},
 más una columna 1D por cada metadato. El primer eje, \codigo{capacity}, es la
-cantidad de eventos que entran en un \emph{batch}; \codigo{n\_ch} es la cantidad de
+cantidad de eventos que entran en un \emph{batch}. \codigo{n\_ch} es la cantidad de
 canales que se adquieren en paralelo, y \codigo{samples}, la muestra dentro de
 la ventana. Las muestras se guardan como \codigo{int16}: son cuentas de un ADC
 de 14 bits, y en \codigo{float32} ocuparían el doble. Las columnas no son fijas:
 la fuente y cada \emph{annotator} declaran las suyas, y el \emph{batch} se arma al arrancar la
 corrida. Este esquema se presenta en la Fig.~\ref{f:sw-esquema-evento}. El
-\codigo{gap} es un \codigo{uint8} y satura en 255; por eso la cuenta exacta de
+\codigo{gap} es un \codigo{uint8} y satura en 255. Por eso la cuenta exacta de
 descartes va en la \emph{metadata} de cada archivo. Los descartes del final de la
 corrida no tienen un evento siguiente donde anotarse, así que van en
 \ruta{run_summary.json}.
@@ -643,7 +674,7 @@ atómico~\cite{Kerrisk2010} porque los dos nombres están en el mismo sistema de
 archivos: otro programa ve el archivo completo o no lo ve. Por eso se puede
 copiar o analizar una corrida mientras anda, y \codigo{archivos\_de\_corrida}
 nunca devuelve un \ruta{.tmp}. Mientras tanto, \codigo{write()} vuelve cuando los
-datos están en el \emph{page cache} del \emph{kernel}, es decir en RAM; el \emph{kernel} los pasa a la
+datos están en el \emph{page cache} del \emph{kernel}, es decir en RAM, y el \emph{kernel} los pasa a la
 tarjeta después. El escritor no fuerza ese paso con \codigo{fsync}. La garantía
 es entonces que ningún archivo visible está incompleto, no que sobreviva a un
 corte de luz~\cite{Pillai2014}. Cada 8 archivos, el escritor revisa el lugar
@@ -702,28 +733,33 @@ Tabla~\ref{t:sw-hilos} se presentan los hilos y sus tareas principales.
 Las tres sesiones locales del programa.\label{f:sw-hilos}}
 \end{figure}
 
-\begin{table}[H]
-\centering
-\caption[Hilos de captura y sus tareas]{%
-Hilos de captura presentes en este proyecto y sus tareas
-asociadas.\label{t:sw-hilos}}
+\begingroup
 \small
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.19\textwidth}%
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{0.19\textwidth}%
   |>{\raggedright\arraybackslash}p{0.22\textwidth}%
   |>{\raggedright\arraybackslash}X|}
+\caption[Hilos de captura y sus tareas]{%
+Hilos de captura presentes en este proyecto y sus tareas
+asociadas.\label{t:sw-hilos}}\\
+
 \hline \encabezado \textbf{Hilo} & \textbf{Clase} & \textbf{Tareas} \\ \hline
-principal & \codigo{AcquisitionSession} & arranca y detiene la adquisición;
-  sólo espera (\codigo{wait}) y lee los contadores \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline \encabezado \textbf{Hilo} & \textbf{Clase} & \textbf{Tareas} \\ \hline
+\endhead
+principal & \codigo{AcquisitionSession} & arranca y detiene la adquisición, y
+  sólo espera (\codigo{wait}) y lee los contadores \\* \sincorte\hline
 \codigo{osc-reader} & \codigo{ReaderThread} & toma un \emph{batch} de
   \codigo{free\_q}, lo llena con \codigo{read\_batch}, les pide sus columnas a
   los anotadores y lo pasa a \codigo{full\_q} \\ \hline
 \codigo{osc-writer} & \codigo{ChunkWriter} & toma un \emph{batch} de
   \codigo{full\_q}, lo guarda en un archivo y lo devuelve a \codigo{free\_q}
-  \\ \hline
+  \\* \sincorte\hline
 uno por anotador lento & \codigo{CachedAnnotator} & lee su sensor cada
   \codigo{interval\_s} y deja el valor en una caché \\ \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+\endgroup
 
 El \codigo{osc-reader} no sabe de dónde vienen los eventos: lee de la fuente que
 le den, \codigo{BramSource} o \codigo{RingSource}, y llena \emph{batches} de la clase
@@ -736,9 +772,9 @@ Los \emph{batches} son siempre los mismos objetos y circulan entre los dos hilos
 presupuesto de RAM (\codigo{ram\_budget\_mb}, 64~MB por defecto), y después dan
 la vuelta:
 \begin{enumerate}
-  \item \codigo{free\_q} le entrega uno al lector, que lo llena;
-  \item El lector lo pone en \codigo{full\_q};
-  \item El escritor lo toma y lo guarda;
+  \item \codigo{free\_q} le entrega uno al lector, que lo llena.
+  \item El lector lo pone en \codigo{full\_q}.
+  \item El escritor lo toma y lo guarda.
   \item El escritor lo devuelve a \codigo{free\_q}.
 \end{enumerate}
 Es el esquema de productor y consumidor con un \emph{buffer}
@@ -871,33 +907,38 @@ Los datos y el control viajan por dos conexiones TCP distintas. El control usa
 el \emph{socket} del servidor (TCP :1001) y el protocolo JSON de la
 Sec.~\ref{S:sw-protocolo-red}. Los datos van por un segundo puerto, que la
 placa abre en uno libre al arrancar el \emph{ring} y devuelve en la respuesta de
-\codigo{ring.iniciar}; la PC se conecta a ese puerto de datos y recibe
+\codigo{ring.iniciar}. La PC se conecta a ese puerto de datos y recibe
 un \emph{stream} de bloques con un formato propio. Cada bloque tiene una cabecera de
 40~B (Tabla~\ref{t:sw-rblk}) y, detrás, \codigo{n} \emph{slots} tal como están en la
 DDR: la cabecera del \emph{slot} (32~B) y las muestras int16 de los dos canales,
 intercaladas y sin calibrar.
 
-\begin{table}[H]
-\centering
-\caption[Cabecera de un bloque del \emph{stream} de datos]{%
-Cabecera de un bloque del \emph{stream} de datos, en
-\emph{little-endian}.\label{t:sw-rblk}}
+\begingroup
 \small
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.3\textwidth}%
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{0.3\textwidth}%
   |>{\raggedright\arraybackslash}p{0.2\textwidth}%
   |>{\raggedright\arraybackslash}X|}
+\caption[Cabecera de un bloque del \emph{stream} de datos]{%
+Cabecera de un bloque del \emph{stream} de datos, en
+\emph{little-endian}.\label{t:sw-rblk}}\\
+
 \hline \encabezado \textbf{Campo} & \textbf{Tipo} & \textbf{Contenido} \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline \encabezado \textbf{Campo} & \textbf{Tipo} & \textbf{Contenido} \\ \hline
+\endhead
 \codigo{magic}, \codigo{version}, \codigo{flags} & u32, u16, u16 &
-  \codigo{\textquotedbl RBLK\textquotedbl}, la versión 1 y el bit FIN \\ \hline
+  \codigo{\textquotedbl RBLK\textquotedbl}, la versión 1 y el bit FIN \\* \sincorte\hline
 \codigo{seq0}, \codigo{n} & u32, u32 & el \codigo{seq} del primer \emph{slot} y la
   cantidad de \emph{slots} \\ \hline
 \codigo{carga}, \codigo{bytes} & u32, u32 & los bytes por \emph{slot} y los que siguen
   a la cabecera \\ \hline
 \codigo{descartados} & u64 & los eventos descartados antes del primer \emph{slot} del
-  bloque \\ \hline
+  bloque \\* \sincorte\hline
 \codigo{t\_ns} & i64 & el reloj de la placa al leer el bloque \\ \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+\endgroup
 
 %==============================================================================
 \section{Resultados de \emph{Benchmark}}
@@ -913,30 +954,36 @@ Se midió la misma operación por tres caminos, con el resultado de la
 Tabla~\ref{t:sw-bench-libmca}:
 \begin{itemize}
   \item \textbf{Python sin \emph{binding}}: la referencia, que lee los registros con
-    \codigo{struct.unpack\_from} sobre el mmap, sin pasar por C;
+    \codigo{struct.unpack\_from} sobre el mmap, sin pasar por C.
   \item \textbf{Python con \emph{binding}}: Python $\rightarrow$ \codigo{ctypes}
-    $\rightarrow$ \codigo{libmca};
+    $\rightarrow$ \codigo{libmca}.
   \item \textbf{C puro}: la misma función de \codigo{libmca}, llamada desde un
     programa en C sin intérprete.
 \end{itemize}
 
-\begin{table}[H]
-\centering
+\begingroup
+\begin{longtable}{|l|r|r|r|}
 \caption[Costo de llamada de las operaciones de \codigo{libmca}]{%
-Tabla comparativa de costo de llamada de operaciones.\label{t:sw-bench-libmca}}
-\begin{tabular}{|l|r|r|r|}
+Tabla comparativa de costo de llamada de operaciones.\label{t:sw-bench-libmca}}\\
+
 \hline \encabezado \textbf{Operación} (\unit{\micro\second}) & \textbf{Python}
   & \textbf{\emph{binding}} & \textbf{C} \\ \hline
-leer un registro (\codigo{r32}) & 10,5 & 56,8 & 1,5 \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline \encabezado \textbf{Operación} (\unit{\micro\second}) & \textbf{Python}
+  & \textbf{\emph{binding}} & \textbf{C} \\ \hline
+\endhead
+leer un registro (\codigo{r32}) & 10,5 & 56,8 & 1,5 \\* \sincorte\hline
 leer el umbral & 15,4 & 63,7 & 1,4 \\ \hline
 escribir el umbral & 27,7 & 52,1 & 1,6 \\ \hline
 identificar el bloque & 74,6 & 77,4 & 3,2 \\ \hline
 leer los contadores & 269 & 215 & 10,7 \\ \hline
 leer la configuración & 334 & 193 & 10,6 \\ \hline
-configurar & 252 & 280 & 9,4 \\ \hline
+configurar & 252 & 280 & 9,4 \\* \sincorte\hline
 leer el espectro (8192 canales) & 34\,264 & 1\,880 & 1\,700 \\ \hline
-\end{tabular}
-\end{table}
+\end{longtable}
+\endgroup
 
 Con un solo registro, el \emph{binding} (\qty{56.8}{\micro\second}) es más lento que
 Python sin \emph{binding} (\qty{10.5}{\micro\second}): casi todo es el costo fijo de
@@ -965,7 +1012,7 @@ minutos: a 15~MB/s, los 1,4~GB libres duran un minuto y medio.
 \centering\includegraphics{cap10_bench_sd_red}
 \caption[\emph{Benchmark} de escritura de archivos en la SD y por red]{%
 \emph{Benchmark} de escritura de archivos. (a) En eventos por segundo, en escala
-logarítmica; la raya es el techo de TCP sólo para ese tamaño de evento. (b) En
+logarítmica. La raya es el techo de TCP sólo para ese tamaño de evento. (b) En
 MB/s.\label{f:sw-bench-red}}
 \end{figure}
 
@@ -997,7 +1044,7 @@ bus & \codigo{devmem\_bus} & \emph{backend} de \codigo{/dev/mem} o de un fiche
 bus & \codigo{cb\_bus} & \emph{backend} por \emph{callbacks} \\ \hline
 bus & \codigo{mca\_bus\_ops} & las funciones que da quien abre por \emph{callbacks} \\ \hline
 DDR & \codigo{mca\_mem} & la región de DDR del \emph{ring} \\ \hline
-MCA & \codigo{mca\_h} & \emph{handle}; guarda la geometría leída al abrir \\ \hline
+MCA & \codigo{mca\_h} & \emph{handle}, que guarda la geometría leída al abrir \\ \hline
 MCA & \codigo{mca\_info\_t} & qué trae el \emph{bitstream} \\ \hline
 MCA & \codigo{mca\_config\_t} & toda la configuración \\ \hline
 MCA & \codigo{mca\_forma\_t} & una forma del banco de trapecios \\ \hline
@@ -1015,7 +1062,7 @@ multitrigger & \codigo{multitrigger\_shield\_t} & el \codigo{trigger\_shield} \
 multitrigger & \codigo{multitrigger\_slope\_t} & el disparo por pendiente \\ \hline
 multitrigger & \codigo{multitrigger\_pz\_t} & el disparo con polo-cero \\ \hline
 multitrigger & \codigo{multitrigger\_status\_t} & el estado en vivo \\ \hline
-osciloscopio & \codigo{osciloscope\_h} & \emph{handle}; guarda la geometría \\ \hline
+osciloscopio & \codigo{osciloscope\_h} & \emph{handle}, que guarda la geometría \\ \hline
 osciloscopio & \codigo{osciloscope\_geometria\_t} & \codigo{RSZ}, \codigo{N\_CH}, \codigo{DW} y las aperturas \\ \hline
 osciloscopio & \codigo{osciloscope\_calib\_t} & la calibración en la PL \\ \hline
 osciloscopio & \codigo{osciloscope\_status\_t} & las FSM y los punteros \\ \hline
@@ -1024,8 +1071,8 @@ osciloscopio & \codigo{osc\_cal\_t} & esa calibración, lista para aplicar \\ \h
 lazo de la BRAM & \codigo{osciloscope\_lote\_cfg\_t} & la configuración de la corrida \\ \hline
 lazo de la BRAM & \codigo{osciloscope\_lote\_estado\_t} & lo que sigue entre llamadas \\ \hline
 lazo de la BRAM & \codigo{osciloscope\_lote\_t} & las columnas del lote donde escribe C \\ \hline
-lazo de la BRAM & \codigo{osciloscope\_lote\_resultado\_t} & guardados y descartados; también la usa el \emph{ring} \\ \hline
-event\_ring & \codigo{osciloscope\_ring\_h} & \emph{handle}; guarda la DDR y un \emph{slot} \\ \hline
+lazo de la BRAM & \codigo{osciloscope\_lote\_resultado\_t} & guardados y descartados. También la usa el \emph{ring} \\ \hline
+event\_ring & \codigo{osciloscope\_ring\_h} & \emph{handle}, que guarda la DDR y un \emph{slot} \\ \hline
 event\_ring & \codigo{osciloscope\_ring\_cfg\_t} & la configuración de la corrida \\ \hline
 event\_ring & \codigo{osciloscope\_ring\_geometria\_t} & el \emph{slot} y el anillo, sin tocar el hardware \\ \hline
 event\_ring & \codigo{osciloscope\_ring\_estado\_t} & lo que sigue entre llamadas \\ \hline
@@ -1034,7 +1081,7 @@ event\_ring & \codigo{osciloscope\_ring\_contadores\_t} & los contadores del har
 event\_ring & \codigo{osciloscope\_ring\_medida\_t} & lo que acumula \codigo{medir} \\ \hline
 generadores & \codigo{gen\_disparos\_cfg\_t} & los registros del motor de disparos \\ \hline
 generadores & \codigo{gen\_estado\_t} & la cuenta y el estado de un generador \\ \hline
-generadores & \codigo{gen\_pulsos\_h} & \emph{handle}; guarda el bus de HK \\ \hline
+generadores & \codigo{gen\_pulsos\_h} & \emph{handle}, que guarda el bus de HK \\ \hline
 generadores & \codigo{gen\_pulsos\_cfg\_t} & toda la configuración de pulsos \\ \hline
 \end{longtable}
 
@@ -1052,10 +1099,10 @@ de cada archivo.
 Una corrida con \codigo{BramSource}, de \codigo{start()} a \codigo{stop()}, sin
 escala. El color sobre cada hilo dice qué corre y si tiene el GIL. El lector
 pasa casi todo el tiempo en C (rojo, sin el GIL) y vuelve a Python (azul) una
-vez por lote; el escritor pasa su tramo largo en el \codigo{write()} (gris,
+vez por lote. El escritor pasa su tramo largo en el \codigo{write()} (gris,
 también sin el GIL). Por eso no se frenan: el escritor guarda $B_k$ mientras el
 lector ya llena $B_{k+1}$. Con \codigo{RingSource} el tramo de C es
-\codigo{osciloscope\_ring\_\allowbreak leer\_lote} y los mensajes a la PL son los del \emph{ring};
+\codigo{osciloscope\_ring\_\allowbreak leer\_lote} y los mensajes a la PL son los del \emph{ring}, y
 el resto no cambia.\label{f:ap-sw-hilos-captura}}
 \end{figure}
 

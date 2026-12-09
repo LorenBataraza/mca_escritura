@@ -17,7 +17,7 @@ interna y posterior canalización a un lazo analógico del módulo MCA.
 \section{Etapas de Experimentos y Validación}
 \label{S:res-etapas-validacion}
 
-Las etapas buscan aislar las dependencias en la cadena de adquisición; en particular, se identifican las siguientes:
+Las etapas buscan aislar las dependencias en la cadena de adquisición. En particular, se identifican las siguientes:
 \begin{itemize}
   \item \textbf{Simulación} (Monte-Carlo):
   \begin{itemize}
@@ -28,13 +28,14 @@ Las etapas buscan aislar las dependencias en la cadena de adquisición; en parti
     HW.
   \begin{itemize}
     \item Los estímulos se realizan mediante asignaciones directas a las
-      señales de entrada de un módulo; estas operaciones no son sintetizables.
+      señales de entrada de un módulo. Estas operaciones no son sintetizables.
     \item Estos resultados se presentan en las secciones de verificación de los
       módulos individuales, por ejemplo la Sec.~\ref{S:ap-mt-verificacion}.
   \end{itemize}
   \item \textbf{Generación interna}:
   \begin{itemize}
-    \item El sistema ya está completamente en HW.
+    \item El sistema ya está sintetizado sobre una plataforma de HW concreta, en
+      este caso una Z10.
     \item Se mide en HW una salida generada por el mismo HW. Un ejemplo de la
       misma se encuentra en la
       Fig.~\ref{f:top-datapath}.
@@ -43,13 +44,13 @@ Las etapas buscan aislar las dependencias en la cadena de adquisición; en parti
   \end{itemize}
   \item \textbf{Generación externa controlada}:
   \begin{itemize}
-    \item Los comandos de generación se transmiten a un elemento externo, como
+    \item Los comandos de generación \textbf{se transmiten a un elemento externo}, como
       un generador de pulsos, y la salida de este se conecta al HW por
       una interfaz rápida. Esto se presenta en la
       Fig.~\ref{f:res-setup-externo}.
   \end{itemize}
   \item \textbf{Medición con \emph{setup} experimental}: se utiliza un detector
-    con física real.
+    con física real (la cadena de medición de la Fig.~\ref{f:mca-cadena-pitaya}).
 \end{itemize}
 
 %==============================================================================
@@ -61,15 +62,18 @@ dos entradas analógicas de alta velocidad a los dos canales de salida del
 generador de ondas Rigol DG-4162. Ambas conexiones utilizaban un coaxial
 KingSignal RG-58 con conectores macho SMA en las terminales de la Red Pitaya y
 conector BNC en la terminal del Rigol. El Rigol se controló por su puerto
-trasero del tipo USB-Host, manejado por la Red Pitaya; la comunicación se realizó
+trasero del tipo USB-Host, manejado por la Red Pitaya. La comunicación se realizó
 mediante el protocolo especializado Rigol USB TMC \emph{Driver}. En la
-Fig.~\ref{f:res-setup-externo} se presenta de forma esquemática el \emph{setup};
-mediante \codigo{ssh} se tenía control de los \emph{scripts} de testeo.
+Fig.~\ref{f:res-setup-externo} se presenta de forma esquemática el \emph{setup}.
+Mediante \codigo{ssh} se tenía control de los \emph{scripts} de testeo.
 
 \begin{figure}[H]
 \centering\includegraphics{cap9_setup_externo}
 \caption[Esquema de verificación inicial]{%
-Esquema de verificación inicial.\label{f:res-setup-externo}}
+Esquema de verificación inicial: las dos entradas rápidas de la Red Pitaya
+conectadas a las dos salidas del generador Rigol DG-4162 por coaxiales RG-58
+(SMA--BNC), y el generador controlado desde la Red Pitaya por USB
+TMC.\label{f:res-setup-externo}}
 \end{figure}
 
 Aun así, este sistema cuenta con las siguientes limitaciones:
@@ -116,7 +120,7 @@ OUT1 $\rightarrow$ IN1 adaptado.
 \caption[El canal analógico medido con la BRAM]{%
 El canal analógico medido con la BRAM: el mismo estímulo capturado con el lazo
 digital (el generador) y sin él. (a) Respuesta a un escalón de 1727~ADU,
-normalizada; (b) transferencia $|H(f)|$ por espectros cruzados
+normalizada, y (b) transferencia $|H(f)|$ por espectros cruzados
 (Welch).\label{f:res-canal}}
 \end{figure}
 
@@ -132,27 +136,32 @@ posiciones en el histograma (centroides y corrimientos) van en
 \label{S:res-gen-interna}
 
 Una vez comprobado el funcionamiento correcto de la fuente de pulsos, se
-realizaron diversas pruebas; en la Tabla~\ref{t:res-setup} se presenta la
+realizaron diversas pruebas. En la Tabla~\ref{t:res-setup} se presenta la
 configuración del MCA en las mediciones. Se denominan \textbf{pulsos buenos} los
 estimados dentro de un rango de \qty{2}{\percent} de error.
 
 % La tabla no tiene epígrafe en la nota y la frase que la presenta quedó
 % cortada ("en la Tabla{prueba_setup_original} las mediciones ."): el epígrafe
 % y el "se presenta la configuración del MCA" son provisorios.
-\begin{table}[H]
-\centering
+\begingroup
+\begin{xltabular}{\textwidth}{|l|>{\raggedright\arraybackslash}X|}
 \caption[Configuración del MCA en las mediciones]{%
 Configuración del MCA en las mediciones de generación
-interna.\label{t:res-setup}}
-\begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}X|}
+interna.\label{t:res-setup}}\\
+
 \hline \encabezado \textbf{Parámetro} & \textbf{Valor} \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline \encabezado \textbf{Parámetro} & \textbf{Valor} \\ \hline
+\endhead
 Espectro 1D & 8192 canales (\codigo{H\_AW} = 13), contadores de 32 bits que
-  saturan \\ \hline
+  saturan \\* \sincorte\hline
 Mapa 2D & $128 \times 64$ canales (amplitud $\times$ forma) \\ \hline
-Ranuras de medición & 3 (\codigo{N\_ACC}) \\ \hline
+Ranuras de medición & 3 (\codigo{N\_ACC}) \\* \sincorte\hline
 Formas del banco de trapecios & 3 (\codigo{N\_FORMAS}) \\ \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+\endgroup
 
 \subsection{Comparación de la Tasa de Medición Obtenida vs.\ la Excitada}
 \label{S:res-tasa}
@@ -169,7 +178,7 @@ Tasa de eventos del MCA con \codigo{gen\_pulsos} (Poisson, líneas de 500 y
 1300~ADU, disparo por el ASG, trapecio). (a) Eventos aceptados por segundo y
 (b) eventos en su línea (a $\pm\qty{2}{\percent}$ del centroide de su línea de
 referencia) por segundo, contra la tasa de entrada, con 1, 2 y 3 ranuras. Línea
-llena: lazo digital; a trazos: canal analógico OUT1 $\rightarrow$ IN1 con
+llena: lazo digital. A trazos: canal analógico OUT1 $\rightarrow$ IN1 con
 \qty{50}{\ohm}.\label{f:res-tasa}}
 \end{figure}
 
@@ -185,18 +194,18 @@ la Fig.~\ref{f:res-tasa-fuentes}.
 Tasa de eventos con cada fuente de disparo (Poisson, líneas de 500 y 1300~ADU,
 disparo por el ASG, trapecio). (a) Eventos aceptados y (b) eventos en su línea
 (a $\pm\qty{2}{\percent}$ del centroide de su línea de referencia) por segundo,
-contra la tasa de entrada. Línea llena: lazo digital; a trazos: canal analógico
+contra la tasa de entrada. Línea llena: lazo digital. A trazos: canal analógico
 OUT1 $\rightarrow$ IN1 con \qty{50}{\ohm}.\label{f:res-tasa-fuentes}}
 \end{figure}
 
 El ASG es la salida del generador de pulsos que indica cuándo un pulso
-sale del sistema; un \emph{trigger} ideal debería ser igual a esta ciclo a ciclo (a
+sale del sistema. Un \emph{trigger} ideal debería ser igual a esta ciclo a ciclo (a
 menos de un retardo fijo).
 
 \subsection{Error de Tasa Estimada}
 \label{S:res-error-tasa}
 
-En la Sec.~\ref{S:res-tasa} se vio la \textbf{tasa medida}; ahora puede aplicarse
+En la Sec.~\ref{S:res-tasa} se vio la \textbf{tasa medida}. Ahora puede aplicarse
 sobre esta una compensación para obtener un \textbf{estimador de la tasa real}
 $\hat\lambda$. Este mecanismo se presenta en el Cap.~\ref{C:implmca}.
 Esta se compara con la tasa exacta del generador. Los resultados se
@@ -236,7 +245,7 @@ $\sigma^2 = (g\,\sigma_\text{ruido})^2 + \sigma_0^2$.\label{f:res-ruido}}
 \end{figure}
 
 La ganancia de ruido $g$ baja con la subida $k$ del trapecio como $1/\sqrt{k}$
-(0,48, 0,24 y 0,18 para $k = 8$, 32 y 64) y es la misma en los dos modos; el
+(0,48, 0,24 y 0,18 para $k = 8$, 32 y 64) y es la misma en los dos modos, y el
 canal analógico agrega el piso $\sigma_0$ del ADC.
 
 % Desde acá las figuras van con [H]: el texto es corto y como floats se
@@ -256,7 +265,7 @@ deja los dos pulsos buenos (Fig.~\ref{f:res-par}).
 \centering\includegraphics{cap9_meritos_par}
 \caption[Resolución de pulsos dobles]{%
 Resolución de pulsos dobles: pares de 4000 y 2400~ADU separados $\Delta t$
-ciclos de \qty{8}{\nano\second}, 2000 pares por punto. (a) Disparos por par;
+ciclos de \qty{8}{\nano\second}, 2000 pares por punto. (a) Disparos por par, y
 (b) fracción de pares en que el trapecio mide los dos pulsos en su línea
 ($\pm\qty{2}{\percent}$) con 3 ranuras y (c) con 1 ranura.\label{f:res-par}}
 \end{figure}
@@ -313,7 +322,7 @@ canal analógico.\label{f:res-inl}}
 \end{figure}
 
 El polo-cero no tiene línea desde 5000~ADU, porque vuelve a disparar sobre el
-sobrepico; este efecto de disparo se presenta en la Sec.~\ref{S:res-walk}.
+sobrepico. Este efecto de disparo se presenta en la Sec.~\ref{S:res-walk}.
 
 \subsection{Medición del \emph{Walk} de Disparo}
 \label{S:res-walk}
@@ -350,25 +359,31 @@ haya apilamiento, se usaron pulsos de $\tau = 50$ muestras cada 300 ciclos,
 la meseta, y se la compara con la que da la estadística de Poisson con esas
 cuentas. Los resultados se presentan en la Tabla~\ref{t:res-dnl}.
 
-\begin{table}[H]
-\centering
+\begingroup
+\begin{longtable}{|l|c|c|c|c|}
 \caption[DNL de cada espectro con alturas uniformes]{%
 DNL rms de cada espectro con alturas uniformes de 500 a 5615~ADU, contra la que
 da la estadística de Poisson con esas cuentas por canal. El pico usa un canal
-por ADU.\label{t:res-dnl}}
-\begin{tabular}{|l|c|c|c|c|}
+por ADU.\label{t:res-dnl}}\\
+
 \hline \encabezado \textbf{Espectro} & \textbf{Cuentas por canal} &
   \textbf{DNL rms} & \textbf{Poisson} & \textbf{Máximo} \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline \encabezado \textbf{Espectro} & \textbf{Cuentas por canal} &
+  \textbf{DNL rms} & \textbf{Poisson} & \textbf{Máximo} \\ \hline
+\endhead
 Trapecio, lazo digital    & 3095 & \qty{1.76}{\percent} & \qty{1.80}{\percent}
-  & \qty{6.6}{\percent} \\ \hline
+  & \qty{6.6}{\percent} \\* \sincorte\hline
 Pico, lazo digital        & 2445 & \qty{2.03}{\percent} & \qty{2.02}{\percent}
   & \qty{8.2}{\percent} \\ \hline
 Trapecio, canal analógico & 3258 & \qty{1.76}{\percent} & \qty{1.75}{\percent}
-  & \qty{5.8}{\percent} \\ \hline
+  & \qty{5.8}{\percent} \\* \sincorte\hline
 Pico, canal analógico     & 2113 & \qty{3.41}{\percent} & \qty{2.18}{\percent}
   & \qty{15.0}{\percent} \\ \hline
-\end{tabular}
-\end{table}
+\end{longtable}
+\endgroup
 
 En el lazo digital, el trapecio y el pico quedan en la estadística: el MCA no
 agrega DNL. En el canal analógico el trapecio también, pero el pico, con un
@@ -398,7 +413,7 @@ Ajuste del polo-cero del trapecio en el lazo digital: pares de 4000 y 2400~ADU
 con $\tau = 250$ muestras, separados $\Delta t = 100$, 200 y 400 ciclos, 1000
 pares por punto, disparo por polo-cero y la $M$ del trapecio corrida $\Delta M$
 entre $-10$ y $+\qty{10}{\percent}$ de la del generador. (a) El error de la
-amplitud de $A_2$; (b) la pendiente cerca de $\Delta M = 0$ baja como
+amplitud de $A_2$, y (b) la pendiente cerca de $\Delta M = 0$ baja como
 $e^{-\Delta t/\tau}$, como la cola de $A_1$ debajo de
 $A_2$.\label{f:res-polo-cero}}
 \end{figure}
@@ -461,7 +476,7 @@ espectro en la FPGA.
 Se llama \textbf{techo} de una etapa a la tasa máxima de eventos que puede
 sostener cuando la entrada le sobra, es decir, lo que pasa por ella cuando está
 saturada. Mientras la entrada está por debajo del techo, la etapa entrega todo
-lo que recibe; por encima, entrega su techo y el resto de los eventos se pierde.
+lo que recibe. Por encima, entrega su techo y el resto de los eventos se pierde.
 Cada etapa tiene el suyo: el de la captura lo fija el HW, el del lector el SW y
 el de la red y la SD su ancho de banda.
 
@@ -471,7 +486,7 @@ la captura saca la ventana a un canal por ciclo y mientras tanto los
 dos eventos tienen que estar separados al menos $2S+3$ ciclos
 (Sec.~\ref{S:osc-window-capture}). Con $S=32$ son 67 ciclos de
 \qty{8}{\nano\second}, \qty{536}{\nano\second}, y el techo es
-$1/\qty{536}{\nano\second}$ $\approx$ 1,87~M/s; con $S=1024$ son 2051 ciclos y el
+$1/\qty{536}{\nano\second}$ $\approx$ 1,87~M/s. Con $S=1024$ son 2051 ciclos y el
 techo baja a 61~k/s. Con arribos de Poisson la captura se comporta como un
 tiempo muerto no paralizable, $m = n/(1+n\tau)$: con $n=3$~M/s y
 $\tau=\qty{536}{\nano\second}$ da 1,15~M/s, cerca de los 1,2~M/s que se midieron en la DDR.

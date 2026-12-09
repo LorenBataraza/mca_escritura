@@ -26,7 +26,7 @@ Los posibles detectores y las aplicaciones del histograma bidimensional se prese
 
 La creación de esta herramienta fue el objetivo primordial de este proyecto. Un
 MCA construye un \textbf{histograma} de uno o más \textbf{estadísticos} de los
-pulsos electrónicos; los más utilizados son la altura máxima y la carga
+pulsos electrónicos. Los más utilizados son la altura máxima y la carga
 (integral). A pesar de su nombre, un multicanal no necesariamente tiene
 múltiples canales: el nombre proviene de un detalle de su implementación
 histórica, que se describe en la Sec.~\ref{S:mca-origen-nombre}.
@@ -38,7 +38,7 @@ histéresis: cuando la señal supera un umbral de disparo (\codigo{thr}) se abre
 una ventana, que se mantiene abierta hasta que la señal cae por debajo de un
 umbral de relajación (\codigo{thr}~$-$~\codigo{hyst}). En la figura el primer
 umbral se representa con una línea roja rayada y el segundo con una línea roja
-punteada; todas las ventanas (en amarillo) empiezan y terminan donde la curva
+punteada. Todas las ventanas (en amarillo) empiezan y terminan donde la curva
 corta la línea del umbral correspondiente. Los pulsos que no superan el umbral,
 como el \#6, no abren ninguna ventana y no producen ninguna cuenta.
 
@@ -67,7 +67,7 @@ aceptado viaja un único número, su amplitud, y el histograma suma una cuenta e
 el canal \codigo{amp\,\textgreater\textgreater\,6}. El desplazamiento a la
 derecha divide la amplitud por $2^6 = 64$, de modo que el rango de 0 a
 4095~ADU se agrupa en 64 canales. La tabla inferior lista los pulsos de la
-Fig.~\ref{f:mca-senal} tal como los ve el histograma; el \#6 figura como
+Fig.~\ref{f:mca-senal} tal como los ve el histograma. El \#6 figura como
 rechazado porque no superó el umbral. Los detalles del mecanismo de
 transferencia de datos para el cálculo del estadístico y su publicación se
 presentan en el Cap.~\ref{C:implmca}.
@@ -87,7 +87,7 @@ Fig.~\ref{f:mca-histograma} se presenta el espectro final, con la evolución de
 la acumulación en barras apiladas: la capa inferior corresponde a las primeras
 12 cuentas, la del medio a las cuentas 13 a 64 y la superior a las cuentas 65 a
 227. El borde superior de cada capa es el espectro en ese instante. Con las
-primeras 12 cuentas no se puede afirmar nada; recién con la acumulación completa se distinguen las dos líneas del espectro. A la izquierda del umbral
+primeras 12 cuentas no se puede afirmar nada: recién con la acumulación completa se distinguen las dos líneas del espectro. A la izquierda del umbral
 \codigo{thr} el espectro está vacío por construcción, y no por falta de
 estadística.
 
@@ -155,8 +155,8 @@ cuentas.
 En la Fig.~\ref{f:mca-bines} se presentan mediciones con la misma cantidad total
 de cuentas del espectro continuo mostrado en (a), variando la cantidad de
 canales (o \textbf{bines}) utilizados. En (b) la cantidad de canales es demasiado
-pequeña para mostrar detalle suficiente; en (c) está la elección que busca un
-punto medio entre resolución y fluctuación estadística; y en (d) hay tantos
+pequeña para mostrar detalle suficiente. En (c) está la elección que busca un
+punto medio entre resolución y fluctuación estadística. En (d) hay tantos
 canales que las fluctuaciones estadísticas son tan grandes que podrían
 enmascarar picos pequeños. El extremo de pocos canales está acotado por la
 corrección de Sheppard~\cite{Sheppard1898}: un canal de ancho $\Delta$ suma
@@ -194,13 +194,13 @@ usuario (\emph{Graphical User Interface}, GUI) a las que se buscó acercarse en
 este trabajo. La misma cuenta con:
 \begin{itemize}
   \item El espectro, en escala logarítmica y calibrado en energía, con regiones
-    de interés (ROI) resaltadas;
+    de interés (ROI) resaltadas.
   \item La configuración del equipo: cantidad de canales, umbral inferior (LLD),
-    tiempo de pico del conformado y ganancia;
+    tiempo de pico del conformado y ganancia.
   \item El estado de la adquisición: cuentas totales, tasa de entrada, tiempo
-    muerto y tiempo de acumulación;
+    muerto y tiempo de acumulación.
   \item La información del pico seleccionado: centroide, FWHM, área neta con su
-    incerteza e identificación de la línea;
+    incerteza e identificación de la línea.
   \item La temperatura y la alta tensión del detector.
 \end{itemize}
 
@@ -269,7 +269,7 @@ esquemáticamente en la Fig.~\ref{f:mca-cadena-medicion}:
   \begin{enumerate}
     \item \textbf{Conversión A-D}: transforma la señal analógica mediante una
       cuantización doble. La primera es en tiempo, en la que se suele tener un
-      muestreo periódico; la segunda es en valor, para la cual se elige un
+      muestreo periódico. La segunda es en valor, para la cual se elige un
       código digital.
     \item \textbf{Restaurador de línea de base}: estima el nivel sobre el que
       monta cada pulso y lo resta, para que la altura medida no dependa de los
@@ -386,23 +386,29 @@ Estas pueden aproximarse con funciones analíticas $f(u)$, con $u$ el tiempo
 normalizado por la constante de tiempo del conformador. Sus características
 cualitativas se presentan en la Tabla~\ref{t:mca-conformados}.
 
-\begin{table}[H]
-\centering
+\begingroup
+\renewcommand{\arraystretch}{1.6}
+\begin{longtable}{|l|l|}
 \caption[Familias de conformado principales]{%
 Familias de conformado principales empleadas antes de un MCA.
-\label{t:mca-conformados}}
-\renewcommand{\arraystretch}{1.6}
-\begin{tabular}{|l|l|}
+\label{t:mca-conformados}}\\
+
 \hline
 \encabezado \textbf{Familia} & \textbf{$f(u)$} \\ \hline
-\codigo{cr} & $\left(1 - e^{-u/r}\right)e^{-u}$, \ $r = 0,05$ \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline
+\encabezado \textbf{Familia} & \textbf{$f(u)$} \\ \hline
+\endhead
+\codigo{cr} & $\left(1 - e^{-u/r}\right)e^{-u}$, \ $r = 0,05$ \\* \sincorte\hline
 \codigo{cr\_rc} & $u\,e^{-u}$ \\ \hline
 \codigo{cr\_rc4} & $\dfrac{u^{n}e^{-u}}{n!}$, \ $n = 4$ \\ \hline
-\codigo{triangular} & $u$ en $[0, 1]$; \ $2-u$ en $(1, 2]$ \\ \hline
-\codigo{trapezoidal} & $u$ en $[0, 1]$; \ $1$ en $(1, 1{+}p]$; \ $2{+}p-u$ después; \ $p = 1$ \\ \hline
+\codigo{triangular} & $u$ en $[0, 1]$ y $2-u$ en $(1, 2]$ \\ \hline
+\codigo{trapezoidal} & $u$ en $[0, 1]$, $1$ en $(1, 1{+}p]$ y $2{+}p-u$ después, con $p = 1$ \\* \sincorte\hline
 \codigo{bipolar} & $\left(1-\dfrac{u}{2}\right)u\,e^{-u}$ \\ \hline
-\end{tabular}
-\end{table}
+\end{longtable}
+\endgroup
 
 La forma del pulso no es indiferente para el MCA: cada una de las compensaciones
 internas se apoya en alguna propiedad de la forma, y la que favorece a una puede
@@ -410,7 +416,7 @@ perjudicar a otra.
 \begin{itemize}
   \item \textbf{Estimador de altura máxima}: importa cuánto dura el ápice. El
     trapecio mantiene el máximo durante toda su meseta y el ADC lo muestrea
-    muchas veces; la CR y la triangular tienen un ápice de pocas muestras, y la
+    muchas veces. La CR y la triangular tienen un ápice de pocas muestras, y la
     altura medida depende de la fase del muestreo respecto del pico.
   \item \textbf{Pérdida balística} (\emph{ballistic deficit}): es la parte de la
     amplitud que se pierde porque la carga del detector no llega de golpe. Si el
@@ -420,7 +426,7 @@ perjudicar a otra.
     (Knoll~\citecap{Knoll2010}{17}). Si $t_c$ cambia de un pulso a otro, por
     ejemplo según dónde interactúa la radiación en el detector, la pérdida
     también cambia y ensancha el pico. La sufren más las formas de ápice corto,
-    como la CR-RC y la triangular; el trapecio la tolera mientras su meseta dure
+    como la CR-RC y la triangular, mientras que el trapecio la tolera mientras su meseta dure
     más que $t_c$.
   \item \textbf{Ruido}: si el ruido dominante entra antes del conformador, como
     el del preamplificador, el orden lo da la relación señal a ruido de
@@ -515,7 +521,7 @@ cerrarla. Se implementaron dos métodos:
     \item Es útil cuando la variación del ancho del pulso es pequeña,
       generalmente con una fuente conocida.
     \item Si se sobredimensiona el largo de la ventana, se puede bloquear
-      el pulso siguiente; si se lo subestima, no se tiene en cuenta toda la relajación del
+      el pulso siguiente. Si se lo subestima, no se tiene en cuenta toda la relajación del
       pulso.
   \end{itemize}
   \item \textbf{Por histéresis}:
@@ -554,10 +560,10 @@ ser un evento apilado (ver Sec.~\ref{S:mca-pileup}), y con la política por
 histéresis además alarga la ventana, porque la señal tarda más en bajar.
 
 Esto obliga a distinguir el \textbf{cierre} de la ventana del
-\textbf{re-armado} del disparador. El cierre termina la medición del evento; el
+\textbf{re-armado} del disparador. El cierre termina la medición del evento. El
 re-armado vuelve a poner disponible el sistema para un nuevo disparo, y en un
 disparo por nivel ocurre recién cuando la señal baja de \codigo{thr\_lo}. Con la
-ventana por histéresis ambos coinciden, porque ocurren en el mismo nivel; con la
+ventana por histéresis ambos coinciden, porque ocurren en el mismo nivel. Con la
 ventana fija no, y entre ambos el sistema queda bloqueado (el intervalo rayado
 de la Fig.~\ref{f:mca-politicas-final}). En la implementación de este trabajo ese intervalo
 se cuenta por separado (ver Sec.~\ref{S:implmca-particion}).
@@ -586,16 +592,16 @@ medida para pulsos de dos familias. En la primera fila hay un pulso unipolar
 con cola positiva, del tipo CR-RC, mientras que en la segunda hay un pulso
 bipolar, cuya cola es negativa. Cuando el segundo pulso monta sobre la cola del
 primero, en el primer caso su altura se sobreestima y aparece un exceso de
-cuentas a alturas mayores que la del pico real; en el segundo caso se subestima
+cuentas a alturas mayores que la del pico real. En el segundo caso se subestima
 y el exceso aparece a alturas menores.
 
 \begin{figure}[H]
 \centering\includegraphics{cap1_pileup}
 \caption[Efecto del apilamiento sobre la altura medida]{%
 Efecto del apilamiento sobre la altura medida del segundo pulso. Izquierda: la
-señal medida y el primer pulso solo; la flecha es la altura medida del segundo.
-Derecha: $dN/dH$ del segundo pulso, limpio y con apilamiento; rayado, el exceso
-por apilamiento. Arriba, pulso unipolar; abajo, bipolar.\label{f:mca-pileup}}
+señal medida y el primer pulso solo. La flecha es la altura medida del segundo.
+Derecha: $dN/dH$ del segundo pulso, limpio y con apilamiento, y en rayado, el exceso
+por apilamiento. Arriba, pulso unipolar, y abajo, bipolar.\label{f:mca-pileup}}
 \end{figure}
 
 Este tipo de distorsión es \textbf{compensable} mediante las siguientes dos
@@ -606,7 +612,7 @@ técnicas:
     calcularse de forma teórica o aproximarse mediante Monte-Carlo.
   \item Recuperación en tiempo real: con un sistema de \textbf{seguimiento de
     línea de base}, que estima la amplitud que aportan los pulsos previos y la
-    resta. Requiere una implementación en HW; en la
+    resta. Requiere una implementación en HW. En la
     Sec.~\ref{S:implmca-linea-base} se expande sobre este tema.
 \end{itemize}
 
@@ -655,8 +661,8 @@ que tienen un criterio de corrección:
     tiene la ventaja de que \textbf{cada evento se asocia con un único cálculo
     de estadístico}, por lo que es más simple de implementar.
   \item La cuarta requiere poder procesar múltiples pulsos por evento.
-    \textbf{Requiere implementar una cola de procesamiento dentro del sistema};
-    los detalles se encuentran en la
+    \textbf{Requiere implementar una cola de procesamiento dentro del sistema}.
+    Los detalles se encuentran en la
     Sec.~\ref{S:implmca-recuperacion}.
 \end{itemize}
 
@@ -684,7 +690,7 @@ antes que la del de 400~ADU, y \qty{39.4}{\nano\second} antes que la del de
 De esta forma se obtiene una distribución de largos de la \textbf{ventana de tiempo
 previa al disparo}: la porción de la subida que queda antes del disparo depende
 de la amplitud. Generalmente interesa su valor máximo, que corresponde a los
-pulsos más chicos. Según el conformado esto puede no ser un problema; es peor
+pulsos más chicos. Según el conformado esto puede no ser un problema, pero es peor
 para conformados con tiempos de subida lentos, especialmente para el CR-RC$^4$.
 El \emph{walk} también corre el cierre por histéresis, y mucho más, porque ese cruce
 ocurre sobre la cola exponencial: en la Fig.~\ref{f:mca-amplitude-walk}(a) los
@@ -709,7 +715,7 @@ Sec.~\ref{S:implmca-linea-base}).
 \label{S:mca-tiempo-muerto}
 
 Inicialmente se define el tiempo muerto como \textbf{el tiempo en el cual el
-sistema no puede procesar un nuevo evento de la forma deseada}; el tiempo vivo
+sistema no puede procesar un nuevo evento de la forma deseada}, y el tiempo vivo
 es su complemento. Sus causas incluyen limitaciones en cada una de las secciones
 del sistema. Reducirlo es la razón principal de la existencia del MCA: como
 procesa cada evento en el hardware y sólo transfiere el histograma, su tiempo
@@ -742,7 +748,7 @@ ambos modelos.
 \caption[Un tren de arribos de Poisson visto por los dos modelos de tiempo
 muerto]{%
 Un mismo tren de arribos de Poisson con $\rho = n\tau = 0,5$ visto por los dos
-modelos. En el no paralizable cada período muerto dura $\tau$; en el
+modelos. En el no paralizable cada período muerto dura $\tau$, mientras que en el
 paralizable los arribos perdidos lo extienden.\label{f:mca-tren-rho05}}
 \end{figure}
 
@@ -751,21 +757,27 @@ la fracción de tiempo vivo, la fracción de eventos aceptados, el largo promedi
 de la ventana muerta y, el más importante de todos, la \textbf{tasa registrada
 en función de la tasa incidente}. En la Tabla~\ref{t:mca-tiempo-muerto} se
 presentan las relaciones fundamentales de los dos modelos para arribos de
-Poisson; su deducción se encuentra en Knoll~\citecap{Knoll2010}{4}, y una
+Poisson. Su deducción se encuentra en Knoll~\citecap{Knoll2010}{4}, y una
 revisión de sus variantes, en Müller~\cite{Muller1973}.
 
-\begin{table}[H]
-\centering
+\begingroup
+\renewcommand{\arraystretch}{2.1}
+\begin{longtable}{|l|c|c|}
 \caption[Modelos de tiempo muerto no paralizable y paralizable]{%
 Relaciones fundamentales de los modelos no paralizable y paralizable para
-arribos de Poisson de tasa $n$; $W$ es la función de
-Lambert~\cite{Corless1996}.\label{t:mca-tiempo-muerto}}
-\renewcommand{\arraystretch}{2.1}
-\begin{tabular}{|l|c|c|}
+arribos de Poisson de tasa $n$, donde $W$ es la función de
+Lambert~\cite{Corless1996}.\label{t:mca-tiempo-muerto}}\\
+
 \hline
 \encabezado & \textbf{No paralizable} (tipo I) & \textbf{Paralizable} (tipo II) \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline
+\encabezado & \textbf{No paralizable} (tipo I) & \textbf{Paralizable} (tipo II) \\ \hline
+\endhead
 Tasa registrada           & $m = \dfrac{n}{1+n\tau}$
-                          & $m = n\,e^{-n\tau}$ \\ \hline
+                          & $m = n\,e^{-n\tau}$ \\* \sincorte\hline
 Tasa real despejada       & $\hat n = \dfrac{m}{1-m\tau}$
                           & $\hat n = -\dfrac{W(-m\tau)}{\tau}$ \\ \hline
 Fracción perdida          & $1-\dfrac{m}{n} = \dfrac{n\tau}{1+n\tau}$
@@ -775,11 +787,11 @@ Fracción de tiempo muerto & $m\tau = \dfrac{n\tau}{1+n\tau}$
 Límite $n\tau\ll 1$       & $m \simeq n\,(1-n\tau)$
                           & $m \simeq n\,(1-n\tau)$ \\ \hline
 Límite $n\to\infty$       & $m \to 1/\tau$
-                          & $m \to 0$ \\ \hline
+                          & $m \to 0$ \\* \sincorte\hline
 Máximo                    & no tiene, es monótona
                           & $m_{\max} = \dfrac{1}{e\,\tau}$ en $n = 1/\tau$ \\ \hline
-\end{tabular}
-\end{table}
+\end{longtable}
+\endgroup
 
 En la Fig.~\ref{f:mca-tasa-registrada} se representa la \textbf{tasa medida
 normalizada} $m\tau$ \textbf{en función de la tasa incidente normalizada}
@@ -813,7 +825,7 @@ actividad de la fuente \textbf{reduce} la estadística disponible.
 Por otro lado, la tasa real no se mide: se \textbf{estima} invirtiendo el
 modelo, $\hat n(m, \tau)$, y esa estimación hereda los errores de las dos
 magnitudes que entran en ella. El error en la tasa medida $m$ es estadístico y
-se reduce midiendo más tiempo; el error en $\tau$ depende de qué tan bien
+se reduce midiendo más tiempo, mientras que el error en $\tau$ depende de qué tan bien
 se conozca el sistema. Para ver cuánto pesa cada uno, se propaga a primer orden:
 \begin{equation}
   \delta \hat n = \frac{\partial \hat n}{\partial m}\,\delta m
@@ -893,7 +905,7 @@ sección. Vale $n\tau$ en el modelo no paralizable y $n\tau/(1-n\tau)$ en el
 paralizable: se anula a tasa baja, donde la corrección misma es chica, y crece
 con la tasa. A $n\tau = 0,5$, un error del \qty{1}{\percent} en $\tau$ se
 convierte en un error de \qty{0.5}{\percent} en la tasa corregida en el modelo
-no paralizable y de \qty{1}{\percent} en el paralizable; a $n\tau = 0,9$, en
+no paralizable y de \qty{1}{\percent} en el paralizable. A $n\tau = 0,9$, en
 \qty{0.9}{\percent} y \qty{9}{\percent}, respectivamente. Además, este error es
 \textbf{sistemático}: a diferencia del de $m$, no se reduce aumentando el tiempo
 de medición. La incerteza en $\tau$ fija entonces un piso a la exactitud de la
@@ -911,14 +923,14 @@ pendiente de la calibración decae suavemente y $E$ crece de forma lineal con la
 tasa. En el paralizable la calibración se vuelve horizontal en $\rho = 1$ y $E$
 diverge, porque allí ningún valor medido distingue tasas incidentes vecinas.
 Para $\rho > 1$ el coeficiente del modelo paralizable cambia de signo, porque se
-está en la rama descendente de la curva; la figura grafica su valor absoluto,
+está en la rama descendente de la curva. La figura grafica su valor absoluto,
 así que su caída pasado $\rho = 1$ no indica que la corrección mejore.
 
 \begin{figure}[H]
 \centering\includegraphics{cap1_amplificacion_correccion}
 \caption[Amplificación de error de la corrección de tasa]{%
 Amplificación de error de la corrección de tasa en función de $\rho = n\tau$:
-(a) $E$, que pesa el error relativo de la tasa medida; (b) $E-1$, que pesa el
+(a) $E$, que pesa el error relativo de la tasa medida, y (b) $E-1$, que pesa el
 error relativo del tiempo muerto.\label{f:mca-amplificacion}}
 \end{figure}
 
@@ -947,7 +959,7 @@ ese lapso la mantiene arriba.
 Un caso típico en el que ninguno de los dos modelos aplica es el ensayo con una
 fuente periódica de laboratorio, como un generador de pulsos, en la que la
 separación entre pulsos es constante. Si el período es mayor que $\tau$, cada
-pulso encuentra al sistema libre y no se pierde ninguno; con arribos de Poisson,
+pulso encuentra al sistema libre y no se pierde ninguno. Con arribos de Poisson,
 en cambio, se pierde una fracción $\approx n\tau$ a cualquier tasa, porque los
 arribos se agrupan. Una eficiencia medida con un generador periódico es una
 propiedad del estímulo y no del equipo, y no puede trasladarse a una fuente
@@ -1037,10 +1049,10 @@ de bits) produce un rizado regular en todo el espectro.
 \label{S:mca-par-pulsos}
 
 Es la capacidad de un sistema de \textbf{disparo} de distinguir dos pulsos
-superpuestos separados un tiempo $\Delta t$ variable; se la caracteriza con la
+superpuestos separados un tiempo $\Delta t$ variable. Se la caracteriza con la
 menor separación a la que el sistema dispara dos veces. Una propiedad distinta
 es la capacidad de recuperar los estadísticos de los pulsos originales a partir
-de su superposición; para ello, ver la
+de su superposición. Para ello, ver la
 Sec.~\ref{S:implmca-linea-base}.
 
 \subsection{Selección del Tipo de Bineado}

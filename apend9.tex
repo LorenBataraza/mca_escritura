@@ -23,20 +23,26 @@ qué \emph{slot} vive cada uno. Hace falta porque el mapa no es el mismo en todo
 \emph{bitstreams} del proyecto. Sus registros se agrupan en cuatro bloques
 (Tabla~\ref{t:top-registros}).
 
-\begin{table}[H]
-\centering
-\caption[Bloques de registros de \codigo{integration\_cfg}]{%
-Bloques de registros de \codigo{integration\_cfg} (base
-\codigo{0x4060\_0000}).\label{t:top-registros}}
+\begingroup
 \small
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.2\textwidth}%
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{0.2\textwidth}%
   |>{\raggedright\arraybackslash}p{0.2\textwidth}%
   |>{\raggedright\arraybackslash}X|}
+\caption[Bloques de registros de \codigo{integration\_cfg}]{%
+Bloques de registros de \codigo{integration\_cfg} (base
+\codigo{0x4060\_0000}).\label{t:top-registros}}\\
+
 \hline \encabezado \textbf{Bloque} & \textbf{\emph{Offset}} & \textbf{Contenido}
   \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline \encabezado \textbf{Bloque} & \textbf{\emph{Offset}} & \textbf{Contenido}
+  \\ \hline
+\endhead
 Identificación & \codigo{0x000}--\codigo{0x018} & \codigo{MAGIC}
   (\codigo{\textquotedbl INTG\textquotedbl}), versión y \emph{hash} de git del \emph{commit}
-  del que salió el \emph{bitstream} (160 bits) \\ \hline
+  del que salió el \emph{bitstream} (160 bits) \\* \sincorte\hline
 Descripción del sistema & \codigo{0x020}--\codigo{0x02C} & \codigo{MODULES}
   (qué módulos hay), \codigo{SLOTS} (en qué \emph{slot} está cada uno) y
   \codigo{CAPS\_*} (parámetros de síntesis: canales, anchos, tamaños de los
@@ -44,12 +50,12 @@ Descripción del sistema & \codigo{0x020}--\codigo{0x02C} & \codigo{MODULES}
 Ruteo del \emph{datapath} & \codigo{0x030}--\codigo{0x03C} & \codigo{ROUTE\_OSC},
   \codigo{ROUTE\_MTRG} y \codigo{ROUTE\_MCA}: nodo de cada consumidor
   (\codigo{[1:0]}) y habilitación (\codigo{[8]}). \codigo{ROUTE\_RING} existe
-  pero no está conectado \\ \hline
+  pero no está conectado \\* \sincorte\hline
 Control global & \codigo{0x040}--\codigo{0x044} & \codigo{run},
-  \codigo{clear} y \codigo{soft\_reset}, todavía sin consumidores; estado de
+  \codigo{clear} y \codigo{soft\_reset}, todavía sin consumidores, y estado de
   \codigo{pll\_locked} y \codigo{adc\_rstn} \\ \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+\endgroup
 
 Los registros de identificación y de descripción salen de parámetros de
 síntesis, así que no cuestan flip-flops: son constantes cableadas al

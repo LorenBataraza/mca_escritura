@@ -8,13 +8,14 @@
 \graphicspath{{figs/cap5/}{figs/comunes/}}
 
 \begin{destacado}
-En este capítulo se describen los dos conceptos de diseño sobre los que se
-apoyan los módulos de esta parte: (1) los sistemas insensibles a la
-latencia, que permiten no perder eventos cuando el productor y el consumidor de
-los datos trabajan a ritmos distintos, y (2) el bus de Red Pitaya, por el que el
-PS configura y lee los módulos, con su rendimiento, su mapa de registros y sus
-modos de falla. Los fundamentos generales de diseño digital (los diagramas
-temporales, los mecanismos de transferencia de datos y la verificación) se
+En este capítulo se describen los dos conceptos principales de diseño sobre los
+que se apoyan los módulos de esta parte: (1) los sistemas insensibles a la
+latencia, que permiten reducir la pérdida de eventos cuando el productor y el
+consumidor de los datos trabajan a ritmos distintos, y (2) el bus de Red Pitaya,
+por el que el PS configura y lee los módulos, con su latencia, su mapa de
+registros y sus modos de falla. Los fundamentos generales de diseño digital, es
+decir, los diagramas temporales, los mecanismos de transferencia de datos
+(\emph{handshakes} y caminos de control y de datos) y la verificación, se
 presentan en el Apéndice~\ref{C:ap-intro-hw}.
 \end{destacado}
 
@@ -22,23 +23,25 @@ presentan en el Apéndice~\ref{C:ap-intro-hw}.
 \section{Sistemas Insensibles a la Latencia}
 \label{S:intro-hw-latencia}
 
-Los mecanismos de transferencia de datos sobre los que se construye esta
-sección (\emph{handshakes} y caminos de control y de datos) se presentan en la
-Sec.~\ref{S:intro-hw-transferencia}.
+Toda palabra que se comunica en hardware involucra alguna forma de
+\emph{handshake}, aunque sea implícita: cuando no hay señales de vuelta, el
+acuerdo entre los extremos lo garantiza el análisis estático de \emph{timing}
+(STA), que asegura que el dato llegue estable antes del flanco que lo toma
+(Sec.~\ref{S:intro-hw-tecnicas}). Los mecanismos de transferencia que se
+construyen sobre esa base se presentan en la Sec.~\ref{S:intro-hw-transferencia}.
 
-La idea primordial es la siguiente: \textbf{en un sistema real no puede
-asegurarse que no se pierdan eventos}. Según la teoría de diseño insensible a la
-latencia~\cite{Carloni2001}, se necesita un bloque capaz de absorber las
-diferencias temporales entre los extremos que quieren comunicarse.
+La idea primordial es la siguiente: \textbf{en un sistema real no se puede
+asegurar que se capturen todos los eventos}. Según la teoría de diseño
+insensible a la latencia~\cite{Carloni2001}, se necesita un bloque capaz de
+\textbf{absorber las diferencias temporales} entre los extremos que quieren
+comunicarse.
 
 El elemento fundacional de esta teoría es el \textbf{\emph{pipeline}
 elástico}~\cite{Cortadella2006}, que consiste en agregar una etapa intermedia de
 \emph{buffering} \textbf{controlado} que pueda amortiguar las diferencias temporales
 entre producción y consumo. Generalmente se parametriza esta etapa por la
-cantidad de transacciones u operaciones que puede almacenar; a este largo se
-lo llama $K$.
-
-En la Fig.~\ref{f:intro-hw-productor-consumidor} se presenta el elemento
+cantidad de transacciones u operaciones que puede almacenar, y a este largo se
+lo llama $K$. En la Fig.~\ref{f:intro-hw-productor-consumidor} se presenta el elemento
 fundamental de estos sistemas. Tiene tres elementos: una cola y dos extremos,
 uno por el que ingresan los datos, llamado generador, y otro por el que salen,
 llamado consumidor.
@@ -51,45 +54,50 @@ elástico.\label{f:intro-hw-productor-consumidor}}
 \end{figure}
 
 En la Fig.~\ref{f:intro-hw-productor-consumidor}(a) se presenta un
-\textbf{sistema no elástico ($K=1$)}: no hay lugar donde esperar, así que la
-relación temporal entre productor y consumidor no tiene flexibilidad, y
-se necesita una transacción con la que el consumidor indica que se puede enviar
-otro dato. Es lo que se llama ``armado'', y su mecanismo es exactamente el mismo
-del bus \emph{custom}: por eso esta transacción puede interpretarse como un
-\codigo{ack}.
+\textbf{sistema no elástico ($K=1$)}: no hay cola, porque se puede mantener un
+único elemento a la vez, así que la relación temporal entre productor y
+consumidor no tiene flexibilidad. Esa inflexibilidad se debe a que se necesita
+una transacción con la que el consumidor indica que se puede enviar otro dato.
+Es lo que se llama ``armado'', y su mecanismo es exactamente el mismo del
+\emph{handshake} del bus \emph{custom} (Sec.~\ref{S:intro-hw-bus-custom}): por
+eso esta transacción puede interpretarse como un \codigo{ack}.
 
 En cambio, en el elástico ($K>1$) el generador no tiene que esperar el armado
-del consumidor: se desacopla el funcionamiento de cada uno. Ahora cada extremo
+del consumidor: \textbf{se desacopla el funcionamiento de cada uno}. Ahora cada extremo
 depende de una bandera que genera el \emph{buffer}: el generador comprueba que la
 bandera \codigo{full} esté baja (todavía queda espacio) y el consumidor observa
 la señal \codigo{empty}~\cite{Cummings2002}. Los buses de datos de alto
-rendimiento utilizan alguna variación del \emph{pipeline} elástico; por ejemplo, las
+rendimiento utilizan alguna variación del \emph{pipeline} elástico: por ejemplo, las
 interfaces AXI HP contienen FIFOs integradas en la interfaz
 PL$\leftrightarrow$PS~\cite{UG585}.
 
-Las tres reglas generales que hay que seguir son las siguientes:
+Para que el sistema pierda la menor cantidad posible de eventos, el diseño tiene
+que cumplir tres condiciones:
 \begin{enumerate}
-  \item \textbf{Mayor velocidad de procesamiento que de generación}: asegurarse
-    de que la metodología de transacciones tenga el \emph{throughput} necesario.
-  \item Utilizar \textbf{un \emph{buffer} lo suficientemente grande}: se necesita
-    un criterio de dimensionado, que da la teoría de colas
-    (Fig.~\ref{f:intro-hw-cola-K}).
+  \item \textbf{Sostener el régimen a tiempo infinito}: la velocidad de
+    procesamiento tiene que ser mayor que la de generación, es decir, la
+    metodología de transacciones tiene que tener el \emph{throughput} necesario.
+    Si no, ninguna cola alcanza (Fig.~\ref{f:intro-hw-cola-K}).
+  \item \textbf{Absorber las ráfagas}: con arribos poissonianos, aun con una
+    tasa media baja llegan eventos muy seguidos. Para eso se necesita
+    \textbf{un \emph{buffer} lo suficientemente grande}, con un criterio de
+    dimensionado que da la teoría de colas~\cite{Gross2008}.
   \item \textbf{Saber cuándo se falla y registrarlo}: tener un mecanismo de
-    registro de los tiempos de indisponibilidad o de las fallas.
+    registro de los tiempos de indisponibilidad o de las
+    fallas~\citecap{Knoll2010}{4}.
 \end{enumerate}
 
-En los módulos de este trabajo la tasa de generación es la tasa de eventos; en el caso
-ideal, la cantidad de partículas detectadas en el experimento. La modifican los
-falsos positivos (aumentan los disparos) y los falsos negativos (los reducen).
+En los módulos de este trabajo, la tasa de generación de eventos es la tasa de
+disparos del multitrigger, que en el caso ideal coincide con la de partículas
+detectadas.
 
 La tasa de consumo, en cambio, depende del \textbf{tiempo de servicio}: en este
 caso, el tiempo que se tarda en pasar un lugar de la FIFO de la PL al PS. Este
-largo es fijo y su comienzo depende de cuándo se empieza a ejecutar la
-transacción; en el mejor caso el tiempo entre transacciones tiende a cero y
-se tiene un consumidor periódico. Podría haber varios consumidores trabajando
-en paralelo, cada uno con una interfaz AXI dedicada, pero al fin y al cabo,
-mientras el \emph{throughput} sea suficiente, el cuello de botella será el dimensionado
-del \emph{buffer}.
+largo es fijo, y su comienzo depende de cuándo se empieza a ejecutar la
+transacción.
+
+\subsection{Control de Flujo por Créditos}
+\label{S:intro-hw-creditos}
 
 Este \emph{buffer} se suele denominar circular o anillo (\emph{ring}): no es más que
 una cola del tipo FIFO cuyos punteros dan la vuelta al llegar al
@@ -107,8 +115,30 @@ Representación de un anillo de eventos y el cálculo de créditos presentes par
 cada situación.\label{f:intro-hw-ring-eventos}}
 \end{figure}
 
+El control de flujo por créditos~\cite[cap.~13]{Dally2004} reemplaza el
+\emph{handshake} de cada transacción por esa cuenta. El generador arranca con
+$K$ créditos, uno por lugar del \emph{buffer}. Cada escritura consume un
+crédito, y cada lugar que el consumidor termina de leer y devuelve lo repone.
+Mientras le queden créditos, el generador escribe sin esperar ninguna
+respuesta, porque sabe que el lugar está libre.
+
+Para que la resta funcione aunque los punteros den la vuelta, \codigo{wr} y
+\codigo{rd} cuentan los lugares escritos y devueltos desde el arranque, sin
+volver a cero. Los lugares ocupados son la diferencia \codigo{wr - rd}, y los
+créditos son $K$ menos esa diferencia. Con contadores de $n$ bits la resta en
+módulo $2^n$ da la ocupación correcta aunque los contadores hayan dado la
+vuelta, siempre que $K < 2^{n-1}$, y el \emph{buffer} lleno no se confunde con
+el vacío.
+
+La ventaja frente a las banderas \codigo{full} y \codigo{empty} es que el
+consumidor puede estar lejos, del otro lado de un bus con latencia, como el PS.
+La devolución de créditos puede llegar tarde o en lote sin que se pierda nada,
+y lo único que cambia es cuándo el generador vuelve a tener lugar. Así funciona
+el anillo de eventos del osciloscopio (Sec.~\ref{S:osc-anillo-eventos}).
+
+
 Cuando no quedan créditos se detiene la sobreescritura fijando el puntero de
-escritura \codigo{wr} hasta que el consumidor libere lugar; la cantidad de
+escritura \codigo{wr} hasta que el consumidor libere lugar. La cantidad de
 ciclos que dura esto es el tiempo de indisponibilidad.
 
 Mientras el \emph{buffer} está congelado, los eventos que llegan se pierden: es tiempo
@@ -116,7 +146,10 @@ muerto~\citecap{Knoll2010}{4}. El congelamiento resulta de que hay que
 mantener fija una región de datos, junto con sus variables de control, hasta que
 el consumidor termine de leerla.
 
-De forma que hay dos maneras de reducir el tiempo de indisponibilidad:
+\subsection{Dimensionado del \emph{Buffer}}
+\label{S:intro-hw-dimensionado}
+
+Hay dos maneras de reducir el tiempo de indisponibilidad:
 \begin{enumerate}
   \item \textbf{Agrandar el \emph{buffer} de datos}: con más lugares de cola, más
     grande es la ráfaga que se puede absorber antes de quedarse sin créditos. La
@@ -155,9 +188,9 @@ ocupado.\label{f:intro-hw-cola-K}}
 
 Esta idea aparece en tres lugares: en el \emph{buffer} elástico
 \codigo{event\_stage\_fifo}, que desacopla la captura de la escritura en el
-osciloscopio (Sec.~\ref{S:osc-stage-fifo}); en el anillo de eventos, que usa
+osciloscopio (Sec.~\ref{S:osc-stage-fifo}), en el anillo de eventos, que usa
 créditos para que el escritor sólo ocupe casilleros libres
-(Sec.~\ref{S:osc-anillo-eventos}); y en el MCA, cuyas ranuras cerradas hacen de
+(Sec.~\ref{S:osc-anillo-eventos}), y en el MCA, cuyas ranuras cerradas hacen de
 cola de publicación (Sec.~\ref{S:implmca-publish}).
 
 
@@ -169,7 +202,7 @@ que poner criterios sobre el funcionamiento de los descartes en las ramas
 paralelas. En la Fig.~\ref{f:intro-hw-perdida-back-pressure} se presentan los
 tres casos típicos. El primero (a) es una cadena estrictamente lineal: los
 descartes totales son la suma directa de los descartes de cada etapa. En cambio
-(b) y (c) contienen ramas; en (b) las ramas son mutuamente excluyentes, así que
+(b) y (c) contienen ramas: en (b) las ramas son mutuamente excluyentes, así que
 la suma sigue valiendo.
 
 \begin{figure}[H]
@@ -197,16 +230,19 @@ se propaga hacia atrás es la \emph{back-pressure}
 (contrapresión)~\cite[caps.~12 y 13]{Dally2004}.
 
 Que un bloque descarte o bloquee depende del esquema de comunicación de cada
-etapa. Por ejemplo, un ADC trabaja en modo \emph{fire and forget}: su salida no
-tiene control de flujo ni confirmación de llegada, mientras que los elementos
-dentro de la cadena sí los tienen. La consecuencia a nivel de bloque es que
-donde la comunicación es unidireccional, es decir, donde \textbf{no hay flecha
-de vuelta}, el sistema puede descartar.
+etapa. Por ejemplo, un ADC trabaja en modo \emph{fire and forget}
+(Sec.~\ref{S:intro-hw-transferencia}): su salida no tiene control de flujo ni
+confirmación de llegada, mientras que los elementos de la cadena de
+procesamiento que le sigue sí los tienen. La consecuencia a nivel de bloque es
+que donde la comunicación es unidireccional, es decir, donde \textbf{no hay
+flecha de vuelta}, el sistema puede descartar
+(Fig.~\ref{f:intro-hw-etapas-descartes}).
 
-Esto quiere decir que los bloques no necesariamente avanzan en todos los ciclos
-de reloj: como los eventos llegan a una tasa mucho menor que la del reloj, la
-cadena no necesita procesar uno por ciclo, y eso permite implementar mecanismos
-de control más complejos.
+Esto quiere decir que el procesamiento interno de un bloque no necesariamente
+avanza en todos los ciclos de reloj: como los eventos llegan a una tasa mucho
+menor que la del reloj, la cadena no necesita procesar uno por ciclo. Eso
+permite usar un \emph{handshake} completo, de varios ciclos por transacción, en
+lugar de uno segmentado que acepte una transacción por ciclo.
 
 Lo que importa es cómo se traduce el bloqueo en descartes
 (Fig.~\ref{f:intro-hw-etapas-descartes}): si la \emph{back-pressure} llega hasta
@@ -232,14 +268,15 @@ contador.
 El bus \emph{custom} de Red Pitaya~\cite{RedPitayaFPGA} puede emplear cualquiera de los
 mecanismos de transferencia explicados en la Sec.~\ref{S:intro-hw-transferencia}
 en los que la PL funciona como \emph{slave}. Cada operación sobre este bus representa
-una flecha de la Fig.~\ref{f:intro-hw-tipos-control}. En todos los módulos que
-usan este bus se utiliza el esquema de \emph{handshake} completo.
+una flecha de la Fig.~\ref{f:intro-hw-tipos-control}. Sin embargo, en todos los
+módulos que usan este bus se utiliza el esquema de \emph{handshake} completo.
 
 Los elementos conectados a él tienen que implementar la decodificación de
 direcciones y respetar un ordenamiento en el acceso: como hay un único
 \codigo{ack}, todos los módulos deben \textbf{turnarse la utilización del bus}.
-En la Fig.~\ref{f:intro-hw-fsm-bus} se presenta la máquina de estados que
-\textbf{sigue el bus} \emph{custom} de Red Pitaya. A esta secuencia de pasos se la suele
+Para esto, cada \emph{slave} del bus \emph{custom} respeta la misma máquina de
+estados, que asegura la utilización ordenada del bus
+(Fig.~\ref{f:intro-hw-fsm-bus}). A esta secuencia de pasos se la suele
 denominar \textbf{contrato}, porque la FSM no se implementa explícitamente: se
 diseñan \emph{slaves} y \emph{masters} que cumplen sólo lo que se le exige a cada extremo.
 Esto se refleja en optimizaciones, simplificaciones y consideraciones
@@ -247,17 +284,28 @@ importantes para su diseño y uso. Los pasos son:
 \begin{enumerate}
   \item \textbf{Reposo}: el bus está libre, con \codigo{wen} y \codigo{ren}
     en~0.
-  \item \textbf{Pedido}: el maestro pone \codigo{addr} (y \codigo{wdata}, si es
-    escritura) y levanta \codigo{wen} o \codigo{ren}. El esclavo ejecuta la
-    escritura, o lanza la lectura, una sola vez, con un estrobo de un ciclo.
-  \item \textbf{Espera}: \codigo{wen}/\codigo{ren} siguen en alto y
-    \codigo{addr} y \codigo{wdata} quedan quietos hasta el \codigo{ack}. Del
-    lado del esclavo no hay \emph{timeout}: si el \codigo{ack} no llega, el \emph{slot} se
-    queda en este estado. El maestro sí tiene uno, que se describe en la
-    Sec.~\ref{S:intro-hw-modos-falla}.
-  \item \textbf{\emph{Acknowledge}}: el esclavo levanta \codigo{ack}, con
-    \codigo{rdata} ya registrado en el caso de una lectura. El maestro lo ve,
-    baja \codigo{wen}/\codigo{ren}, y el bus vuelve a reposo.
+    \item \textbf{Pedido}.
+  \begin{itemize}
+    \item \emph{Master}: pone \codigo{addr} (y \codigo{wdata}, si es
+      escritura) y levanta \codigo{wen} o \codigo{ren}.
+    \item \emph{Slave}: ejecuta la escritura, o lanza la lectura, una sola vez,
+      con un estrobo de un ciclo.
+  \end{itemize}
+  \item \textbf{Espera}.
+  \begin{itemize}
+    \item \emph{Master}: mantiene \codigo{wen}/\codigo{ren} en alto y
+      \codigo{addr} y \codigo{wdata} quietos hasta ver el \codigo{ack}. Si no
+      llega, corta por \emph{timeout} (Sec.~\ref{S:intro-hw-modos-falla}).
+    \item \emph{Slave}: no tiene \emph{timeout}. Si nunca hace \codigo{ack}, su
+      \emph{slot} queda en este estado.
+  \end{itemize}
+  \item \textbf{\emph{Acknowledge}}.
+  \begin{itemize}
+    \item \emph{Slave}: levanta \codigo{ack}, con \codigo{rdata} ya registrado
+      en el caso de una lectura.
+    \item \emph{Master}: ve el \codigo{ack}, baja \codigo{wen}/\codigo{ren}, y el
+      bus vuelve a reposo.
+  \end{itemize}
 \end{enumerate}
 
 \begin{figure}[H]
@@ -267,18 +315,21 @@ Diagrama del bus \emph{custom} de Red Pitaya. Contiene cuatro
 estados.\label{f:intro-hw-fsm-bus}}
 \end{figure}
 
-La única obligación del esclavo es la del paso~4: responder a toda dirección de
-su \emph{slot} (que la \emph{request} sea para él), mapeada o no, con latencia fija.
+La única obligación del esclavo es la del paso~4: si ve una dirección de su
+\emph{slot}, es decir, un pedido dirigido a él, tiene que responder con
+\codigo{ack}, esté mapeada o no, con latencia fija.
 
-Todos los módulos de la implementación son esclavos de este bus.
+Todos los módulos de la implementación contienen lógica del tipo esclavo de
+este bus para su configuración y su estado.
 Cada uno se configura y se lee con la misma secuencia de escrituras y lecturas
 de registros, descrita en su flujo de utilización (Sec.~\ref{S:mt-flujo},
 Sec.~\ref{S:implmca-flujo} y Sec.~\ref{S:osc-flujo-basico}).
 
-\subsection{Rendimiento del Bus}
+\subsection{Latencia del Bus}
 \label{S:intro-hw-rendimiento-bus}
 
-La Fig.~\ref{f:intro-hw-camino-bus} presenta las 4 etapas de una lectura o
+Vista la estructura del bus, se analiza su latencia. La
+Fig.~\ref{f:intro-hw-camino-bus} presenta las 4 etapas de una lectura o
 escritura de 32 bits por el bus \emph{custom} de Red Pitaya a un \emph{slave} genérico.
 
 \begin{figure}[H]
@@ -312,22 +363,28 @@ mayor, $f_\text{max} > 2f_\text{min}$, podrían utilizarse otros esquemas de
 sincronización, en los que se diferencian los caminos \emph{fast-to-slow} y
 \emph{slow-to-fast}~\cite{Cummings2008}.
 
-\begin{table}[H]
-\centering
+\begingroup
+\begin{longtable}{|c|l|l|}
 \caption[Latencia de una transacción del bus \emph{custom}]{%
 Estimados de latencia por etapa y total para una transacción del bus \emph{custom} de
-Red Pitaya.\label{t:intro-hw-rendimiento-bus}}
-\begin{tabular}{|c|l|l|}
+Red Pitaya.\label{t:intro-hw-rendimiento-bus}}\\
+
 \hline \encabezado \textbf{\#} & \textbf{Etapa} & \textbf{Ciclos requeridos}
   \\ \hline
-1 & AXI + \codigo{axi4\_slave} & 2--4 \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline \encabezado \textbf{\#} & \textbf{Etapa} & \textbf{Ciclos requeridos}
+  \\ \hline
+\endhead
+1 & AXI + \codigo{axi4\_slave} & 2--4 \\* \sincorte\hline
 2 & CDC ida (\emph{toggle} + 2--3 \emph{flops}) & 4--5 \\ \hline
 3 & Esclavo & 1--5 \\ \hline
-4 & CDC vuelta & 4--5 \\ \hline
+4 & CDC vuelta & 4--5 \\* \sincorte\hline
   & \textbf{Total} & \textbf{$\sim$12--20} $\approx$
     \qtyrange{100}{160}{\nano\second} \\ \hline
-\end{tabular}
-\end{table}
+\end{longtable}
+\endgroup
 
 Estas latencias provienen de que los dos extremos no comparten reloj. Es una
 cuestión de \emph{trade-off}: no vale la pena quitar el problema de raíz si sincronizar
@@ -350,7 +407,7 @@ transferencia de escritura del parámetro \codigo{cfg\_amp\_max} (de dirección
   \item \emph{Master}: pone los valores de \codigo{addr} y \codigo{wdata} y levanta
     \codigo{wen} (ciclo~2).
   \item \emph{Slave}: ve el cambio en \codigo{wen} (\qty{35}{\nano\second} después) y
-    genera una operación de un ciclo (\textbf{estrobo}); en el flanco siguiente
+    genera una operación de un ciclo (\textbf{estrobo}), y en el flanco siguiente
     \codigo{cfg\_amp\_max} toma el valor de \codigo{wdata} (ciclo~8).
   \item \emph{Slave}: con la latencia fija del módulo, sube \codigo{sys\_ack}
     (ciclo~12).
@@ -360,7 +417,7 @@ transferencia de escritura del parámetro \codigo{cfg\_amp\_max} (de dirección
 \end{enumerate}
 
 En la lectura se mantienen los roles \emph{master}/\emph{slave} y la transacción es casi
-idéntica; se puede ver en la Fig.~\ref{f:intro-hw-lectura}. Sus diferencias son
+idéntica, y se puede ver en la Fig.~\ref{f:intro-hw-lectura}. Sus diferencias son
 las siguientes:
 \begin{enumerate}
   \item \emph{Master}: fija únicamente \codigo{addr} (no pone \codigo{wdata}) y
@@ -392,7 +449,7 @@ Es una tabla en la que se asocian \textbf{direcciones físicas y permisos de
 acceso} a los registros de control y de estado de un módulo. Los módulos
 empleados tienen dos clases de parámetros: los compartidos y los específicos de
 cada \emph{stream} de datos. Lo que suele hacerse es colocar las configuraciones
-compartidas en la base de la estructura y después la configuración de cada uno
+compartidas en las direcciones más bajas y después la configuración de cada uno
 de los bloques, de forma individual.
 
 Cada módulo tiene \textbf{su mapa de registros local}, que en la etapa de
@@ -461,14 +518,14 @@ entre el PS, el \codigo{axi4\_slave} y el \emph{slave}.
     fabrica el \codigo{ack} y responde con error
     (\codigo{SLVERR})~\cite{AMBAAXI,RedPitayaFPGA}, que el ARM recibe como un
     \emph{external abort}. Por eso un \emph{slave} tiene que hacer \codigo{ack} de toda
-    dirección de su \emph{slot}, mapeada o no; el \emph{timeout} es una red de seguridad, no
+    dirección de su \emph{slot}, mapeada o no. El \emph{timeout} es una red de seguridad, no
     parte del contrato.
   \item \textbf{Ráfagas y anchos incorrectos}: el \codigo{axi4\_slave} que
     conecta el bus \emph{custom} implementa una versión reducida de AXI: no acepta
     transferencias en ráfaga ni accesos anchos, sólo \codigo{LEN = 0} y
     \codigo{SIZE} de 2 o 4 bytes~\cite{AMBAAXI}. Cualquier otra transacción la
     rechaza con \codigo{SLVERR} sin que llegue al \emph{slave}. Esto es importante
-    porque limita las instrucciones que pueden usarse desde el PS; se expande
+    porque limita las instrucciones que pueden usarse desde el PS. Se expande
     este tema en la Sec.~\ref{S:sw-modos-fallo}.
 \end{enumerate}
 
@@ -483,25 +540,28 @@ la PL sólo con transacciones de 32~bits (Sec.~\ref{S:sw-api}).
 \subsection{Módulo de Configuración}
 \label{S:intro-hw-modulo-config}
 
-Los módulos implementados tienen un submódulo de configuración, por ejemplo
-\codigo{mt\_cfg}, \codigo{osc\_cfg} e \codigo{integration\_cfg}; en el MCA la
-misma lógica está dentro de \codigo{mca\_top}. Es el que \textbf{implementa el
+Cada uno de los módulos implementados cuenta con un submódulo de configuración:
+\codigo{mt\_cfg} en el multitrigger (Sec.~\ref{S:ap-mt-cfg}), \codigo{osc\_cfg}
+en el osciloscopio, \codigo{integration\_cfg} en la integración
+(Sec.~\ref{S:top-registros}) y, en el MCA, la misma lógica dentro de
+\codigo{mca\_top} (Sec.~\ref{S:ap-mca-mapa}). Es el que \textbf{implementa el
 acceso por un mapa de registros} y la transferencia al bus \textbf{\emph{custom}}.
-Todos repiten la misma estructura; en la Fig.~\ref{f:intro-hw-panorama-cfg} se
+Todos repiten la misma estructura, y en la Fig.~\ref{f:intro-hw-panorama-cfg} se
 presenta una versión tipo plantilla. Los bloques en gris son plantillas que
 contienen los elementos \emph{ad hoc} que requiera el diseño:
 \begin{itemize}
-  \item \textbf{Comandos}: generalmente generan señales de un ciclo de reloj que
-    arrancan un comando, representado por una FSM en el módulo.
+    \item \textbf{Comandos}: generalmente generan señales de un ciclo de reloj que
+    arrancan un comando. Cada comando sigue una serie de pasos, representada con
+    una FSM en el módulo.
   \item \textbf{Registros de configuración}: generalmente son señales lentas.
   \item \textbf{Identificación}: un número fijo en el HW con el que se puede
-    diagnosticar rápidamente si la carga del \emph{bitstream} en la placa fue exitosa;
+    diagnosticar rápidamente si la carga del \emph{bitstream} en la placa fue exitosa, y
     se lo utiliza para identificar el módulo y comprobar la versión.
   \item \textbf{Lógica}: el resto de los elementos que no entran en las
     categorías previas, por ejemplo los registros tipo \emph{snapshot}.
 \end{itemize}
-Los bloques en rojo claro representan bloques de RTL fijos para todos los
-módulos de configuración:
+\textbf{Los bloques en rojo claro representan bloques de RTL fijos} para todos
+los módulos de configuración:
 \begin{itemize}
   \item \textbf{Escritura}: un decodificador de dirección traduce el \emph{offset}
     (\codigo{sys\_addr[19:0]}) en la habilitación del registro que le
@@ -531,13 +591,8 @@ Red Pitaya.\label{f:intro-hw-panorama-cfg}}
 \end{figure}
 
 Una vez vistos los temas generales del diseño de HW, queda ver cómo se
-comprueba su funcionamiento: este es el dominio de la verificación.
-
-Los bancos de registros del diseño siguen esta plantilla:
-\codigo{mt\_cfg} en el multitrigger (Sec.~\ref{S:ap-mt-cfg}), \codigo{osc\_cfg}
-en el osciloscopio, \codigo{integration\_cfg} en la integración
-(Sec.~\ref{S:top-registros}) y, dentro de \codigo{mca\_top}, el del MCA
-(Sec.~\ref{S:ap-mca-mapa}).
+comprueba su funcionamiento: este es el dominio de la verificación
+(Sec.~\ref{S:intro-hw-verificacion}).
 
 % Bibliografía de este capítulo. Va al final del archivo, siempre.
 \bibliografiacapitulo

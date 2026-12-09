@@ -19,8 +19,8 @@ y (4) la verificación del hardware.
 \label{S:intro-hw-diseno-digital}
 
 En este apéndice se introducen las técnicas y conceptos esenciales para el
-diseño y la verificación de HW. Se comienza explicando los elementos de diseño;
-los pasos primordiales son los siguientes:
+diseño y la verificación de HW. Se comienza explicando los elementos de diseño.
+Los pasos primordiales son los siguientes:
 \begin{enumerate}
   \item Plantear el sistema a implementar o la posible mejora.
   \item Simular la situación con Monte-Carlo.
@@ -60,7 +60,7 @@ Fig.~\ref{f:intro-hw-tipos-control}.
 Esquemas de transferencia de datos entre PL y PS. (a) \emph{Fire and forget},
 \emph{master}: PL. Se tiene un flujo posiblemente constante de datos. (b) Sin
 \emph{feedback}, \emph{master}: PS. Esquema intermedio con validez limitada. (c) \emph{Handshake}
-completo, \emph{master}: PS. \emph{Handshake} de comunicación completo; en este caso
+completo, \emph{master}: PS. \emph{Handshake} de comunicación completo, en este caso
 implementado para \emph{slave} bloqueante (una única transacción en vuelo).
 \label{f:intro-hw-tipos-control}}
 \end{figure}
@@ -73,7 +73,7 @@ AXI4-Stream, por ejemplo, permite omitir la señal de vuelta \codigo{TREADY}, qu
 entonces se considera siempre en alto~\cite{AXIStream}.
 
 Generalmente estas comunicaciones se realizan por el mismo \textbf{canal
-físico}; la separación entre los distintos canales es lógica, porque cada uno
+físico}, y la separación entre los distintos canales es lógica, porque cada uno
 tiene una dirección física fija y distinta.
 
 Es importante ver que las flechas indican el sentido de la transferencia de
@@ -130,27 +130,34 @@ transferencia ocurre en el ciclo en que los dos están en
 alto~\citecap{AMBAAXI}{A3}.
 
 De manera que se identifican los esquemas \emph{fire and forget} y de
-\emph{handshake} completo como los válidos; se comparan en la
+\emph{handshake} completo como los válidos, y se comparan en la
 Tabla~\ref{t:intro-hw-transferencias}.
 
-\begin{table}[H]
-\centering
-\caption[Comparación de los esquemas de transferencia entre PL y PS]{%
-Comparación de los esquemas de transferencia de datos entre la PL y el
-PS.\label{t:intro-hw-transferencias}}
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.2\textwidth}%
+\begingroup
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{0.2\textwidth}%
   |>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X%
   |>{\raggedright\arraybackslash}p{0.12\textwidth}%
   |>{\raggedright\arraybackslash}X|}
+\caption[Comparación de los esquemas de transferencia entre PL y PS]{%
+Comparación de los esquemas de transferencia de datos entre la PL y el
+PS.\label{t:intro-hw-transferencias}}\\
+
 \hline \encabezado \textbf{Configuración} & \textbf{Confirmación de entrega} &
   \textbf{Control de flujo} & \textbf{Uso por control} & \textbf{Requisitos}
   \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline \encabezado \textbf{Configuración} & \textbf{Confirmación de entrega} &
+  \textbf{Control de flujo} & \textbf{Uso por control} & \textbf{Requisitos}
+  \\ \hline
+\endhead
 \emph{Handshake} completo (\emph{feedback} + \emph{ack}) & Sí & Sí (bloquea hasta \emph{match}) & 2 usos &
-  Ninguno adicional: es autocontenido \\ \hline
+  Ninguno adicional: es autocontenido \\* \sincorte\hline
 Sin \emph{ack} (\emph{fire and forget}) & No & No (mezclado lógicamente con los datos)
   & 0 & Eventos periódicos \\ \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+\endgroup
 
 A esto se le agrega la posibilidad de tener múltiples transacciones en vuelo
 mediante un \emph{pipelining} de la comunicación. Esto permite mantener alto el
@@ -204,28 +211,34 @@ principalmente a los siguientes elementos:
 \label{S:intro-hw-tecnicas}
 
 Hay una variedad de técnicas y herramientas para verificar tanto la
-funcionalidad como la factibilidad; en la Tabla~\ref{t:intro-hw-tecnicas}
+funcionalidad como la factibilidad. En la Tabla~\ref{t:intro-hw-tecnicas}
 aparece qué detecta cada una.
 
-\begin{table}[H]
-\centering
+\begingroup
+\begin{xltabular}{\textwidth}{|X|c|c|c|c|}
 \caption[Qué detecta cada técnica de verificación]{%
 Qué detecta cada una de las técnicas de verificación más empleadas.
-$^{*}$Sólo para las propiedades que se escriban.\label{t:intro-hw-tecnicas}}
-\begin{tabularx}{\textwidth}{|X|c|c|c|c|}
+$^{*}$Sólo para las propiedades que se escriban.\label{t:intro-hw-tecnicas}}\\
+
 \hline \encabezado & \textbf{Lint} & \textbf{STA} &
   \textbf{\emph{Golden model} + \emph{coverage}} & \textbf{Formal} \\ \hline
-Error de sintaxis & sí & no & sí & sí \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline \encabezado & \textbf{Lint} & \textbf{STA} &
+  \textbf{\emph{Golden model} + \emph{coverage}} & \textbf{Formal} \\ \hline
+\endhead
+Error de sintaxis & sí & no & sí & sí \\* \sincorte\hline
 \emph{Latch} inferido & \textbf{sí} & no & parcial & no \\ \hline
 Ancho que no coincide & \textbf{sí} & no & parcial & no \\ \hline
 \emph{Bug} funcional & no & no & \textbf{sí} & sí$^{*}$ \\ \hline
 Camino crítico & no & \textbf{sí} & no & no \\ \hline
 Cruce de dominios de reloj (CDC) & parcial & \textbf{no} & no & parcial
   \\ \hline
-Equivalencia RTL/netlist & no & no & parcial & \textbf{sí} \\ \hline
+Equivalencia RTL/netlist & no & no & parcial & \textbf{sí} \\* \sincorte\hline
 \textbf{Importancia} & Media & Crítica & Alta & Baja \\ \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+\endgroup
 
 Los puntos fuertes de cada técnica son:
 \begin{itemize}
@@ -242,11 +255,11 @@ Los puntos fuertes de cada técnica son:
     \textbf{funcione a nivel temporal}, es decir, que valga la abstracción
     sincrónica: que toda señal llegue a su registro dentro del período de
     reloj~\cite{Bhasker2009}. Los caminos entre relojes asincrónicos se
-    declaran como excepciones y no se analizan; por eso no detecta problemas de
+    declaran como excepciones y no se analizan. Por eso no detecta problemas de
     CDC.
   \item El \textbf{\emph{golden model}} (``modelo dorado'') es un modelo de referencia,
     escrito aparte y en un lenguaje de más alto nivel, contra el que se compara
-    la salida del RTL; asegura que el módulo \textbf{funciona a nivel de
+    la salida del RTL: asegura que el módulo \textbf{funciona a nivel de
     transacciones}~\cite{Bergeron2003}. El \emph{coverage} da una noción de
     cuánto del código o del espacio de señales se probó realmente.
   \item La verificación \textbf{formal} es una \textbf{demostración

@@ -17,29 +17,36 @@ Los criterios de selección de la plataforma, los detalles de la lógica program
 \section{Por Qué un Acelerador de Hardware en Lugar de un Microcontrolador}
 \label{S:hw-por-que-acelerador}
 
-La respuesta tiene múltiples razones; los dos factores decisivos son la
+La respuesta tiene múltiples razones: los dos factores decisivos son la
 \textbf{tasa de muestreo} y la \textbf{capacidad de procesamiento}. Se parte
 del criterio de diseño: ``el dispositivo debe ser capaz de \textbf{recuperar} pulsos
 con flancos del orden de los $\sim 100\,\text{ns}$''. Si se desean más de 10
 muestras en el flanco del pulso (\emph{samples per pulse}, $\text{spp}>10$), hay
 que muestrear a $10/100\,\text{ns} = 100$~MSPS o más para resolver su forma.
 
-\begin{table}[H]
-\centering
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}X|c|>{\centering\arraybackslash}p{0.2\textwidth}|>{\centering\arraybackslash}p{0.2\textwidth}|}
 \caption[Tasas de muestreo de los ADC de distintas plataformas]{%
 Comparación de las tasas de muestreo de los ADC de distintas
-plataformas~\cite{STM32H723,STM32F407}.\label{t:hw-tasas}}
-\small
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|c|>{\centering\arraybackslash}p{0.2\textwidth}|>{\centering\arraybackslash}p{0.2\textwidth}|}
+plataformas~\cite{STM32H723,STM32F407}.\label{t:hw-tasas}}\\
+
 \hline
 \encabezado \textbf{Tasa de muestreo} & \textbf{Período}
   & \textbf{Muestras en el flanco de 100~ns} & \textbf{Muestras en un pulso de 300~ns} \\ \hline
-\textbf{125 MSPS} (Red Pitaya) & 8~ns & \textbf{$\sim$12} & \textbf{$\sim$37} \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline
+\encabezado \textbf{Tasa de muestreo} & \textbf{Período}
+  & \textbf{Muestras en el flanco de 100~ns} & \textbf{Muestras en un pulso de 300~ns} \\ \hline
+\endhead
+\textbf{125 MSPS} (Red Pitaya) & 8~ns & \textbf{$\sim$12} & \textbf{$\sim$37} \\* \sincorte\hline
 5 MSPS (ADC de 12 bits del STM32H723/733) & 200~ns & 0,5 & 1,5 \\ \hline
-3,6 MSPS (ADC de 16 bits del STM32H7) & 278~ns & 0,36 & $\sim$1 \\ \hline
+3,6 MSPS (ADC de 16 bits del STM32H7) & 278~ns & 0,36 & $\sim$1 \\* \sincorte\hline
 2,4 MSPS (STM32F407) & 417~ns & 0,24 & 0,72 \\ \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+\endgroup
 
 Ni siquiera entrelazando los tres ADC del STM32F407 (7,2~MSPS) se llega a una
 muestra por flanco. Por eso los analizadores multicanal basados en µC recurren a
@@ -50,42 +57,50 @@ del pulso, pero es la solución adecuada si el spp es bajo. Si en cambio
 se analiza la \textbf{cantidad de ciclos de reloj disponibles por
 muestra}, se obtiene lo presentado en la Tabla~\ref{t:hw-plataformas}.
 
-\begin{table}[H]
-\centering
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.1\textwidth}|>{\raggedright\arraybackslash}p{0.11\textwidth}|Y|Y|Y|}
 \caption[Comparación de plataformas: reloj, ciclos por muestra y ADC]{%
 Comparación de plataformas: reloj, ciclos de reloj disponibles por muestra si la
 entrada fuera de 125~MSPS, ADC integrado y tasas típicas de
 trabajo~\cite{STM32F407,STM32H723,TMS320F2837xD,RedPitayaDocs}.
-\label{t:hw-plataformas}}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.1\textwidth}|>{\raggedright\arraybackslash}p{0.11\textwidth}|Y|Y|Y|}
+\label{t:hw-plataformas}}\\
+
 \hline
 \encabezado \textbf{Plataforma} & \textbf{Tipo} & \textbf{Reloj}
   & \textbf{Ciclos por muestra (a 125~MSPS)} & \textbf{ADC}
   & \textbf{Tasas típicas de trabajo} \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline
+\encabezado \textbf{Plataforma} & \textbf{Tipo} & \textbf{Reloj}
+  & \textbf{Ciclos por muestra (a 125~MSPS)} & \textbf{ADC}
+  & \textbf{Tasas típicas de trabajo} \\ \hline
+\endhead
 \textbf{Cortex-M4F} (STM32F407) & µC & 168~MHz & 1,3
   & integrado: 12 bits, 2,4~MSPS (7,2~MSPS entrelazando 3 ADC)
-  & audio de 48--192~kHz; MCA con detector de pico analógico \\ \hline
+  & audio de 48--192~kHz, MCA con detector de pico analógico \\* \sincorte\hline
 \textbf{Cortex-M7} (STM32H723/733) & µC & 480~MHz & 3,8
-  & integrado: 16 bits a 3,6~MSPS; 12 bits a 5~MSPS
+  & integrado: 16 bits a 3,6~MSPS o 12 bits a 5~MSPS
   & MCA digital a 3,6~MSPS con pulsos de µs \\ \hline
 \textbf{TI C2000} (F28379D) & µC (DSC) & 200~MHz, 800~MIPS
   & 1,6 por núcleo (6,4 instrucciones sumando 2 núcleos y 2 CLA)
-  & integrado: 16 bits a 1,1~MSPS; 12 bits a 3,5~MSPS
-  & lazos de control de 10--100~kHz \\ \hline
+  & integrado: 16 bits a 1,1~MSPS o 12 bits a 3,5~MSPS
+  & lazos de control de 10--100~kHz \\* \sincorte\hline
 \textbf{Red Pitaya STEMlab 125-14} & SoC: FPGA + 2~$\times$ Cortex-A9
   & 125~MHz (PL) · 667~MHz (PS)
   & PL: 1, pero en cada ciclo ejecuta todas las etapas a la vez · PS: 5,3 por
     núcleo
   & externo: LTC2145, 14 bits, 125~MSPS
   & \textbf{125~MSPS sostenidos, 2 canales} \\ \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+\endgroup
 
 Si se supone que cada canal de muestreo dispone de todo el tiempo de ejecución,
-pueden estimarse las operaciones que requiere cada muestra; la suma aproximada se
+pueden estimarse las operaciones que requiere cada muestra. La suma aproximada se
 presenta en la Tabla~\ref{t:hw-ops}. Con 4 ciclos por muestra, a un µC sólo le
 alcanza para leer el dato y guardarlo en memoria, sin nada del procesamiento que
 se busca en este proyecto. La estimación además es optimista: supone una
@@ -93,17 +108,23 @@ operación por ciclo, sin saltos mal predichos ni esperas de memoria. Con los do
 canales son entre 46 y 56 operaciones por par de muestras, es decir, unas
 6--7~Gop/s a 125~MSPS.
 
-\begin{table}[H]
-\centering
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{|X|c|}
 \caption[Operaciones por muestra del procesamiento en un µC]{%
 Estimación a primer orden de la cantidad de operaciones por muestra que
-requeriría el procesamiento de este proyecto en un µC.\label{t:hw-ops}}
-\small
-\begin{tabularx}{\textwidth}{|X|c|}
+requeriría el procesamiento de este proyecto en un µC.\label{t:hw-ops}}\\
+
 \hline
 \encabezado \textbf{Etapa (por muestra, por canal)} & \textbf{Operaciones aprox.} \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline
+\encabezado \textbf{Etapa (por muestra, por canal)} & \textbf{Operaciones aprox.} \\ \hline
+\endhead
 \textbf{Lectura de la muestra} (cargar desde el \emph{buffer} del DMA y avanzar el
-  puntero) & \textbf{2} \\ \hline
+  puntero) & \textbf{2} \\* \sincorte\hline
 Línea de base: acumular, desplazar y restar & 3 \\ \hline
 Discriminación con histéresis (umbrales de cruce y de cierre) & 2--3 \\ \hline
 Seguimiento del pico (comparar y actualizar, guardar \emph{t\_peak}) & 2--3 \\ \hline
@@ -112,10 +133,10 @@ Largo de la ventana y cierre (contador más 2 comparaciones) & 3 \\ \hline
 Fuentes de disparo (flancos y niveles) y escudo/veto & 4--6 \\ \hline
 Contadores de diagnóstico y marca de tiempo & 2--3 \\ \hline
 \textbf{Guardado de la muestra} (escribir en el \emph{buffer} de captura y avanzar el
-  índice) & \textbf{2} \\ \hline
+  índice) & \textbf{2} \\* \sincorte\hline
 \textbf{Total} & \textbf{$\sim$23--28 por muestra} \\ \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+\endgroup
 
 Acá aparece la ventaja principal de la FPGA: hace \textbf{todas} esas
 operaciones \textbf{a la vez}, cada una en su propia etapa del \emph{pipeline}, y por
@@ -238,7 +259,7 @@ Línea de tiempo con las principales arquitecturas de HW programable.
 \end{figure}
 
 En la Sec.~\ref{S:ap-hw-criterios} se encuentra una tabla exhaustiva de los
-criterios de elección de la plataforma de HW~\cite{Crockett2014}; las categorías
+criterios de elección de la plataforma de HW~\cite{Crockett2014}. Las categorías
 principales son recursos computacionales, factores comerciales, facilidad de diseño y desarrollo, características físicas del dispositivo y flexibilidad. En la
 Fig.~\ref{f:hw-familias-fpgas}(a) se muestran algunas familias de plataformas y
 su aplicabilidad en los ejes capacidad del dispositivo (eje x) vs.\ la dificultad
@@ -266,7 +287,7 @@ este proyecto. A continuación se la describe en mayor detalle.
 
 Una plataforma es un sistema especificado, con documentación y soporte, que
 puede utilizarse como herramienta para resolver un problema. Este proyecto
-utiliza la Red Pitaya STEMlab 125-14; en la Fig.~\ref{f:hw-overview-pitaya} se
+utiliza la Red Pitaya STEMlab 125-14. En la Fig.~\ref{f:hw-overview-pitaya} se
 presenta una breve descripción de la placa. El chip cuadrado del centro, debajo
 del disipador, es el SoC Zynq-7000: constituye el elemento central de
 procesamiento de la plataforma, y a su alrededor están el resto de los
@@ -286,22 +307,31 @@ FPGA, las características del ADC, el tamaño de la RAM y la cantidad de
 conectores digitales. En la Tabla~\ref{t:hw-modelos-pitaya} se presenta una
 descripción general de las capacidades de las distintas placas.
 
-\begin{table}[H]
-\centering
-\caption[Especificaciones de las placas Red Pitaya más comunes]{%
-Especificaciones generales de las placas Red Pitaya más
-comunes~\cite{RedPitayaDocs}.\label{t:hw-modelos-pitaya}}
+\begingroup
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \newcolumntype{Y}{>{\centering\arraybackslash}X}
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.165\textwidth}|Y|Y|Y|Y|Y|Y|}
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{0.165\textwidth}|Y|Y|Y|Y|Y|Y|}
+\caption[Especificaciones de las placas Red Pitaya más comunes]{%
+Especificaciones generales de las placas Red Pitaya más
+comunes~\cite{RedPitayaDocs}.\label{t:hw-modelos-pitaya}}\\
+
 \hline
 \encabezado \textbf{Característica} & \textbf{STEMlab 125-10}
   & \textbf{STEMlab 125-14} & \textbf{STEMlab 125-14 Z7020}
   & \textbf{STEMlab 125-14 4-Input} & \textbf{SDRlab 122-16}
   & \textbf{SIGNALlab 250-12} \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline
+\encabezado \textbf{Característica} & \textbf{STEMlab 125-10}
+  & \textbf{STEMlab 125-14} & \textbf{STEMlab 125-14 Z7020}
+  & \textbf{STEMlab 125-14 4-Input} & \textbf{SDRlab 122-16}
+  & \textbf{SIGNALlab 250-12} \\ \hline
+\endhead
 SoC & Zynq 7010 & \textbf{Zynq 7010} & Zynq 7020 & Zynq 7020 & Zynq 7020
-  & Zynq 7020 (grado -3) \\ \hline
+  & Zynq 7020 (grado -3) \\* \sincorte\hline
 RAM DDR3 & 256~MB & \textbf{512~MB} & 512~MB & 512~MB & 512~MB & 1~GB \\ \hline
 ADC & 2~$\times$ 10 bit & \textbf{2~$\times$ 14 bit} & 2~$\times$ 14 bit
   & \textbf{4~$\times$ 14 bit} & 2~$\times$ 16 bit & 2~$\times$ 12 bit \\ \hline
@@ -316,13 +346,13 @@ DAC & 2~$\times$ 10 bit & \textbf{2~$\times$ 14 bit} & 2~$\times$ 14 bit & ---
 Tasa DAC & 125~MS/s & \textbf{125~MS/s} & 125~MS/s & --- & 122,88~MS/s
   & 250~MS/s \\ \hline
 GPIO (E1) & 16 & \textbf{16} & 22 & 22 & 22 & 19 \\ \hline
-Ethernet & 1~Gbit & \textbf{1~Gbit} & 1~Gbit & 1~Gbit & 1~Gbit & 1~Gbit \\ \hline
+Ethernet & 1~Gbit & \textbf{1~Gbit} & 1~Gbit & 1~Gbit & 1~Gbit & 1~Gbit \\* \sincorte\hline
 USB & USB-A 2.0 & \textbf{USB-A 2.0} & USB-A 2.0 & USB-A 2.0 & USB-A 2.0
   & 2~$\times$ USB-A 2.0 \\ \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+\endgroup
 
-En la Sec.~\ref{S:hw-perifericos} se resumen los periféricos; la
+En la Sec.~\ref{S:hw-perifericos} se resumen los periféricos. La
 descripción comienza por el protagonista del sistema, en la Sec.~\ref{S:hw-soc}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -331,7 +361,7 @@ descripción comienza por el protagonista del sistema, en la Sec.~\ref{S:hw-soc}
 
 Cuando se requería un hilo de trabajo secuencial y programable en una FPGA, se
 sintetizaba un procesador sobre su \emph{fabric}. Estos procesadores se denominan
-\emph{softcore} porque se construyen con los bloques maleables del \emph{fabric}; su
+\emph{softcore} porque se construyen con los bloques maleables del \emph{fabric}. Su
 contrapunto son los \emph{hardcore}, implementados como ASIC, con una
 funcionalidad completamente fijada por el fabricante.
 
@@ -354,7 +384,7 @@ eran la forma habitual de agregarle uno a una FPGA, y se siguen usando
 
 Esto dice algo muy importante de la estructura del HW: siempre que se quiere
 un elemento de control, se lo puede sintetizar de manera independiente. Y esto
-ocurre muy a menudo; por ejemplo, cuando se necesita mover grandes cantidades de
+ocurre muy a menudo: por ejemplo, cuando se necesita mover grandes cantidades de
 datos en paquetes y de manera no continua, se define un subsistema de memoria
 llamado DMA, \emph{Direct Memory Access}, el cual toma el rol del CPU pero para
 transferencias de datos. Este sería un acelerador pero de transferencia de
@@ -363,10 +393,10 @@ datos.
 El problema principal de los \emph{softcores} es el rendimiento. En la
 Fig.~\ref{f:hw-softcore}(b) se compara el rendimiento del \textbf{mejor caso} de
 tres familias de procesadores: en rosa el ARM Cortex-A9, el presente en este
-trabajo; en gris el PowerPC de la Virtex-5, un procesador duro embebido en el
-\emph{fabric}; y en azul oscuro tres \emph{softcores}. Entre 2002 y 2010 hubo varias FPGA con
+trabajo. En gris el PowerPC de la Virtex-5, un procesador duro embebido en el
+\emph{fabric}. En azul oscuro tres \emph{softcores}. Entre 2002 y 2010 hubo varias FPGA con
 procesadores duros de este tipo (PowerPC 405 y 440 en las Virtex-II
-Pro~\cite{DS083}, Virtex-4 FX y Virtex-5 FXT~\cite{UG200}); el Zynq-7000 (2011)
+Pro~\cite{DS083}, Virtex-4 FX y Virtex-5 FXT~\cite{UG200}). El Zynq-7000 (2011)
 fue un paso más, con un sistema de procesamiento completo en el mismo chip.
 
 \begin{figure}[H]
@@ -385,7 +415,7 @@ ZynqBook~\citefig{Crockett2014}{4.3}.\label{f:hw-softcore}}
 \end{figure}
 
 El punto a notar es que el Cortex-A9 doble rinde, en el mejor caso, entre 16 y
-24 veces lo que un \emph{softcore}; los dos núcleos de la placa, a 667~MHz, rinden unas
+24 veces lo que un \emph{softcore}. Los dos núcleos de la placa, a 667~MHz, rinden unas
 12 veces lo que un MicroBlaze. Un \emph{softcore} con MMU, como el MicroBlaze, también
 puede correr Linux~\cite{UG984}: lo que cambia con el \emph{hardcore} es el
 rendimiento, que alcanza para que el sistema deje de trabajar como un
@@ -443,36 +473,43 @@ Parte de la potencia de la FPGA es su flexibilidad, que se obtiene mediante la
 Tabla~\ref{t:hw-recursos-pl} se presentan los recursos de los dos Zynq de la
 familia Red Pitaya.
 
-\begin{table}[H]
-\centering
+\begingroup
+\small
+\begin{longtable}{|l|r|r|c|}
 \caption[Recursos lógicos de los Zynq de las placas Red Pitaya]{%
 Recursos lógicos de los dos Zynq presentes en las placas Red
-Pitaya~\cite{DS190}.\label{t:hw-recursos-pl}}
-\small
-\begin{tabular}{|l|r|r|c|}
+Pitaya~\cite{DS190}.\label{t:hw-recursos-pl}}\\
+
 \hline
 \encabezado \textbf{Recurso de la PL} & \textbf{XC7Z010} & \textbf{XC7Z020}
   & \textbf{$\times$} \\ \hline
-Celdas lógicas (unidad comercial, $\approx$ 1,6 LUT6) & 28\,k & 85\,k & 3,0 \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline
+\encabezado \textbf{Recurso de la PL} & \textbf{XC7Z010} & \textbf{XC7Z020}
+  & \textbf{$\times$} \\ \hline
+\endhead
+Celdas lógicas (unidad comercial, $\approx$ 1,6 LUT6) & 28\,k & 85\,k & 3,0 \\* \sincorte\hline
 CLB & 2\,200 & 6\,650 & 3,0 \\ \hline
 \emph{Slices} (2 por CLB) & 4\,400 & 13\,300 & 3,0 \\ \hline
 LUT6 & 17\,600 & 53\,200 & 3,0 \\ \hline
 Flip-flops & 35\,200 & 106\,400 & 3,0 \\ \hline
 Block RAM (RAMB36) & 60 (2,1~Mb) & 140 (4,9~Mb) & 2,3 \\ \hline
-DSP48E1 & 80 & 220 & 2,75 \\ \hline
+DSP48E1 & 80 & 220 & 2,75 \\* \sincorte\hline
 PLL / MMCM & 2 / 2 & 4 / 4 & 2 \\ \hline
-\end{tabular}
-\end{table}
+\end{longtable}
+\endgroup
 
 El bloque básico del tejido lógico es el \textbf{\emph{Configurable Logic Block}
 (CLB)}~\cite{UG474}. Cada CLB contiene \textbf{dos \emph{slices}} y se conecta
 al resto del dispositivo a través de una \textbf{matriz de conmutación}
 (\emph{switch matrix}), que es su único acceso a la red de interconexión
-general; en la Sec.~\ref{S:ap-hw-clb} se describen más detalles. Estos
+general. En la Sec.~\ref{S:ap-hw-clb} se describen más detalles. Estos
 bloques están distribuidos por el cuerpo de la FPGA. En la
 Fig.~\ref{f:hw-bloques-fpga}(b) se ve el \emph{fabric} en forma de L: la esquina
 faltante del rectángulo del die la ocupa físicamente el PS. El tejido está
-organizado en filas y columnas de dimensiones cuantizadas; dentro de esa grilla
+organizado en filas y columnas de dimensiones cuantizadas, y dentro de esa grilla
 se colocan bloques del mismo tipo a lo largo de columnas enteras (una columna de
 CLB, una columna de Block RAM, una columna de DSP), y las columnas están
 separadas por canales de interconexión a los que se accede por las matrices de
@@ -491,18 +528,24 @@ Además del \emph{fabric} genérico, la arquitectura incorpora bloques duros
 con LUT. En la Tabla~\ref{t:hw-hardmacros} se presentan los que se utilizaron
 para este proyecto.
 
-\begin{table}[H]
-\centering
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{0.2\textwidth}|}
 \caption[\emph{Hard macros} especializadas dentro de la PL del Zynq]{%
 \emph{Hard macros} especializadas dentro de la PL del
-Zynq~\cite{UG473,UG479,UG472,UG471,UG480}.\label{t:hw-hardmacros}}
-\small
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{0.2\textwidth}|}
+Zynq~\cite{UG473,UG479,UG472,UG471,UG480}.\label{t:hw-hardmacros}}\\
+
 \hline
 \encabezado \textbf{Recurso} & \textbf{Qué es} & \textbf{Presentes en XC7Z010} \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline
+\encabezado \textbf{Recurso} & \textbf{Qué es} & \textbf{Presentes en XC7Z010} \\ \hline
+\endhead
 \textbf{Block RAM} & Memorias de 36~Kb, divisibles en dos de 18~Kb, de
   \textbf{doble puerto verdadero}, con ancho de palabra configurable y modo FIFO
-  integrado & 60 bloques (2,1~Mb) \\ \hline
+  integrado & 60 bloques (2,1~Mb) \\* \sincorte\hline
 \textbf{DSP48E1} & Pre-sumador + multiplicador con signo de \textbf{25~$\times$
   18 bits} + acumulador de 48 bits, encadenables entre sí sin pasar por el
   tejido & 80 \\ \hline
@@ -513,11 +556,11 @@ Zynq~\cite{UG473,UG479,UG472,UG471,UG480}.\label{t:hw-hardmacros}}
 \textbf{IOB} & bloques de entrada/salida, con registros propios
   (ILOGIC/OLOGIC), serializadores (ISERDES/OSERDES), dobladores de tasa
   (IDDR/ODDR) y líneas de retardo calibradas (IDELAY) & 100 pines utilizables
-  \\ \hline
+  \\* \sincorte\hline
 \textbf{XADC} & ADC de 12 bits y 1~MS/s integrado, con sensores internos de
   temperatura y tensión & 1 \\ \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+\endgroup
 
 En esta aplicación se usan tanto los recursos de entrada a la PL, con las
 conexiones del ADC, como los de salida de la PL, con la conexión al PS. Se
@@ -560,39 +603,46 @@ Tabla~\ref{t:hw-axi}. Las mayores diferencias son el \textbf{\emph{throughput} m
 obtenible}, la \textbf{latencia de acceso} y la cantidad de conexiones
 disponibles.
 
-\begin{table}[H]
-\centering
-\caption[Propiedades de las interconexiones AXI entre el PS y la PL]{%
-Propiedades de las interconexiones AXI entre el PS y la PL~\cite{UG585}. El
-esclavo de Red Pitaya está en su repositorio~\cite{RedPitayaFPGA}.
-\label{t:hw-axi}}
+\begingroup
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.13\textwidth}|Y|Y|Y|Y|}
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{0.13\textwidth}|Y|Y|Y|Y|}
+\caption[Propiedades de las interconexiones AXI entre el PS y la PL]{%
+Propiedades de las interconexiones AXI entre el PS y la PL~\cite{UG585}. El
+esclavo de Red Pitaya está en su repositorio~\cite{RedPitayaFPGA}.
+\label{t:hw-axi}}\\
+
 \hline
 \encabezado & \codigo{M\_AXI\_GP} & \codigo{S\_AXI\_GP} & \codigo{S\_AXI\_HP}
   & \codigo{S\_AXI\_ACP} \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline
+\encabezado & \codigo{M\_AXI\_GP} & \codigo{S\_AXI\_GP} & \codigo{S\_AXI\_HP}
+  & \codigo{S\_AXI\_ACP} \\ \hline
+\endhead
 \textbf{Ancho de bus} & 32 bit & 32 bit & \textbf{64 bit} (configurable 32/64)
-  & 64 bit \\ \hline
+  & 64 bit \\* \sincorte\hline
 \textbf{Techo teórico} & 32~b $\times$ 150~MHz = \textbf{600~MB/s} & 600~MB/s
   & 64~b $\times$ 150~MHz = \textbf{1200~MB/s} por puerto & 1200~MB/s \\ \hline
 \textbf{Ráfagas} & las admite AXI, \textbf{pero el esclavo de Red Pitaya no}
   & sí & \textbf{sí}, hasta 16 \emph{beats}, con FIFO de lectura y de escritura
   & sí \\ \hline
-\textbf{Caso de uso típico} & \textbf{registros de control y estado}; lecturas
+\textbf{Caso de uso típico} & \textbf{registros de control y estado}, lecturas
   chicas y esporádicas & que la PL acceda a periféricos del PS u OCM
   & \textbf{volcado masivo a DDR}: captura de ADC, video, DMA
-  & acelerador que comparte estructuras con el CPU sin invalidar caché \\ \hline
+  & acelerador que comparte estructuras con el CPU sin invalidar caché \\* \sincorte\hline
 Cantidad disponibles & 2 & 2 & 4 & 1 \\ \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+\endgroup
 
 Para conectar múltiples puntos entre sí con una topología modificable se suelen
 utilizar IP dedicadas, los \emph{interconnects} de Xilinx~\cite{PG059}. La
 versión más empleada es el \textbf{\emph{crossbar}}, que puede observarse en la
 Fig.~\ref{f:hw-topologia}(a): tiene una forma ``matricial'', con filas, columnas
-y un interruptor en cada intersección que conecta ese vértice; canalizando bien
+y un interruptor en cada intersección que conecta ese vértice. Canalizando bien
 las transacciones pueden conectarse varios pares de elementos de forma
 simultánea. En la Fig.~\ref{f:hw-topologia}(b) se presenta la topología
 estrella, que necesita muchas menos trazas a nivel de silicio pero sólo puede
@@ -617,22 +667,28 @@ trazas en la DDR sin pasar por la CPU (Sec.~\ref{S:osc-anillo-eventos}).
 ARMv7 (la arquitectura del Cortex-A9, Sec.~\ref{S:hw-cortex-a9}) distingue tres \textbf{tipos de memoria}, y el tipo lo fija la tabla de
 páginas de la \emph{Memory Management Unit} (MMU):
 
-\begin{table}[H]
-\centering
-\caption[Modelo de memoria de ARMv7]{%
-Modelo de memoria de ARMv7~\cite{DDI0406C}.\label{t:hw-modelo-memoria}}
+\begingroup
 \small
-\begin{tabularx}{\textwidth}{|l|X|}
+\begin{xltabular}{\textwidth}{|l|X|}
+\caption[Modelo de memoria de ARMv7]{%
+Modelo de memoria de ARMv7~\cite{DDI0406C}.\label{t:hw-modelo-memoria}}\\
+
 \hline
 \encabezado \textbf{Tipo} & \textbf{Qué permite el procesador} \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline
+\encabezado \textbf{Tipo} & \textbf{Qué permite el procesador} \\ \hline
+\endhead
 \textbf{Normal} & reordenar, fusionar, especular, cachear, leer de más
-  (\emph{prefetch}) \\ \hline
+  (\emph{prefetch}) \\* \sincorte\hline
 \textbf{\emph{Device}} & sin reordenamiento entre accesos, sin fusión, sin
-  especulación, sin acceso adelantado \\ \hline
+  especulación, sin acceso adelantado \\* \sincorte\hline
 \textbf{\emph{Strongly-ordered}} & como \emph{Device}, y además el acceso no se completa
   hasta llegar al destino \\ \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+\endgroup
 
 Esto es importante porque los registros de la PL se acceden con un tipo de
 memoria sin caché: \textbf{\emph{Device}} si los mapea un \emph{driver} del \emph{kernel}
@@ -670,7 +726,7 @@ dual, de 14~bits y 125~MS/s, con muestreo simultáneo de los dos canales y un
 rango de ±1~V (\emph{jumper} LV) o ±20~V (\emph{jumper} HV). La placa sale calibrada
 de fábrica, con los coeficientes guardados en una EEPROM. De los dos conectores
 de expansión, el E1 lleva las líneas digitales de 3,3~V que la PL puede usar
-como entradas o salidas; en este trabajo, \codigo{DIO0\_P} es la entrada de
+como entradas o salidas. En este trabajo, \codigo{DIO0\_P} es la entrada de
 \emph{trigger} externo, que el multitrigger usa como fuente de disparo o como veto
 del MCA. Los detalles del ADC, de la calibración y de los conectores se
 presentan en la Sec.~\ref{S:hw-adc}, la Sec.~\ref{S:hw-calibracion} y la

@@ -16,7 +16,7 @@ Las marcas de solape no miran la señal sino los disparos del MT: un pulso que e
 MT no disparó, por ejemplo porque llegó durante su re-armado, no deja marca. Se
 calculan en dos lugares. Lo que se sabe al abrir lo decide \codigo{mca\_window},
 una sola vez para todas las ranuras, y se registra junto con la muestra del
-disparo; lo que pasa durante la ventana lo anota cada ranura. Las distancias se
+disparo, mientras que lo que pasa durante la ventana lo anota cada ranura. Las distancias se
 cuentan en muestras válidas y saturan en \codigo{0xFFFF}.
 \begin{itemize}
   \item \textbf{Distancia al disparo anterior, \codigo{dt\_prev}.}
@@ -51,7 +51,7 @@ bits \{\codigo{perdido}[5], \codigo{adentro}[4], \codigo{otras}[3:0]\}. Las usan
 la elección de la forma del banco, que compara las distancias contra los
 umbrales de cada forma, y el discriminador o el software, que pueden descartar
 los eventos marcados. \codigo{dt\_next} sólo ve disparos dentro de la ventana,
-así que un vecino que llega después del cierre no aparece; por eso los umbrales
+así que un vecino que llega después del cierre no aparece. Por eso los umbrales
 $\text{después}_f$ del banco no pueden superar a \codigo{gate\_long}, y el bit
 31 de \codigo{cfg\_n\_formas} avisa si alguno lo hace.
 
@@ -136,7 +136,7 @@ diferencias con la versión actual son:
     $x$, con umbral e histéresis. Se sacó porque no puede ver un pulso montado
     sobre la cola de otro: la señal nunca baja del umbral entre los dos, y ver
     esos pulsos es para lo que están las ranuras. En las primeras versiones el
-    Schmitt era el único, y la publicación, bloqueante; el disparo externo y la
+    Schmitt era el único, y la publicación, bloqueante. El disparo externo y la
     cola entraron después.
   \item \textbf{Quién cierra.} La compuerta fija o la histéresis: el cruce de
     bajada, o un largo máximo, que se contaba como apilamiento. Ya en esta
@@ -151,7 +151,7 @@ diferencias con la versión actual son:
     muestras tarde respecto del pie del pulso, así que la ventana perdía la
     subida. El retardo \codigo{mca\_delay} entró junto con las ranuras.
   \item \textbf{Seis \emph{features}.} El pico, la integral, las dos de forma, el largo
-    y el tiempo al pico; no había trapecio ni marcas de solape.
+    y el tiempo al pico. No había trapecio ni marcas de solape.
 \end{itemize}
 
 \begin{figure}[H]
@@ -174,14 +174,14 @@ que da el ADC. Esto claramente mantiene bajo el error de cuantización, pero est
 no es el término de error dominante en este sistema.
 
 La \textbf{resolución máxima} del sistema está dada por la cuantización del
-código de representación digital; según el modelo de la placa, la
+código de representación digital. Según el modelo de la placa, la
 precisión varía. Para la \textbf{Z10 es de 14 bits}, mientras que las
 placas especializadas en SDR (\emph{software defined radio}) presentan 16 bits.
 Sin embargo, la cantidad de canales tiene sentido una vez que se analiza
 la resolución efectiva, que \textbf{se fija por la SNR de la señal digitalizada}:
 esta determina el poder resolutivo de las mediciones. Generalmente conviene ver
 la \textbf{resolución efectiva} del sistema y elegir una resolución que asegure
-que por \textbf{pico FWHM se tengan al menos 4} bines; esto se explica con la
+que por \textbf{pico FWHM se tengan al menos 4} bines. Esto se explica con la
 corrección de Sheppard en la Sec.~\ref{S:implmca-fisher-bineado}.
 
 Esto tiene sentido si se hace el cálculo del presupuesto, que presenta el
@@ -193,7 +193,7 @@ siguiente cálculo:
   \label{e:ap-mca-memoria}
 \end{equation}
 Mientras que la memoria máxima está fija por el \textbf{recurso de memoria
-empleado por el sistema}; en la Sec.~\ref{S:ap-mca-presupuesto} se analizan los recursos
+empleado por el sistema}. En la Sec.~\ref{S:ap-mca-presupuesto} se analizan los recursos
 presentes.
 
 \subsection{Presupuesto de Memoria por Canal}
@@ -209,7 +209,7 @@ de LUT6 y de RAMB36.
 Recursos de memoria presentes en la plataforma. De izquierda a derecha crece la
 capacidad de cada tipo: la memoria distribuida en las LUT (hasta 1~kb por
 bloque), la Block RAM (cientos de kb), la UltraRAM y la memoria externa. En la
-Zynq-7000 de la Red Pitaya la PL tiene sólo las dos primeras; la UltraRAM es de
+Zynq-7000 de la Red Pitaya la PL tiene sólo las dos primeras: la UltraRAM es de
 la familia UltraScale, y la memoria externa es la DDR, del lado del
 PS.\label{f:ap-mca-memoria}}
 \end{figure}
@@ -220,30 +220,36 @@ memoria se pueden leer o escribir de manera simultánea, y a su disposición,
 distribuida o como HIP.
 
 % En la nota la tabla tiene una columna "Tamano total" vacía; no se transcribe.
-\begin{table}[H]
-\centering
+\begingroup
+\begin{longtable}{|l|r|r|r|}
 \caption[Recursos lógicos de la PL en los Zynq de Red Pitaya]{%
 Recursos lógicos de la PL en los dos Zynq de la familia Red Pitaya: el XC7Z010,
 de la placa utilizada, y el XC7Z020, de las variantes más grandes. La columna
-$\times$ es la razón entre los dos.\label{t:ap-mca-recursos}}
-\begin{tabular}{|l|r|r|r|}
+$\times$ es la razón entre los dos.\label{t:ap-mca-recursos}}\\
+
 \hline \encabezado \textbf{Recurso de la PL} & \textbf{XC7Z010} &
   \textbf{XC7Z020} & $\boldsymbol{\times}$ \\ \hline
-LUT6 & 17\,600 & 53\,200 & 3,0 \\ \hline
-Flip-flops & 35\,200 & 106\,400 & 3,0 \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline \encabezado \textbf{Recurso de la PL} & \textbf{XC7Z010} &
+  \textbf{XC7Z020} & $\boldsymbol{\times}$ \\ \hline
+\endhead
+LUT6 & 17\,600 & 53\,200 & 3,0 \\* \sincorte\hline
+Flip-flops & 35\,200 & 106\,400 & 3,0 \\* \sincorte\hline
 Block RAM (RAMB36) & 60 (2,1~Mb) & 140 (4,9~Mb) & 2,3 \\ \hline
-\end{tabular}
-\end{table}
+\end{longtable}
+\endgroup
 
 Como consideración fundamental del diseño se tomaron \textbf{anchos de contadores
 de 32 bits}. Esto significa que con una \textbf{tasa de medición de 100~kcps}
 concentrados en un pico, \textbf{saturar un bin lleva $\sim$12 horas}. Esta
 decisión se justifica porque la alineación en potencias de dos es extremadamente
-importante en una implementación barata; las alternativas son anchos de 16 o 64
+importante en una implementación barata: las alternativas son anchos de 16 o 64
 bits.
 
 El salto mayor en órdenes de magnitud en resolución y en el tamaño de los
-contadores se obtiene a partir de \textbf{utilizar memoria \emph{off-chip}}; esto es
+contadores se obtiene a partir de \textbf{utilizar memoria \emph{off-chip}}. Esto es
 especialmente bueno para aumentar la resolución del histograma. El costo está en
 la complejidad del \emph{buffering} y de la transferencia mediante el protocolo AXI a
 la RAM, pero estas metodologías permiten \emph{throughputs} suficientes para tasas
@@ -252,7 +258,7 @@ altas.
 \section{Poder Resolutivo de Fisher en la Elección del Bineado}
 \label{S:implmca-fisher-bineado}
 
-Aumentar la cantidad de bines permite discriminar con mejor precisión; este
+Aumentar la cantidad de bines permite discriminar con mejor precisión, pero este
 aumento de la precisión está acotado por el código digital empleado, si
 se considera
 \begin{equation}
@@ -263,18 +269,23 @@ donde $\Delta$ es el ancho de cuantización. Con $\Delta = 1$ canal, la inflaci�
 de $\sigma$ depende sólo de cuántos canales entran en un FWHM
 (Tabla~\ref{t:ap-mca-inflacion}).
 
-\begin{table}[H]
-\centering
+\begingroup
+\begin{longtable}{|l|c|c|c|c|c|}
 \caption[Inflación de $\sigma$ según los canales por FWHM]{%
 Inflación de $\sigma$ por la cuantización según la cantidad de canales por
-FWHM.\label{t:ap-mca-inflacion}}
-\begin{tabular}{|l|c|c|c|c|c|}
+FWHM.\label{t:ap-mca-inflacion}}\\
+
 \hline \encabezado \textbf{Canales / FWHM} & 1 & 2 & 4 & 8 & 16 \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline \encabezado \textbf{Canales / FWHM} & 1 & 2 & 4 & 8 & 16 \\ \hline
+\endhead
 $\sigma$ inflado & \qty{20.9}{\percent} & \qty{5.6}{\percent} &
   \textbf{\qty{1.4}{\percent}} & \qty{0.36}{\percent} & \qty{0.09}{\percent}
   \\ \hline
-\end{tabular}
-\end{table}
+\end{longtable}
+\endgroup
 
 De forma que se suelen pedir al menos 4 canales por FWHM, para no aumentar
 $\sigma_{ef}$ en mucho más de un \qty{1}{\percent}.
@@ -328,73 +339,73 @@ reservados: se escriben sin efecto y se leen en cero.\label{t:ap-mca-regmap}}
 \endhead
 \codigo{0x000} & R & \codigo{MAGIC} & \codigo{0x4D434132} =
   \codigo{\textquotedbl MCA2\textquotedbl}, el mapa de las ranuras \\ \hline
-\codigo{0x004} & R & \codigo{CAPS} & \codigo{[0]} espectro 1D; \codigo{[1]} mapa
-  2D; \codigo{[2]} banco de trapecios \\ \hline
+\codigo{0x004} & R & \codigo{CAPS} & \codigo{[0]} espectro 1D \newline \codigo{[1]} mapa
+  2D \newline \codigo{[2]} banco de trapecios \\ \hline
 \codigo{0x008} & R & \codigo{WIDTHS} & \codigo{\{PSD\_AW[23:16], H2\_AW[15:8],
   H\_AW[7:0]\}} \\ \hline
-\codigo{0x00C} & RW & \codigo{CTRL} & \codigo{[0]} \emph{run}; \codigo{[1]} \emph{clear}
-  (pulso, autolimpiante): borra histogramas, contadores y relojes;
+\codigo{0x00C} & RW & \codigo{CTRL} & \codigo{[0]} \emph{run} \newline \codigo{[1]} \emph{clear}
+  (pulso, autolimpiante): borra histogramas, contadores y relojes \newline
   \codigo{[8]} canal (0 IN1, 1 IN2) \\ \hline
-\codigo{0x010} & R & \codigo{STATUS} & \codigo{[0]} \codigo{clear\_busy};
-  \codigo{[1]} \codigo{busy} (alguna ranura ocupada); \codigo{[2]} base
-  congelada demasiado tiempo; \codigo{[3]} veto; \codigo{[4]} disparo sin
-  re-armar; \codigo{[5]} alguna ranura libre; \codigo{[9:8]} ranuras ocupadas
+\codigo{0x010} & R & \codigo{STATUS} & \codigo{[0]} \codigo{clear\_busy} \newline
+  \codigo{[1]} \codigo{busy} (alguna ranura ocupada) \newline \codigo{[2]} base
+  congelada demasiado tiempo \newline \codigo{[3]} veto \newline \codigo{[4]} disparo sin
+  re-armar \newline \codigo{[5]} alguna ranura libre \newline \codigo{[9:8]} ranuras ocupadas
   \\ \hline
-\codigo{0x0A8} & R & \codigo{FULL} & \codigo{[0]} \codigo{full\_1d};
+\codigo{0x0A8} & R & \codigo{FULL} & \codigo{[0]} \codigo{full\_1d} \newline
   \codigo{[1]} \codigo{full\_2d}. Pegajosos: sólo los limpia \codigo{clear}
   \\ \hline
 \codigo{0x01C} & RW & \codigo{cfg\_baseline} & \codigo{[13:0]} línea de base
   fija, con signo \\ \hline
-\codigo{0x020} & RW & \codigo{cfg\_bl\_ctrl} & \codigo{[0]} seguidor IIR;
-  \codigo{[7:4]} $k$, constante de tiempo $2^k$; \codigo{[31:16]} \emph{holdoff}, en
+\codigo{0x020} & RW & \codigo{cfg\_bl\_ctrl} & \codigo{[0]} seguidor IIR \newline
+  \codigo{[7:4]} $k$, constante de tiempo $2^k$ \newline \codigo{[31:16]} \emph{holdoff}, en
   muestras \\ \hline
 \codigo{0x024} & R & \codigo{baseline\_now} & la línea de base que se está
   restando \\ \hline
 \codigo{0x030}, \codigo{0x034} & RW & \codigo{cfg\_amp\_min/max} &
   \codigo{[15:0]} ventana de amplitud \\ \hline
 \codigo{0x038} & RW & \codigo{cfg\_amp\_src} & \codigo{[0]} amplitud de la
-  ventana (0 pico, 1 integral); \codigo{[12:8]} \codigo{q\_shift} de
+  ventana (0 pico, 1 integral) \newline \codigo{[12:8]} \codigo{q\_shift} de
   \codigo{F\_INT}. Escribirlo también elige \codigo{F\_PEAK} o \codigo{F\_INT}
   para el eje 1D y el x del 2D \\ \hline
-\codigo{0x03C}, \codigo{0x040} & RW & --- & sin efecto; se conservan por
+\codigo{0x03C}, \codigo{0x040} & RW & --- & sin efecto, y se conservan por
   compatibilidad \\ \hline
 \codigo{0x044} & RW & \codigo{cfg\_dec} & \codigo{[15:0]} decimación propia del
   MCA (1 = sin decimar) \\ \hline
 \codigo{0x04C} & RW & \codigo{cfg\_gate\_len} & \codigo{[15:0]} compuerta
-  corta; \codigo{[31:16]} compuerta larga, en muestras desde el disparo
+  corta \newline \codigo{[31:16]} compuerta larga, en muestras desde el disparo
   \\ \hline
 \codigo{0x120} & RW & \codigo{cfg\_n\_acc} & \codigo{[2:0]} ranuras habilitadas
   (0 se toma como 1) \\ \hline
 \codigo{0x124} & RW & \codigo{cfg\_pre\_dly} & \codigo{[6:0]} retardo de la
   muestra respecto del disparo, en ciclos \\ \hline
-\codigo{0x128} & RW & \codigo{cfg\_trap\_km} & forma 0: \codigo{[9:0]} $k$;
+\codigo{0x128} & RW & \codigo{cfg\_trap\_km} & forma 0: \codigo{[9:0]} $k$ \newline
   \codigo{[25:16]} $m$. Escribirlo reinicia el estado del banco \\ \hline
 \codigo{0x12C} & RW & \codigo{cfg\_trap\_mq} & \codigo{[19:0]} constante
   polo-cero, $16\,M$, común a todas las formas. Escribirlo reinicia el estado
   del banco \\ \hline
 \codigo{0x130} & RW & \codigo{cfg\_trap\_med} & forma 0: \codigo{[15:0]}
-  \codigo{off}; \codigo{[18:16]} \codigo{lw}; \codigo{[29:24]} escala
-  \codigo{sh}; \codigo{[31]} (R) la región de la meseta entra en la compuerta
+  \codigo{off} \newline \codigo{[18:16]} \codigo{lw} \newline \codigo{[29:24]} escala
+  \codigo{sh} \newline \codigo{[31]} (R) la región de la meseta entra en la compuerta
   \\ \hline
 \codigo{0x134} & RW & \codigo{cfg\_n\_formas} & \codigo{[2:0]} formas que se
-  usan; \codigo{[10:8]} (R) formas sintetizadas; \codigo{[31]} (R) los umbrales
+  usan \newline \codigo{[10:8]} (R) formas sintetizadas \newline \codigo{[31]} (R) los umbrales
   después de las formas en uso no superan la compuerta larga \\ \hline
 \codigo{0x180}+16$\cdot$f & RW & \codigo{FORMA\_KM} f & como \codigo{0x128},
-  para la forma f; la forma 0 es \codigo{0x128} \\ \hline
+  para la forma f, y la forma 0 es \codigo{0x128} \\ \hline
 \codigo{0x184}+16$\cdot$f & RW & \codigo{FORMA\_MED} f & como \codigo{0x130},
-  para la forma f; la forma 0 es \codigo{0x130} \\ \hline
+  para la forma f, y la forma 0 es \codigo{0x130} \\ \hline
 \codigo{0x188}+16$\cdot$f & RW & \codigo{FORMA\_UMBR} f & \codigo{[15:0]}
-  antes; \codigo{[31:16]} después: la forma f se elige si antes $\le$
+  antes \newline \codigo{[31:16]} después: la forma f se elige si antes $\le$
   \codigo{F\_DTPREV} y después $\le$ \codigo{F\_DTNEXT} \\ \hline
 \codigo{0x090} & RW & \codigo{cfg\_hist\_sel} & \emph{feature} de cada eje:
-  \codigo{[3:0]} 1D; \codigo{[7:4]} x del 2D; \codigo{[11:8]} y del 2D
+  \codigo{[3:0]} 1D \newline \codigo{[7:4]} x del 2D \newline \codigo{[11:8]} y del 2D
   \\ \hline
-\codigo{0x094} & RW & \codigo{cfg\_zoom\_1d} & \codigo{[3:0]} $z$;
-  \codigo{[15:8]} $k$; $z = 0$ es el rango completo \\ \hline
+\codigo{0x094} & RW & \codigo{cfg\_zoom\_1d} & \codigo{[3:0]} $z$ \newline
+  \codigo{[15:8]} $k$, y $z = 0$ es el rango completo \\ \hline
 \codigo{0x0B8}, \codigo{0x0BC} & RW & \codigo{cfg\_zoom\_2dx/2dy} & ídem, para
   los dos ejes del 2D \\ \hline
-\codigo{0x098} & RW & \codigo{cfg\_discr\_ctrl} & \codigo{[0]} habilita;
-  \codigo{[1]} acepta afuera del intervalo; \codigo{[7:4]} \emph{feature} \\ \hline
+\codigo{0x098} & RW & \codigo{cfg\_discr\_ctrl} & \codigo{[0]} habilita \newline
+  \codigo{[1]} acepta afuera del intervalo \newline \codigo{[7:4]} \emph{feature} \\ \hline
 \codigo{0x09C}, \codigo{0x0A0} & RW & \codigo{cfg\_discr\_min}/\allowbreak\codigo{max} &
   \codigo{[15:0]} intervalo del discriminador \\ \hline
 \codigo{0x0A4} & RW & \codigo{cfg\_hist\_ctrl} & \codigo{[0]}
@@ -436,12 +447,12 @@ reservados: se escriben sin efecto y se leen en cero.\label{t:ap-mca-regmap}}
 \codigo{0x0F4} & R & \codigo{cnt\_lost\_active} & perdidos sin ranura libre,
   con todas midiendo \\ \hline
 \codigo{0x0F8} & R & \codigo{cnt\_lost\_veto} & perdidos por el veto \\ \hline
-\codigo{0x110} & R & \codigo{cnt\_win} & ventanas abiertas; igual a
+\codigo{0x110} & R & \codigo{cnt\_win} & ventanas abiertas, igual a
   \codigo{cnt\_open} \\ \hline
 \codigo{0x118} & R & \codigo{cnt\_trig} & flancos de \codigo{trig\_i}, haya
   adquisición o no \\ \hline
 \codigo{0x10C} & R & \codigo{PUB\_OCC} & \codigo{[7:0]} ranuras cerradas
-  esperando al publicador; \codigo{[15:8]} su máximo; \codigo{[31:16]} número
+  esperando al publicador \newline \codigo{[15:8]} su máximo \newline \codigo{[31:16]} número
   de la última ventana publicada \\ \hline
 \codigo{0x11C} & R & \codigo{N\_ACC} & ranuras sintetizadas \\ \hline
 \codigo{0x080}--\codigo{0x08C} & R & último evento & amplitud, forma, $Q_{tot}$

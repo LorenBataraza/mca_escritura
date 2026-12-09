@@ -6,11 +6,11 @@
 \graphicspath{{figs/cap12/}{figs/comunes/}}
 
 \begin{destacado}
-Este capítulo comienza con un recorrido del sistema completo, desde el ADC
-hasta la PC, y luego describe (1) qué es y qué incluye un módulo de integración, (2) el
-módulo base original de Red Pitaya, versión 0.94, en el que se basa este trabajo, y los
-cambios aplicados y (3) los posibles caminos que puede tener el
-\emph{datapath}~\cite{RedPitayaFPGA}. Los registros de integración se presentan en
+Este capítulo comienza con el camino que sigue una muestra a través del sistema
+completo, desde el ADC hasta el archivo en la PC, y luego describe (1) qué es y
+qué incluye un módulo de integración, (2) el módulo base original de Red Pitaya,
+versión 0.94, en el que se basa este trabajo, (3) los cambios aplicados y (4)
+los posibles caminos que puede tener el \emph{datapath}~\cite{RedPitayaFPGA}. Los registros de integración se presentan en
 el Apéndice~\ref{C:ap-top}.
 \end{destacado}
 
@@ -19,58 +19,56 @@ el Apéndice~\ref{C:ap-top}.
 \label{S:top-camino-datos}
 
 Antes de describir el módulo de integración y cada módulo por separado, se
-recorre el sistema completo siguiendo el camino de una muestra, desde la entrada
-analógica hasta el archivo en el que se guarda (Fig.~\ref{f:top-sistema}).
+recorre el \emph{datapath} del sistema completo (Fig.~\ref{f:top-sistema}).
 
 \begin{figure}[H]
 \centering\includegraphics[width=\textwidth]{cap12_sistema_camino_datos}
 \caption[Camino de datos del sistema]{%
 Vista simplificada del sistema: el camino de una muestra desde el ADC hasta la
 PC. Después del acondicionamiento, cada consumidor toma la muestra de la etapa
-que necesita, y el multitrigger entrega un disparo común al MCA y al
-osciloscopio. La información sale de la PL por dos caminos independientes: el de
-control (GP0 y el bus de registros), por el que el PS lee el espectro y los
-contadores del MCA y configura todos los módulos, y el de datos (HP2), por el
-que el osciloscopio escribe las trazas en el anillo de la DDR sin pasar por la
-CPU. El detalle de la cadena y de los selectores se presenta en la
+que necesita, y el MT entrega un disparo común al MCA y al OSC. La información
+sale de la PL por dos caminos independientes: el bus \emph{custom} (GP0), por el
+que el PS lee el espectro y los contadores del MCA y configura todos los
+módulos, y el puerto HP2, por el que el OSC escribe las trazas en el anillo de
+la DDR sin pasar por la CPU. El detalle de la cadena y de los selectores se presenta en la
 Fig.~\ref{f:top-datapath}.\label{f:top-sistema}}
 \end{figure}
 
 El ADC entrega una muestra de 14~bits por canal en cada ciclo de
 \qty{125}{\mega\hertz}. Una única cadena de acondicionamiento por canal corrige
-la ganancia y el \emph{offset} (calibración) y, de forma opcional, diezma y
+la ganancia y el \emph{offset} (calibración, Sec.~\ref{S:hw-calibracion}) y, de forma opcional, diezma y
 retarda la señal. En lugar de las muestras del ADC, la cadena puede tomar los
-pulsos del generador interno (\codigo{gen\_pulsos}); este lazo digital es el que
+pulsos del generador interno (\codigo{gen\_pulsos}). Este lazo digital es el que
 se usa para caracterizar el procesamiento sin la etapa analógica.
 
 Los consumidores no tienen una cadena propia: cada uno toma la muestra de uno
-de los nodos de la cadena mediante un selector configurable por software. Sin
+de los nodos de la cadena mediante un selector configurable por software (los
+detalles aparecen en la Sec.~\ref{S:top-datapath}). Sin
 configurar nada, cada consumidor recibe la misma señal que en el diseño original
 de Red Pitaya.
 
 El multitrigger (Cap.~\ref{C:multitrigger}) observa la señal y las fuentes
-externas y genera el disparo que marca el comienzo de cada evento. Ese disparo
-es común: lo reciben a la vez el MCA y el osciloscopio, de modo que ambos ven
+externas y genera el disparo que marca el comienzo de cada evento.
+\textbf{Ese disparo es común}: lo reciben a la vez el MCA y el osciloscopio, de modo que ambos ven
 los mismos eventos. Al MCA le entrega además el veto y el estado de re-armado
 del disparo.
 
-A partir del disparo, la información sigue dos caminos de datos independientes,
+A partir del disparo, la información sigue dos caminos independientes,
 que no compiten entre sí:
 \begin{itemize}
   \item El \textbf{MCA} (Cap.~\ref{C:implmca}) mide cada evento en una de sus
     ranuras, calcula sus estadísticos y los acumula en un histograma dentro de
     la memoria de bloque de la PL. El PS lee sólo el resultado, el espectro y
-    los contadores, por el \textbf{camino de control}: el puerto GP0 y el bus de
-    registros de Red Pitaya, palabra por palabra.
-  \item El \textbf{osciloscopio por eventos} (Cap.~\ref{C:osc}) copia la ventana
-    de muestras de cada evento a un casillero del anillo en la DDR por el
-    \textbf{camino de datos}: el puerto HP2, en ráfagas de 64~bits y sin
-    intervención del procesador. El PS lee los casilleros completos
+        los contadores, por el \textbf{bus \emph{custom}}: el puerto GP0 y el bus
+    de registros de Red Pitaya, palabra por palabra.
+  \item El \textbf{OSC} (Cap.~\ref{C:osc}) copia la ventana de muestras de cada
+    evento a un casillero del anillo en la DDR por el \textbf{puerto HP2}, en
+    ráfagas de 64~bits y sin intervención del procesador. El PS lee los casilleros completos
     directamente de la memoria.
 \end{itemize}
-Como el histograma se acumula en la PL, la tasa que acepta el MCA no depende de
-la velocidad del PS; la del osciloscopio, en cambio, sí, porque el PS debe leer
-y guardar cada traza.
+Como el histograma se acumula en la PL, \textbf{la tasa que acepta el MCA no
+depende de la velocidad del PS}. La del OSC, en cambio, sí, porque el PS debe
+leer y guardar cada traza.
 
 En el PS, la API de captura (\codigo{libmca}, con su interfaz en Python)
 configura los módulos, lee los espectros y los casilleros del anillo y los
@@ -78,10 +76,29 @@ guarda en archivos. Un servidor de red la expone a la aplicación gráfica, que
 corre en una PC (Apéndice~\ref{C:sw}).
 
 %==============================================================================
-\section{Punto de Partida y Evolución}
+\section{Motivos del Módulo de Integración}
+\label{S:top-sistema-base}
+
+Este es el archivo cabecera (TOP) del diseño, y es el responsable de:
+\begin{itemize}
+  \item Tener como entradas y salidas las interfaces de los periféricos
+    externos.
+  \item Instanciar macros de recursos de \emph{clock} y macros de periféricos
+    empleados, por ejemplo el PS.
+  \item Armar las \textbf{redes de reloj} (\emph{clock domains}) y las
+    \textbf{redes de \emph{reset}} (\emph{reset domains}).
+    \item \textbf{Instanciar los módulos e interconectarlos}: es el que reúne
+    todos los módulos en la representación de más alto nivel del hardware. Todo
+    lo que se describe en los capítulos siguientes existe como una instancia
+    dentro de él.
+  \item \textbf{Instanciar el bus interno} e interconectarlo mediante un \emph{bridge}
+    al PS.
+\end{itemize}
+
+\subsection{Punto de Partida y Evolución}
 \label{S:top-punto-partida}
 
-El proyecto de Red Pitaya (versión 0.94) trae un
+El proyecto original de Red Pitaya (versión 0.94) trae un
 módulo de integración, \codigo{red\_pitaya\_top}, armado para su aplicación de
 osciloscopio y generador de señales: instancia el PS, el osciloscopio, el
 generador arbitrario (ASG), el PID y el ecualizador, cada uno en un
@@ -102,24 +119,37 @@ en todos, lo que dio origen a \codigo{integration\_cfg}. El lazo digital, que
 reemplaza la entrada del ADC por el generador de pulsos, se agregó para aislar
 el error del procesamiento del de la etapa analógica.
 
-%==============================================================================
-\section{Sistema Base de Red Pitaya: Módulo de Integración}
-\label{S:top-sistema-base}
+\subsection{Cambios Realizados en el Módulo de Integración Original}
+\label{S:top-cambios}
 
-Este es el archivo cabecera (TOP) del diseño, y es el responsable de:
-\begin{itemize}
-  \item Tener como entradas y salidas las interfaces de los periféricos
-    externos.
-  \item Instanciar macros de recursos de \emph{clock} y macros de periféricos
-    empleados, por ejemplo el PS.
-  \item Armar las \textbf{redes de reloj} (\emph{clock domains}) y las
-    \textbf{redes de \emph{reset}} (\emph{reset domains}).
-  \item \textbf{Instanciar los módulos e interconectarlos}.
-  \item \textbf{Instanciar el bus interno} e interconectarlo mediante un \emph{bridge}
-    al PS.
-\end{itemize}
+\begin{sloppypar}
+El TOP de este trabajo, \codigo{event\_ring\_red\_pitaya\_top}, parte del TOP del proyecto
+(\codigo{red\_pitaya\_top}, el de Red Pitaya con el osciloscopio ya
+reemplazado por \codigo{rp\_scope\_mt\_com}). Las diferencias son:
+\end{sloppypar}
+\begin{enumerate}
+  \item \textbf{El MCA en el \emph{slot} 7} (\codigo{0x4070\_0000}).
+  \item \textbf{Sin ecualizador} (\codigo{EN\_FILT = 0}): su lazo IIR no cierra
+    \emph{timing} a \qty{125}{\mega\hertz}.
+  \item \textbf{Sin generador arbitrario (ASG)} en el \emph{slot} 2. Su lugar lo
+    comparten dos módulos, que reparte \codigo{sys\_bus\_split}: el
+    \codigo{event\_ring} (\codigo{0x4020\_0000}), que escribe sus ventanas a la
+    DDR por HP2, y \codigo{gen\_pulsos} (\codigo{0x4021\_0000}), que maneja la
+    entrada del DAC y la fuente de disparo ASG del multitrigger.
+  \item \textbf{Sin captura del OSC a DDR} (\codigo{EN\_AXI = 0}): la reemplaza
+    el \codigo{event\_ring}, y HP0 y HP1 quedan en cero. La captura por BRAM del
+    OSC sigue.
+  \item \textbf{Sin PID} en el \emph{slot} 3, que no se usa en este flujo. En su lugar
+    va el multitrigger, que en \codigo{red\_pitaya\_top} ocupa el \emph{slot} 7.
+  \item \textbf{\codigo{integration\_cfg} en el \emph{slot} 6} y un selector de nodo por
+    consumidor en el \emph{datapath} (Sec.~\ref{S:top-registros}).
+\end{enumerate}
 
-\subsection{Vista General del Módulo de Integración}
+Se conservan a propósito la lista de puertos y los nombres de instancia
+\codigo{i\_ams} y \codigo{sys\_bus\_interconnect}, porque las restricciones del
+XDC se enganchan por esos nombres.
+
+\subsection{Vista General del Módulo de Integración Final}
 \label{S:top-vista-general}
 
 La documentación oficial~\cite{RedPitayaDocs} presenta el esquema ASCII del
@@ -162,41 +192,35 @@ Fig.~\ref{f:top-panorama} y está constituido por los siguientes subsistemas:
 \centering\includegraphics{cap12_panorama_top}
 \caption[Diagrama general del TOP del sistema]{%
 Diagrama general del TOP del sistema. Los pines físicos quedan en el borde.
-Control: GP0 $\rightarrow$ \codigo{sys\_bus}. Datos: \codigo{event\_ring\_top}
-$\rightarrow$ HP2 $\rightarrow$ DDR, sin pasar por el ARM; la captura del OSC a
-DDR no está (\codigo{EN\_AXI=0}) y \codigo{axi0/1\_sys} quedan en cero.
-\codigo{NOMBRE=valor}: parámetros con que el padre instancia el bloque (se
-omiten los que sólo pasan el del padre sin cambio). En \codigo{integration\_cfg}
-se muestran 4 de sus 21. Las etiquetas con reloj marcan los bloques que no
-corren en \codigo{adc\_clk}, o que podrían confundirse: \codigo{axi\_master}
-está dentro del PS pero corre en \codigo{adc\_clk}. \codigo{CDC} marca los
-cruces que necesitan sincronizador: el \emph{interconnect}, uno por \emph{slot}, entre
-\codigo{fclk[0]} y \codigo{adc\_clk}, que tienen la misma frecuencia nominal
-pero salen de osciladores distintos, y los puertos GP0 y HP, que cruza el propio
-PS. El \emph{slot} 2 lo comparten el \codigo{event\_ring} (\codigo{0x4020\_0000}) y
-\codigo{gen\_pulsos} (\codigo{0x4021\_0000}), que maneja el DAC, la fuente ASG
-del multitrigger y, con \codigo{digital\_loop[0]}, la entrada de la cadena en
-lugar del ADC.\label{f:top-panorama}}
+\codigo{NOMBRE=valor} son los parámetros con que se instancia cada bloque. Las
+etiquetas con reloj marcan los bloques que no corren en \codigo{adc\_clk}, y
+\codigo{CDC}, los cruces que necesitan sincronizador.\label{f:top-panorama}}
 \end{figure}
 
-\begin{table}[H]
-\centering
+\begingroup
+\small
+\begin{xltabular}{\textwidth}{|c|l|>{\raggedright\arraybackslash}X%
+  |>{\raggedright\arraybackslash}p{0.22\textwidth}|}
 \caption[Regiones del bus \emph{custom}]{%
 Regiones del bus \emph{custom} en \codigo{event\_ring\_red\_pitaya\_top}. Los \emph{slots} 1
 y 3 son dos buses de la misma instancia, \codigo{rp\_scope\_mt\_com}, que expone
 por separado los registros del osciloscopio y los del multitrigger. El \emph{slot} 2
 lo reparte \codigo{sys\_bus\_split}: los 64~kB de \codigo{0x4021\_0000} van a
-\codigo{gen\_pulsos} y el resto al \codigo{event\_ring}.\label{t:top-slots}}
-\small
-\begin{tabularx}{\textwidth}{|c|l|>{\raggedright\arraybackslash}X%
-  |>{\raggedright\arraybackslash}p{0.22\textwidth}|}
+\codigo{gen\_pulsos} y el resto al \codigo{event\_ring}.\label{t:top-slots}}\\
+
 \hline \encabezado \textbf{\emph{Slot}} & \textbf{Base} & \textbf{Módulo} &
   \textbf{Origen} \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline \encabezado \textbf{\emph{Slot}} & \textbf{Base} & \textbf{Módulo} &
+  \textbf{Origen} \\ \hline
+\endhead
 0 & \codigo{0x4000\_0000} & \codigo{red\_pitaya\_hk}: LEDs, DIO y lazo digital
-  & Red Pitaya \\ \hline
+  & Red Pitaya \\* \sincorte\hline
 1 & \codigo{0x4010\_0000} & osciloscopio (\codigo{rp\_scope\_mt\_com}) & Red
   Pitaya, modificado \\ \hline
-2 & \codigo{0x4020\_0000} & \codigo{event\_ring} en \codigo{0x4020\_0000};
+2 & \codigo{0x4020\_0000} & \codigo{event\_ring} en \codigo{0x4020\_0000} y
   \codigo{gen\_pulsos} en \codigo{0x4021\_0000} & propio, en lugar del ASG
   \\ \hline
 3 & \codigo{0x4030\_0000} & multitrigger (\codigo{rp\_scope\_mt\_com}) &
@@ -206,10 +230,10 @@ lo reparte \codigo{sys\_bus\_split}: los 64~kB de \codigo{0x4021\_0000} van a
 5 & \codigo{0x4050\_0000} & \codigo{red\_pitaya\_daisy}: enlace serie por los
   conectores SATA & Red Pitaya \\ \hline
 6 & \codigo{0x4060\_0000} & \codigo{integration\_cfg}: identificación y ruteo &
-  propio \\ \hline
+  propio \\* \sincorte\hline
 7 & \codigo{0x4070\_0000} & MCA (\codigo{mca\_top}) & propio \\ \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+\endgroup
 
 Al expandir el \codigo{sys\_bus\_interconnect}
 (Fig.~\ref{f:top-interconnect}), se ve que toma \codigo{addr[22:20]} y lo
@@ -226,84 +250,59 @@ estrella en la que \codigo{axi4\_slave} es el único maestro y los ocho \emph{sl
 los esclavos.\label{f:top-interconnect}}
 \end{figure}
 
-\subsection{Cambios Realizados en el Módulo de Integración Original}
-\label{S:top-cambios}
-
-\begin{sloppypar}
-El TOP de este trabajo, \codigo{event\_ring\_red\_pitaya\_top}, parte del TOP del proyecto
-(\codigo{red\_pitaya\_top}, el de Red Pitaya con el osciloscopio ya
-reemplazado por \codigo{rp\_scope\_mt\_com}). Las diferencias son:
-\end{sloppypar}
-\begin{enumerate}
-  \item \textbf{El MCA en el \emph{slot} 7} (\codigo{0x4070\_0000}).
-  \item \textbf{Sin ecualizador} (\codigo{EN\_FILT = 0}): su lazo IIR no cierra
-    \emph{timing} a \qty{125}{\mega\hertz}.
-  \item \textbf{Sin generador arbitrario (ASG)} en el \emph{slot} 2. Su lugar lo
-    comparten dos módulos, que reparte \codigo{sys\_bus\_split}: el
-    \codigo{event\_ring} (\codigo{0x4020\_0000}), que escribe sus ventanas a la
-    DDR por HP2, y \codigo{gen\_pulsos} (\codigo{0x4021\_0000}), que maneja la
-    entrada del DAC y la fuente de disparo ASG del multitrigger.
-  \item \textbf{Sin captura del OSC a DDR} (\codigo{EN\_AXI = 0}): la reemplaza
-    el \codigo{event\_ring}, y HP0 y HP1 quedan en cero. La captura por BRAM del
-    OSC sigue.
-  \item \textbf{Sin PID} en el \emph{slot} 3, que no se usa en este flujo. En su lugar
-    va el multitrigger, que en \codigo{red\_pitaya\_top} ocupa el \emph{slot} 7.
-  \item \textbf{\codigo{integration\_cfg} en el \emph{slot} 6} y un selector de nodo por
-    consumidor en el \emph{datapath} (Sec.~\ref{S:top-registros}).
-\end{enumerate}
-
-Se conservan a propósito la lista de puertos y los nombres de instancia
-\codigo{i\_ams} y \codigo{sys\_bus\_interconnect}, porque las restricciones del
-XDC se enganchan por esos nombres.
-
 \subsection{Redes de Reloj y de \emph{Reset}}
 \label{S:top-relojes}
 
-El TOP arma dos familias de relojes (Tabla~\ref{t:top-relojes}). La primera nace
+El TOP arma dos familias de relojes (Tabla~\ref{t:top-relojes}). La primera proviene
 del ADC: el oscilador de la placa maneja al ADC y entra a la PL, a
 \qty{125}{\mega\hertz}, por el par diferencial \codigo{adc\_clk\_i}. Con él se
 alimenta una PLL~\cite{UG472} (\codigo{red\_pitaya\_pll}), de la que salen, por
 \emph{buffers} globales (BUFG), el reloj de la adquisición, los del DAC y el del enlace
 serie. Todo el procesamiento propio (OSC, MT, MCA, \codigo{gen\_pulsos},
 \codigo{event\_ring} e \codigo{integration\_cfg}) corre en \codigo{adc\_clk},
-así que la muestra no cruza ningún dominio de reloj entre el ADC y el histograma
-o el anillo. También corre en \codigo{adc\_clk} el \codigo{axi\_master} de HP2,
-aunque esté dentro del módulo del PS. La segunda familia nace en el PS, que
-genera sus relojes con sus propios PLL a partir de otro oscilador:
-\codigo{fclk[0]}, de \qty{125}{\mega\hertz}, con el que corre el lado PS del
-bus, y \codigo{fclk[3]}, de \qty{200}{\mega\hertz}, que usa el enlace serie para
-los retardos de entrada (IDELAY). En la Fig.~\ref{f:top-panorama} cada bloque
+así que \textbf{la muestra no cruza ningún dominio de reloj} entre el ADC y el
+histograma o el anillo. También corre en \codigo{adc\_clk} el \codigo{axi\_master} de HP2,
+aunque esté dentro del módulo del PS. La segunda familia proviene del PS, que
+genera sus relojes con sus propios PLL a partir de otro oscilador. De ella se
+usa \codigo{fclk[0]}, de \qty{125}{\mega\hertz}, con el que corre el lado PS
+del bus. En la Fig.~\ref{f:top-panorama} cada bloque
 lleva su reloj cuando no es \codigo{adc\_clk}, y los cruces que necesitan
 sincronizador están marcados.
 
-\begin{table}[H]
-\centering
-\caption[Relojes del TOP]{%
-Relojes del TOP. Los de la PLL salen todos del reloj del ADC y guardan relación
-de fase entre sí; los del PS, no. La PLL genera además un reloj de PWM que en
-este TOP no usa ningún bloque: el PDM corre en \codigo{adc\_clk}. La recepción
-del enlace serie usa el reloj que llega del otro extremo por el cable
-SATA.\label{t:top-relojes}}
+\begingroup
 \small
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.25\textwidth}%
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{0.25\textwidth}%
   |>{\raggedright\arraybackslash}p{0.2\textwidth}|c%
   |>{\raggedright\arraybackslash}X|}
+\caption[Relojes del TOP]{%
+Relojes del TOP. Los de la PLL salen todos del reloj del ADC y guardan relación
+de fase entre sí, y los del PS, no. La PLL genera además un reloj de PWM que en
+este TOP no usa ningún bloque: el PDM corre en \codigo{adc\_clk}. La recepción
+del enlace serie usa el reloj que llega del otro extremo por el cable
+SATA.\label{t:top-relojes}}\\
+
 \hline \encabezado \textbf{Reloj} & \textbf{Frecuencia} & \textbf{Origen} &
   \textbf{Lo usa} \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline \encabezado \textbf{Reloj} & \textbf{Frecuencia} & \textbf{Origen} &
+  \textbf{Lo usa} \\ \hline
+\endhead
 \codigo{adc\_clk} & \qty{125}{\mega\hertz} & PLL & adquisición,
-  procesamiento, lado PL del bus y puerto HP2 \\ \hline
+  procesamiento, lado PL del bus y puerto HP2 \\* \sincorte\hline
 \codigo{dac\_clk\_1x} & \qty{125}{\mega\hertz} & PLL & DAC: datos de los dos
   canales intercalados, selección y \emph{reset} \\ \hline
-\codigo{dac\_clk\_2x}, \codigo{dac\_clk\_2p} & \qty{250}{\mega\hertz}; el
+\codigo{dac\_clk\_2x}, \codigo{dac\_clk\_2p} & \qty{250}{\mega\hertz}, el
   segundo, a $-45^\circ$ & PLL & DAC: escritura y reloj de salida \\ \hline
 \codigo{ser\_clk} & \qty{250}{\mega\hertz} & PLL & enlace serie
   (\codigo{red\_pitaya\_daisy}), transmisión \\ \hline
 \codigo{fclk[0]} & \qty{125}{\mega\hertz} & PS & lado PS del bus
-  (\codigo{axi4\_slave}) \\ \hline
+  (\codigo{axi4\_slave}) \\* \sincorte\hline
 \codigo{fclk[3]} & \qty{200}{\mega\hertz} & PS & retardos de entrada del enlace
   serie \\ \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+\endgroup
 
 Aunque \codigo{fclk[0]} y \codigo{adc\_clk} tienen la misma frecuencia nominal,
 no salen de la misma PLL: cada uno viene de su propio oscilador. Son relojes
@@ -312,21 +311,12 @@ cada oscilador tiene su tolerancia y su deriva, así que la fase entre los dos s
 corre lentamente y, con el tiempo, pasa por todos los valores. No se les puede
 suponer ninguna relación de fase fija, y el cruce necesita un sincronizador
 general, el mismo que haría falta entre dos relojes sin ninguna relación. Si
-salieran de la misma PLL serían sincrónicos y alcanzaría con el análisis de
-\emph{timing}, como pasa entre \codigo{adc\_clk} y los relojes del DAC.
+salieran de la misma PLL serían sincrónicos y alcanzaría con el análisis
+estático de \emph{timing} (STA, Sec.~\ref{S:intro-hw-tecnicas}), como pasa entre \codigo{adc\_clk} y los relojes del DAC.
 
-El cruce lo hace el \emph{interconnect}, con un \codigo{sys\_bus\_cdc} por \emph{slot} que pasa
-cada transacción de \codigo{fclk[0]} a \codigo{adc\_clk} y su respuesta de
-vuelta, por un \emph{handshake} con sincronizadores de varios
-flip-flops~\cite{Cummings2008}. Por eso el bus admite una transacción a la vez
-por \emph{slot} y cada acceso se lleva unos pocos ciclos. Las restricciones del XDC no
-suponen ninguna relación de fase entre los dos relojes: sólo acotan, a un
-período, el retardo del camino hasta el primer flip-flop de cada sincronizador.
-La respuesta de lectura cruza registrada: el esclavo deja el dato fijo en el
-ciclo del \emph{ack} y \codigo{sys\_bus\_cdc} lo congela antes de pasarlo al PS. Los
-otros dos cruces los resuelve el propio PS en sus puertos~\cite{UG585}: GP0
-corre en \codigo{fclk[0]} y HP2 en \codigo{adc\_clk}, y el PS pasa cada
-transacción a sus relojes internos.
+El cruce lo hace el \emph{interconnect}, con un \codigo{sys\_bus\_cdc} por
+\emph{slot} (Sec.~\ref{S:intro-hw-rendimiento-bus}). Por eso el bus admite una
+transacción a la vez por \emph{slot}.
 
 Cada dominio tiene su propio \emph{reset} (\codigo{adc\_rstn}, \codigo{dac\_rst},
 \codigo{dac\_axi\_rstn}, \codigo{pwm\_rstn}), registrado en su reloj. Todos salen
@@ -350,7 +340,7 @@ dentro de la integración.
 \emph{Datapath} del módulo de integración. Hay una sola cadena de acondicionado por
 canal (calibración, diezmado, retardo) con cuatro nodos (A a D). El OSC, el
 multitrigger y el MCA tienen cada uno su \codigo{dsp\_tap\_mux} 4:1, que elige
-en \emph{runtime} con su \codigo{ROUTE\_*}; cada entrada lleva su código de \emph{tap} (0 a 3)
+en \emph{runtime} con su \codigo{ROUTE\_*}. Cada entrada lleva su código de \emph{tap} (0 a 3)
 y la letra del nodo, y la 0 es el nodo nativo, el valor de \emph{reset}. El
 \codigo{event\_ring} no tiene selector: toma lo mismo que el MCA
 (\codigo{mca\_dat}). A la izquierda, el lazo digital: con
@@ -363,12 +353,12 @@ sólo al MCA.\label{f:top-datapath}}
 Hay una sola cadena de acondicionamiento por canal: calibración de ganancia y
 \emph{offset} (\codigo{rp\_scope\_calib}), diezmado (\codigo{rp\_decim}) y retardo de
 disparo (\codigo{rp\_delay}). El ecualizador del proyecto de Red Pitaya
-(\codigo{osc\_filter}) no está en el TOP de este trabajo (\codigo{EN\_FILT = 0}), porque su
-lazo IIR no cierra \emph{timing} a \qty{125}{\mega\hertz}, y tampoco la captura del OSC
-a DDR (\codigo{EN\_AXI = 0}), que reemplaza el \codigo{event\_ring}. Los
-consumidores (OSC, MT, MCA y \codigo{event\_ring}) no tienen una cadena cada
-uno: toman la muestra de uno de los cuatro nodos de esa misma cadena
-(Tabla~\ref{t:top-nodos}). Para eso el OSC, el MT y el MCA tienen cada uno su
+(\codigo{osc\_filter}) no está en el TOP de este trabajo (\codigo{EN\_FILT = 0}), porque en el diseño
+original de Red Pitaya su lazo IIR no cierra \emph{timing} a
+\qty{125}{\mega\hertz}, y tampoco la captura del OSC a DDR
+(\codigo{EN\_AXI = 0}), que reemplaza el \codigo{event\_ring}. Los consumidores
+(OSC, MT, MCA y \codigo{event\_ring}) comparten esa misma cadena: cada uno toma
+la muestra de uno de sus cuatro nodos (Tabla~\ref{t:top-nodos}). Para eso el OSC, el MT y el MCA tienen cada uno su
 propio selector 4:1, \codigo{dsp\_tap\_mux}, que el software configura en tiempo
 de ejecución con los registros \codigo{ROUTE\_*} de \codigo{integration\_cfg}.
 Son tres selectores independientes, no una matriz de conmutación. El
@@ -377,29 +367,35 @@ La entrada 0 de cada selector es el nodo \textbf{nativo}, el que el consumidor
 tenía cableado antes de que existiera el selector, y es el valor de \emph{reset}: sin
 configurar nada, el \emph{datapath} es idéntico al original.
 
-\begin{table}[H]
-\centering
-\caption[Nodos de la cadena de acondicionamiento]{%
-Nodos de la cadena de acondicionamiento; $R$ es el factor de diezmado. Cada nodo
-es un prefijo de la misma cadena. El C sólo lo alcanza el MT, como nativo, y por
-eso no tiene código de \codigo{tap\_sel}.\label{t:top-nodos}}
+\begingroup
 \small
-\begin{tabularx}{\textwidth}{|c|l|>{\raggedright\arraybackslash}X|l|c%
+\begin{xltabular}{\textwidth}{|c|l|>{\raggedright\arraybackslash}X|l|c%
   |>{\raggedright\arraybackslash}p{0.17\textwidth}|}
+\caption[Nodos de la cadena de acondicionamiento]{%
+Nodos de la cadena de acondicionamiento, donde $R$ es el factor de diezmado. Cada nodo
+es un prefijo de la misma cadena. El C sólo lo alcanza el MT, como nativo, y por
+eso no tiene código de \codigo{tap\_sel}.\label{t:top-nodos}}\\
+
 \hline \encabezado \textbf{Nodo} & \textbf{Señal} & \textbf{Etapas que acumuló}
   & \textbf{Ritmo} & \codigo{tap\_sel} & \textbf{Nativo de} \\ \hline
-A & \codigo{adc\_calib\_in} & ninguna: la muestra cruda & 125~MSPS & 1 & ---
-  \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline \encabezado \textbf{Nodo} & \textbf{Señal} & \textbf{Etapas que acumuló}
+  & \textbf{Ritmo} & \codigo{tap\_sel} & \textbf{Nativo de} \\ \hline
+\endhead
+A & \codigo{adc\_calib\_in} & la muestra cruda & 125~MSPS & 1 & ---
+  \\* \sincorte\hline
 B & \codigo{adc\_dec\_in} & calibración & 125~MSPS & 2 & MCA y
   \codigo{event\_ring} \\ \hline
-C & \codigo{adc\_dly\_in} & + diezmado & $125/R$~MSPS & --- & MT \\ \hline
-D & \codigo{adc\_bram\_in} & + retardo & $125/R$~MSPS & 3 & OSC \\ \hline
-\end{tabularx}
-\end{table}
+C & \codigo{adc\_dly\_in} & calibración y diezmado & $125/R$~MSPS & --- & MT \\* \sincorte\hline
+D & \codigo{adc\_bram\_in} & calibración, diezmado y retardo & $125/R$~MSPS & 3 & OSC \\ \hline
+\end{xltabular}
+\endgroup
 
 El selector arrastra el par (dato, \emph{valid}): los nodos posteriores al diezmado
-entregan una muestra cada $R$ ciclos con su estrobo, y los consumidores lo
-respetan. Es combinacional a propósito: registrarlo correría el dato un ciclo
+entregan una muestra cada $R$ ciclos con su estrobo (\emph{valid}, una señal de
+un ciclo que indica que la muestra cambió), y los consumidores lo respetan. Es combinacional a propósito: registrarlo correría el dato un ciclo
 respecto de las señales de control de cada consumidor y, en modo nativo, el
 hardware dejaría de ser idéntico al original.
 

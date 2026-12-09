@@ -183,31 +183,6 @@
       \field{title}{Digital Systems Engineering}
       \field{year}{1998}
     \endentry
-    \entry{Cummings2008}{inproceedings}{}
-      \name{author}{1}{}{%
-        {{hash=faae6c1688f97f89e9636f4d573baacb}{%
-           family={Cummings},
-           familyi={C\bibinitperiod},
-           given={C.\bibnamedelimi E.},
-           giveni={C\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
-      }
-      \list{location}{1}{%
-        {Boston, MA}%
-      }
-      \strng{namehash}{faae6c1688f97f89e9636f4d573baacb}
-      \strng{fullhash}{faae6c1688f97f89e9636f4d573baacb}
-      \strng{bibnamehash}{faae6c1688f97f89e9636f4d573baacb}
-      \strng{authorbibnamehash}{faae6c1688f97f89e9636f4d573baacb}
-      \strng{authornamehash}{faae6c1688f97f89e9636f4d573baacb}
-      \strng{authorfullhash}{faae6c1688f97f89e9636f4d573baacb}
-      \field{sortinit}{7}
-      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{booktitle}{Synopsys Users Group Conference (SNUG)}
-      \field{title}{Clock Domain Crossing ({CDC}) Design \& Verification Techniques Using {SystemVerilog}}
-      \field{year}{2008}
-    \endentry
   \enddatalist
 \endrefsection
 
@@ -459,8 +434,8 @@
       \strng{authorbibnamehash}{d031505b66ec9558d5ff51815467bab1}
       \strng{authornamehash}{d031505b66ec9558d5ff51815467bab1}
       \strng{authorfullhash}{d031505b66ec9558d5ff51815467bab1}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{The Scientist and Engineer's Guide to Digital Signal Processing}
@@ -485,8 +460,8 @@
       \strng{authorbibnamehash}{fd576ec21d120cf6c192ae6ebe7bc681}
       \strng{authornamehash}{fd576ec21d120cf6c192ae6ebe7bc681}
       \strng{authorfullhash}{fd576ec21d120cf6c192ae6ebe7bc681}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Nuclear Instruments and Methods in Physics Research A}
@@ -497,8 +472,8 @@
       \range{pages}{9}
     \endentry
     \entry{RepoMultitrigger}{online}{}
-      \field{sortinit}{6}
-      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
       \field{labeltitlesource}{title}
       \field{note}{Repositorio de este trabajo, rama \texttt{multitrigger}}
       \field{title}{RedPitaya-FPGA}
@@ -528,8 +503,8 @@
       \strng{authorbibnamehash}{4345f9b3c488c3e74ad801f548340c11}
       \strng{authornamehash}{4345f9b3c488c3e74ad801f548340c11}
       \strng{authorfullhash}{4345f9b3c488c3e74ad801f548340c11}
-      \field{sortinit}{7}
-      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Nuclear Instruments and Methods}
@@ -3885,60 +3860,6 @@
       \field{year}{2023}
       \field{dateera}{ce}
     \endentry
-    \entry{Knoll2010}{book}{}
-      \name{author}{1}{}{%
-        {{hash=b3b1b42c7c2fbd3232b45837ae3874e0}{%
-           family={Knoll},
-           familyi={K\bibinitperiod},
-           given={G.\bibnamedelimi F.},
-           giveni={G\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
-      }
-      \list{location}{1}{%
-        {Hoboken, NJ}%
-      }
-      \list{publisher}{1}{%
-        {Wiley}%
-      }
-      \strng{namehash}{b3b1b42c7c2fbd3232b45837ae3874e0}
-      \strng{fullhash}{b3b1b42c7c2fbd3232b45837ae3874e0}
-      \strng{bibnamehash}{b3b1b42c7c2fbd3232b45837ae3874e0}
-      \strng{authorbibnamehash}{b3b1b42c7c2fbd3232b45837ae3874e0}
-      \strng{authornamehash}{b3b1b42c7c2fbd3232b45837ae3874e0}
-      \strng{authorfullhash}{b3b1b42c7c2fbd3232b45837ae3874e0}
-      \field{sortinit}{6}
-      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{edition}{4}
-      \field{title}{Radiation Detection and Measurement}
-      \field{year}{2010}
-    \endentry
-    \entry{Kendall1953}{article}{}
-      \name{author}{1}{}{%
-        {{hash=03e70b2f1d829049152a9dc7ab24e499}{%
-           family={Kendall},
-           familyi={K\bibinitperiod},
-           given={D.\bibnamedelimi G.},
-           giveni={D\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
-      }
-      \strng{namehash}{03e70b2f1d829049152a9dc7ab24e499}
-      \strng{fullhash}{03e70b2f1d829049152a9dc7ab24e499}
-      \strng{bibnamehash}{03e70b2f1d829049152a9dc7ab24e499}
-      \strng{authorbibnamehash}{03e70b2f1d829049152a9dc7ab24e499}
-      \strng{authornamehash}{03e70b2f1d829049152a9dc7ab24e499}
-      \strng{authorfullhash}{03e70b2f1d829049152a9dc7ab24e499}
-      \field{sortinit}{7}
-      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Annals of Mathematical Statistics}
-      \field{number}{3}
-      \field{title}{Stochastic Processes Occurring in the Theory of Queues and their Analysis by the Method of the Imbedded {Markov} Chain}
-      \field{volume}{24}
-      \field{year}{1953}
-      \field{pages}{338\bibrangedash 354}
-      \range{pages}{17}
-    \endentry
     \entry{Gross2008}{book}{}
       \name{author}{4}{}{%
         {{hash=024dd3df8bbdd2d7f23d97316f2d4b36}{%
@@ -3974,13 +3895,41 @@
       \strng{authorbibnamehash}{ab453e935bef092f3b309b5eb0988fc8}
       \strng{authornamehash}{6731f212af64bfa55f724ff77c75c759}
       \strng{authorfullhash}{ab453e935bef092f3b309b5eb0988fc8}
-      \field{sortinit}{7}
-      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{edition}{4}
       \field{title}{Fundamentals of Queueing Theory}
       \field{year}{2008}
+    \endentry
+    \entry{Knoll2010}{book}{}
+      \name{author}{1}{}{%
+        {{hash=b3b1b42c7c2fbd3232b45837ae3874e0}{%
+           family={Knoll},
+           familyi={K\bibinitperiod},
+           given={G.\bibnamedelimi F.},
+           giveni={G\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Hoboken, NJ}%
+      }
+      \list{publisher}{1}{%
+        {Wiley}%
+      }
+      \strng{namehash}{b3b1b42c7c2fbd3232b45837ae3874e0}
+      \strng{fullhash}{b3b1b42c7c2fbd3232b45837ae3874e0}
+      \strng{bibnamehash}{b3b1b42c7c2fbd3232b45837ae3874e0}
+      \strng{authorbibnamehash}{b3b1b42c7c2fbd3232b45837ae3874e0}
+      \strng{authornamehash}{b3b1b42c7c2fbd3232b45837ae3874e0}
+      \strng{authorfullhash}{b3b1b42c7c2fbd3232b45837ae3874e0}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{4}
+      \field{title}{Radiation Detection and Measurement}
+      \field{year}{2010}
     \endentry
     \entry{Dally2004}{book}{}
       \name{author}{2}{}{%
@@ -4014,6 +3963,32 @@
       \field{title}{Principles and Practices of Interconnection Networks}
       \field{year}{2004}
     \endentry
+    \entry{Kendall1953}{article}{}
+      \name{author}{1}{}{%
+        {{hash=03e70b2f1d829049152a9dc7ab24e499}{%
+           family={Kendall},
+           familyi={K\bibinitperiod},
+           given={D.\bibnamedelimi G.},
+           giveni={D\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+      }
+      \strng{namehash}{03e70b2f1d829049152a9dc7ab24e499}
+      \strng{fullhash}{03e70b2f1d829049152a9dc7ab24e499}
+      \strng{bibnamehash}{03e70b2f1d829049152a9dc7ab24e499}
+      \strng{authorbibnamehash}{03e70b2f1d829049152a9dc7ab24e499}
+      \strng{authornamehash}{03e70b2f1d829049152a9dc7ab24e499}
+      \strng{authorfullhash}{03e70b2f1d829049152a9dc7ab24e499}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Annals of Mathematical Statistics}
+      \field{number}{3}
+      \field{title}{Stochastic Processes Occurring in the Theory of Queues and their Analysis by the Method of the Imbedded {Markov} Chain}
+      \field{volume}{24}
+      \field{year}{1953}
+      \field{pages}{338\bibrangedash 354}
+      \range{pages}{17}
+    \endentry
     \entry{RedPitayaFPGA}{online}{}
       \name{author}{1}{}{%
         {{hash=5933a557af910702489aacfcca3f3ee2}{%
@@ -4026,8 +4001,8 @@
       \strng{authorbibnamehash}{5933a557af910702489aacfcca3f3ee2}
       \strng{authornamehash}{5933a557af910702489aacfcca3f3ee2}
       \strng{authorfullhash}{5933a557af910702489aacfcca3f3ee2}
-      \field{sortinit}{9}
-      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{note}{Repositorio del diseño de la FPGA}
@@ -4134,8 +4109,8 @@
       \strng{authornamehash}{551c5c03a1a91f2cf90e0d9a9b6dd378}
       \strng{authorfullhash}{551c5c03a1a91f2cf90e0d9a9b6dd378}
       \field{extraname}{2}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{number}{DDI 0406C}

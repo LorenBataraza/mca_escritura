@@ -15,21 +15,22 @@ en el Apéndice~\ref{C:ap-mt}.
 \end{destacado}
 
 Es un módulo secuencial clásico que toma las $N$ \textbf{fuentes de entrada} y
-entrega como salida principal los \emph{triggers} de inicio de evento de cada
-uno de los $N_s$ \emph{streams} de datos (canales del ADC). En la
+entrega como salida principal una señal que indica el inicio de un evento en
+cada uno de los $N_s$ \emph{streams} de datos (canales del ADC). En la
 Fig.~\ref{f:ap-mt-interfaz} se presentan sus interfaces. Tiene la capacidad
 de:
 \begin{itemize}
   \item Tener en cuenta hasta $N$ fuentes independientes, en este diseño
     $N=32$.
   \item \textbf{Habilitar las fuentes} con el vector máscara \codigo{OR\_MASK}.
-  \item \textbf{Enmascarar eventos}, acción que se denomina escudar
+    \item \textbf{Enmascarar eventos}, acción que se denominó escudar
     (\emph{shielding}), con los siguientes parámetros:
   \begin{itemize}
     \item El escudado tiene fuentes, fijadas por \codigo{SHIELD\_SRC}, y
       destinos, fijados por \codigo{SHIELD\_DST}.
-    \item Las fuentes de origen (src) de escudado bloquean el disparo de las
-      fuentes que reciben el escudo.
+    \item Cada disparo de una fuente de escudado relanza un único contador de
+      duración fija. Los destinos no se re-arman hasta que el contador vence, y
+      el MCA, si es destino, recibe un veto mientras corre.
     \item La duración es un valor fijo, configurable por registros.
   \end{itemize}
   \item Reportar la última fuente vista mediante un registro interno.
@@ -37,11 +38,11 @@ de:
 
 Otros detalles importantes de implementación a tener en cuenta:
 \begin{itemize}
-  \item La condición de funcionamiento estándar es que las \textbf{fuentes
-    sean un pulso}, es decir, que duren un ciclo de reloj. \textbf{El disparo
-    se considera por nivel alto de la señal de evento}: si una fuente se
-    mantuviera alta durante varios ciclos, estaría relanzando la adquisición
-    de forma ininterrumpida.
+    \item \textbf{El disparo se considera por nivel alto de la señal de evento},
+    así que la condición de funcionamiento estándar es que las \textbf{fuentes
+    sean un pulso}, es decir, que duren un ciclo de reloj: si una fuente se
+    mantuviera alta durante varios ciclos, estaría relanzando la adquisición de
+    forma ininterrumpida.
   \item El tiempo de \textbf{relanzamiento del \emph{trigger}}: muchas
     implementaciones de \emph{triggers} no pueden redisparar por una cantidad N de
     ciclos posteriores a un evento. El ejemplo más sencillo es el flanco
@@ -57,15 +58,16 @@ Otros detalles importantes de implementación a tener en cuenta:
 \label{S:mt-punto-partida}
 
 En el osciloscopio de Red Pitaya, el disparo es una
-etapa interna del propio osciloscopio. Existen 13 fuentes (la manual, los
+\textbf{etapa interna del propio osciloscopio}. Existen 13 fuentes (la manual, los
 flancos de subida y de bajada de cada canal del ADC, la externa y la del
-generador interno, ASG), pero un campo de 4 bits elige una sola a la vez, y
+generador interno, ASG), pero \textbf{un campo de 4 bits elige una sola a la
+vez}, y
 esa fuente dispara la captura de los dos canales.
 
-El primer cambio buscado fue agregar un disparo por
-pendiente sin perder los existentes, es decir, que cada canal de datos pudiera
-tener en cuenta varias fuentes al mismo tiempo. Para combinarlas se eligió una
-OR, la única función que asegura al menos un disparo por pulso sin importar el
+El primer cambio buscado fue que cada canal de datos pudiera tener en cuenta
+varias fuentes al mismo tiempo. Después se agregaron nuevos mecanismos de
+disparo, el primero de ellos por pendiente. Para combinar las fuentes se eligió
+una OR, la única función que asegura al menos un disparo por pulso sin importar el
 desfase con que llegue cada fuente (Sec.~\ref{S:mt-eleccion}). Su costo
 apareció enseguida: un mismo pulso activa varias fuentes y se cuenta como
 varios eventos, lo que llevó a la ventana de bloqueo y al escudo entre fuentes
@@ -102,7 +104,7 @@ utilizar este módulo:
     \codigo{SNAPSHOT} para saber qué fuentes dispararon.
   \item \textbf{Re-armado}: para el disparo siguiente se vuelve al paso 3, con la
     configuración intacta. En \emph{single-shot} el disparo también borra
-    \codigo{OR\_MASK}, por lo que hay que volver a escribirla; en modo continuo
+    \codigo{OR\_MASK}, por lo que hay que volver a escribirla. En modo continuo
     la máscara persiste y alcanza con el \emph{clear}. El \emph{clear} también lo genera
     \codigo{trigger\_shield} al expirar su \emph{holdoff}, si el canal está entre los
     destinos del escudo.
@@ -121,20 +123,20 @@ multitrigger.\label{f:mt-secuencia}}
 
 La cantidad de \emph{triggers} disponibles en el módulo es parametrizable. El
 selector original de Red Pitaya elige una única fuente entre 13 con un campo de
-4 bits; como se querían agregar fuentes con nuevos tipos de eventos (la primera
-idea fue agregar \emph{triggers} por pendiente) y usarlas a la vez, se llevó la
-cantidad a $N_t=32$. Podría tomarse un número mayor, pero por un lado no se
+4 bits. Como se querían usar varias fuentes a la vez y agregar nuevos tipos de
+eventos (el primero, por pendiente), se llevó la cantidad a $N_t=32$. Podría tomarse un número mayor, pero por un lado no se
 lo consideró necesario, porque no parece hacer falta usar simultáneamente tantas
 fuentes independientes, y por otro lado aumentar la cantidad requiere más
 recursos y complejiza el \textbf{\emph{timing}}.
 
 Los \emph{triggers} presentes en el diseño original consistían en los siguientes:
 \begin{itemize}
-  \item \textbf{ADC por nivel}: pueden definirse los que se quiera; en un
+  \item \textbf{ADC por nivel}: pueden definirse los que se quiera. En un
     primer momento se pusieron 4 dependiendo del modelo Red Pitaya (n/p).
   \item \textbf{ASG}: \emph{trigger} de la generación de señales interna (n/p).
   \item \textbf{\emph{External}}: \emph{triggers} externos (n/p).
-  \item \textbf{Manual}: un \emph{trigger} manual.
+    \item \textbf{Manual}: un \emph{trigger} por software, que el PS genera
+    escribiendo un registro.
 \end{itemize}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -145,13 +147,11 @@ Cada \emph{stream} de captura $i \in \{1,\ldots,N_\text{CH}\}$ decide el inicio 
 evento a partir de las mismas $N$ fuentes de disparo. Se instancia un
 \codigo{mt\_trig\_src} por \emph{stream} de datos, y cada uno combina las fuentes en una única
 señal de disparo. La pregunta de diseño es qué función de disparo
-$f(\text{trig}_1,\ldots,\text{trig}_N)$ implementar.
-
-En un primer momento parecería que la lógica combinacional es una buena idea.
+$f(\text{trig}_1,\ldots,\text{trig}_N)$ implementar. En un primer momento parecería que la lógica combinacional es una buena idea.
 Se parte de $f(\vec 0)=0$, es decir, si no hay ninguna fuente activa no
 se quiere un disparo de evento. Se analiza el caso más sencillo, dos entradas
 ($\text{trig}_1, \text{trig}_2$), para las que existen las siguientes
-opciones:
+opciones y sus interpretaciones:
 \begin{itemize}
   \item OR($\text{trig}_1, \text{trig}_2$): independiente.
   \item AND($\text{trig}_1, \text{trig}_2$): coincidencia~\cite{Knoll2010,Rossi1930}.
@@ -179,7 +179,7 @@ La implementación combinacional tiene dos detalles:
 \end{enumerate}
 
 De las tres funciones vistas, la OR es la única que asegura la adquisición
-independientemente del alineamiento de las fuentes en la entrada; esto quiere
+independientemente del alineamiento de las fuentes en la entrada: esto quiere
 decir que \textbf{al menos hay un \emph{trigger} por pulso} y, como mucho,
 se disparan datos de más.
 Para la AND y la XOR eso exige que los disparos coincidan exactamente, lo que en
@@ -190,26 +190,32 @@ adquisición total y el procesamiento \emph{offline}.
 \section{Vulnerabilidades del Mecanismo por OR}
 \label{S:mt-vulnerabilidades}
 
-El costo de la OR es que un \textbf{mismo pulso puede activar varias fuentes}, y una \textbf{OR sola lo
-contaría como varios eventos}. Eso se resuelve con una
-ventana de duración $W$ iniciada por el primer disparo. Durante esa ventana, los
-disparos siguientes se consideran parte del mismo evento. En el diseño la
-ventana se implementa en dos niveles:
+El costo de la OR es que un \textbf{mismo pulso puede activar varias fuentes},
+de forma que una \textbf{OR sola podría contarlo como varios eventos}. Por eso
+los disparos de un canal tienen que tener una separación mínima $W$: después de
+un disparo, los que lleguen dentro de esa ventana se consideran parte del mismo
+evento. En el diseño la ventana se implementa mediante dos mecanismos:
 \begin{itemize}
-  \item El enganche \codigo{adc\_trg\_dis} de \codigo{mt\_trig\_src}, que
-    bloquea el canal desde el ciclo siguiente al disparo;
-  \item El \emph{holdoff} programable del \codigo{trigger\_shield}, que re-arma el
-    canal (o veta a otros) recién al expirar.
+  \item \textbf{El enganche del canal}: al disparar, \codigo{mt\_trig\_src} pone
+    en 1 el bit \codigo{adc\_trg\_dis}, que enmascara todas las fuentes del canal
+    desde el ciclo siguiente. El canal queda bloqueado hasta que se borra ese
+    bit con un \emph{clear}.
+  \item \textbf{El \emph{holdoff} del escudo}, que es opcional. Si el canal está
+    entre los destinos del escudo (\codigo{SHIELD\_DST}), el
+    \codigo{trigger\_shield} genera el \emph{clear} recién al expirar su
+    \emph{holdoff} programable, y así fija $W$. Si no lo está, el \emph{clear} lo
+    da el PS con \codigo{TRIG\_DIS\_CLR}, y $W$ es lo que tarde en darlo.
 \end{itemize}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Vista General del Multitrigger}
 \label{S:mt-vista-general}
 
-En la Fig.~\ref{f:mt-panorama} se presenta el módulo. Sus bloques se agrupan por
-función, que en la figura se distingue por color: la \textbf{detección} de las
-fuentes, la \textbf{selección} de cuáles disparan, el \textbf{escudo} y los
-\textbf{registros}. En la Tabla~\ref{t:mt-submodulos} se resume qué hace cada
+En la Fig.~\ref{f:mt-panorama} se presenta la vista general del módulo. Sus
+bloques se agrupan por función, que en la figura se distingue por color: la
+\textbf{detección} de las fuentes (en celeste), la \textbf{selección} de cuáles
+disparan (en amarillo), el \textbf{escudo} (en naranja claro) y los
+\textbf{registros} (en gris). En la Tabla~\ref{t:mt-submodulos} se resume qué hace cada
 submódulo.
 
 \begin{figure}[H]
@@ -218,52 +224,60 @@ submódulo.
 Vista general del funcionamiento del módulo multitrigger.\label{f:mt-panorama}}
 \end{figure}
 
-\begin{table}[H]
-\centering
-\caption[Submódulos del multitrigger]{%
-Submódulos del multitrigger.\label{t:mt-submodulos}}
+\begingroup
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.18\textwidth}|Y|Y|}
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{0.16\textwidth}%
+  |>{\raggedright\arraybackslash}p{0.15\textwidth}%
+  |>{\raggedright\arraybackslash}p{0.12\textwidth}%
+  |>{\raggedright\arraybackslash}p{0.15\textwidth}|Y|}
+\caption[Submódulos del multitrigger]{%
+Submódulos del multitrigger.\label{t:mt-submodulos}}\\
 \hline
-\encabezado \textbf{Submódulo} & \textbf{Función} & \textbf{Entra / sale}
-  & \textbf{Decisión de diseño} \\ \hline
-\codigo{rp\_adc\_trig} & disparo por nivel, uno por canal
-  & muestra $\rightarrow$ flancos \codigo{p}/\codigo{n}
-  & el original de Red Pitaya~\cite{RedPitayaFPGA}, sin cambios \\ \hline
-\codigo{rp\_ext\_trig} & entrada externa (DIO0\_P)
-  & línea externa $\rightarrow$ flancos \codigo{p}/\codigo{n}
-  & el original de Red Pitaya; el nivel se sincroniza aparte, para el veto
+\encabezado \textbf{Submódulo} & \textbf{Función} & \textbf{Entrada}
+  & \textbf{Salida} & \textbf{Decisión de diseño} \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+\hline
+\encabezado \textbf{Submódulo} & \textbf{Función} & \textbf{Entrada}
+  & \textbf{Salida} & \textbf{Decisión de diseño} \\ \hline
+\endhead
+\codigo{rp\_adc\_trig} & disparo por nivel, uno por canal & muestra
+  & flancos \codigo{p}/\codigo{n}
+  & el original de Red Pitaya~\cite{RedPitayaFPGA}, sin cambios \\* \sincorte\hline
+\codigo{rp\_ext\_trig} & entrada externa (DIO0\_P) & línea externa
+  & flancos \codigo{p}/\codigo{n}
+  & el original de Red Pitaya, y el nivel se sincroniza aparte, para el veto
   \\ \hline
-\codigo{mt\_slope\_trig} & disparo por pendiente, uno por canal
-  & muestra $\rightarrow$ pulsos \codigo{p}/\codigo{n} y su re-armado
+\codigo{mt\_slope\_trig} & disparo por pendiente, uno por canal & muestra
+  & pulsos \codigo{p}/\codigo{n} y su re-armado
   & una derivada suavizada: el umbral no se mueve con la línea de base \\ \hline
-\codigo{mt\_pz\_trig} & disparo por polo-cero, uno por canal
-  & muestra $\rightarrow$ pulso y su re-armado
+\codigo{mt\_pz\_trig} & disparo por polo-cero, uno por canal & muestra
+  & pulso y su re-armado
   & el trapecio del MCA, corto: no queda ciego en la cola de un pulso grande
   \\ \hline
-\codigo{mt\_trig\_src} & selección de las fuentes de un canal
-  & 29 fuentes $\rightarrow$ disparo del canal
-  & máscara OR en lugar de un selector; enganche \codigo{adc\_trg\_dis} \\ \hline
+\codigo{mt\_trig\_src} & selección de las fuentes de un canal & 29 fuentes
+  & disparo del canal
+  & máscara OR en lugar de un selector, y enganche \codigo{adc\_trg\_dis}
+  \\ \hline
 \codigo{trigger\_shield} & escudo: \emph{holdoff} y veto
-  & disparos y entrada externa $\rightarrow$ \emph{clear} por canal, veto al MCA
+  & disparos y entrada externa & \emph{clear} por canal, veto al MCA
   & fuentes y destinos independientes, un solo contador \\ \hline
 \codigo{mt\_event\_logic} & une los canales, el escudo y las salidas
-  & disparos por canal $\rightarrow$ \codigo{trigger\_event},
-    \codigo{trig\_arm}, \emph{snapshot}
-  & no tiene lógica de disparo propia: es la topología \\ \hline
-\codigo{mt\_cfg} & registros
-  & bus del sistema $\rightarrow$ máscaras, escudo, umbrales
+  & disparos por canal
+  & \codigo{trigger\_event}, \codigo{trig\_arm}, \emph{snapshot}
+  & no tiene lógica de disparo propia: es la topología \\* \sincorte\hline
+\codigo{mt\_cfg} & registros & bus del sistema & máscaras, escudo, umbrales
   & separado del bus del osciloscopio \\ \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+\endgroup
 
 Las decisiones de diseño de los submódulos con lógica propia se presentan en la
 Sec.~\ref{S:ap-mt-submodulos}. Los puertos y registros de todos están en sus
 hojas de datos, en el repositorio.
 
-\subsection{Función de \emph{Timestamping}}
+\subsection{Función de Marca Temporal (\emph{Timestamping})}
 \label{S:mt-timestamping}
 
 En el mismo ciclo de reloj del pulso de evento se captura el valor de un contador interno de la PL, que se mantiene hasta el
@@ -285,17 +299,23 @@ expone el estado de re-armado de sus fuentes.
 Algunas fuentes exponen su señal de re-armado $a_i$, que vale 1 cuando la fuente
 puede volver a disparar: los disparos por pendiente (\codigo{mt\_slope\_trig}) y
 por polo-cero (\codigo{mt\_pz\_trig}). Las que no la tienen se consideran
-siempre armadas, $a_i = 1$: las fuentes sin re-armado propio (manual, externa,
-ASG y cadena) y el disparo por nivel (\codigo{rp\_adc\_trig}), que es el
-original de Red Pitaya y no expone su estado.
+siempre armadas, $a_i = 1$. Entre estas están las fuentes sin re-armado propio,
+por ejemplo la manual, la externa, la del ASG y la cadena, y el disparo por
+nivel (\codigo{rp\_adc\_trig}), que es el original de Red Pitaya y no expone su
+estado.
 
 \subsubsection{Relanzamiento del Sistema con la OR}
 
-Con la OR, el sistema dispara si dispara cualquiera de las fuentes habilitadas.
-El criterio es entonces: \textbf{el sistema está en relanzamiento cuando ninguna
-fuente habilitada puede disparar}, es decir, cuando todas están desarmadas. La
-señal \codigo{trig\_arm} vale 1 fuera de ese estado. El criterio sólo usa las
-señales de re-armado: quien lo consume no necesita saber qué disparo se utiliza.
+Con la OR, basta con que una de las fuentes habilitadas dispare para que
+dispare el sistema. El criterio es entonces: \textbf{el sistema está en
+relanzamiento cuando ninguna fuente habilitada puede disparar}, es decir,
+cuando todas están desarmadas o el canal está enganchado
+(\codigo{adc\_trg\_dis}). La señal \codigo{trig\_arm} vale 1 fuera de ese
+estado, así que el tiempo muerto propio del módulo, el del enganche, ya queda
+incluido. El criterio sólo usa estas señales: quien lo consume no necesita
+saber qué disparo se utiliza. Por eso importa qué fuentes están habilitadas: si
+entre ellas hay alguna de las que se consideran siempre armadas, el sistema
+sólo entra en relanzamiento mientras el canal está enganchado.
 
 \subsubsection{Cuándo Mide los Pulsos Perdidos}
 
@@ -306,7 +326,8 @@ entonces que \textbf{cada fuente habilitada reaccione a todos los pulsos que se
 miden}. Si se cumple, el tiempo de relanzamiento coincide con el tiempo en que
 el disparo pierde pulsos: es la intersección de los intervalos desarmados de las
 fuentes, ya que un pulso que llega con una fuente desarmada entra por otra que
-esté armada.
+esté armada. El hardware no puede comprobar esta condición: es una restricción
+de la configuración, y la tiene que cumplir quien elige las fuentes.
 
 Si no se cumple, una fuente puede estar armada sin reaccionar al pulso. Por
 ejemplo, con el polo-cero de IN1 y el de IN2 habilitados y el MCA midiendo IN1:
@@ -316,7 +337,25 @@ llegue a IN1 en ese lapso se pierde contado como \emph{livetime}. Lo mismo pasa 
 fuentes sobre la misma señal y umbrales distintos: con la de umbral bajo
 desarmada, un pulso que no alcanza el umbral alto se pierde. En esos casos
 $\mathtt{t\_rearm}$ es una cota inferior. También lo es con las fuentes que no
-exponen su estado (nivel, externa), que cuentan como siempre armadas.
+exponen su estado (nivel, externa), que cuentan como siempre armadas. Los tres
+casos se presentan en la Fig.~\ref{f:mt-relanzamiento-or}.
+
+\begin{figure}[H]
+\centering\includegraphics{cap3_relanzamiento_or}
+\caption[Tiempo de relanzamiento con dos fuentes en la máscara OR]{%
+Tiempo de relanzamiento con dos fuentes, A y B, en la máscara OR. Cada fuente
+re-arma según su propia señal $y_i$ y sus umbrales ($a_i = 1$: armada), y
+\codigo{trig\_arm} es $a_A \vee a_B$, así que \codigo{t\_rearm} (rojo) es el
+tiempo en que las dos están desarmadas a la vez. (a) Las dos ven todos los
+pulsos: el pulso 2 entra por A con B desarmada, el 3 se pierde y queda contado
+en \codigo{t\_rearm}, y el valor es exacto. (b) B mira otro canal: está siempre
+armada, \codigo{trig\_arm} no baja y el pulso 2 se pierde contado como
+\emph{livetime}. (c) B tiene el umbral más alto: con A desarmada, el pulso
+grande (4) entra por B y el chico (2) se pierde contado como \emph{livetime}.
+Es la ecuación del Schmitt aplicada a un trapecio por pulso, sin latencias, sin
+el enganche \codigo{adc\_trg\_dis} y sin el tiempo muerto del
+MCA.\label{f:mt-relanzamiento-or}}
+\end{figure}
 
 % Bibliografía de este capítulo. Va al final del archivo, siempre.
 \bibliografiacapitulo

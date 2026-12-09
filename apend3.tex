@@ -57,7 +57,7 @@ retardo en LUT, sin BRAM. Cada pulso sale como un trapecio que vuelve a cero a
 las $2k + m$ muestras, apoyado en cero aunque haya una cola debajo. Por eso
 separa pulsos cercanos y ve un pulso chico sobre la cola de uno grande, donde la
 pendiente queda ciega porque no cancela el polo. El trapecio se presenta en la
-Sec.~\ref{S:implmca-trapezoidal}; a la salida tiene el mismo comparador con histéresis
+Sec.~\ref{S:implmca-trapezoidal}. A la salida tiene el mismo comparador con histéresis
 que la pendiente, sólo para pulsos positivos.
 
 \subsection{Escudo \texorpdfstring{\texttt{trigger\_shield}}{trigger\_shield}}
@@ -88,7 +88,7 @@ re-armado hacia los canales y el veto al MCA.\label{f:ap-mt-shield}}
 máscara es una OR y no un selector de una sola fuente, y la salida va
 registrada. Al disparar engancha \codigo{adc\_trg\_dis}, que impide que el
 flanco siguiente vuelva a disparar hasta el \emph{clear}, que da el software o el
-escudo al expirar su \emph{holdoff}. En \emph{single-shot} además limpia la máscara; en modo
+escudo al expirar su \emph{holdoff}. En \emph{single-shot} además limpia la máscara, mientras que en modo
 continuo la máscara persiste y alcanza con el \emph{clear}.
 
 \codigo{mt\_event\_logic} no tiene lógica de disparo propia. Instancia un
@@ -96,7 +96,7 @@ continuo la máscara persiste y alcanza con el \emph{clear}.
 (\codigo{trigger\_event}, la OR de los disparos de los canales),
 \codigo{trig\_arm} y el \emph{snapshot} de las fuentes que dispararon el último evento.
 El \emph{snapshot} toma las fuentes retrasadas un ciclo, para alinearlas con el
-registro de \codigo{mt\_trig\_src}; sin ese retardo guardaría las del ciclo
+registro de \codigo{mt\_trig\_src}. Sin ese retardo guardaría las del ciclo
 equivocado.
 
 \subsection{Configuración \texorpdfstring{\texttt{mt\_cfg}}{mt\_cfg}}
@@ -105,7 +105,7 @@ equivocado.
 Sigue la estructura del módulo de configuración de la
 Sec.~\ref{S:intro-hw-modulo-config}, y sus registros se presentan en la Tabla~\ref{t:ap-mt-mapa}.
 Estos registros vivían en el bus del osciloscopio, mezclados con los suyos y
-atados a su misma respuesta; pasarlos a un bus propio le da al multitrigger su
+atados a su misma respuesta. Pasarlos a un bus propio le da al multitrigger su
 propio borde.
 
 \section{Mapa de Memoria}
@@ -117,18 +117,25 @@ bytes, de ch0 a ch3. Con todos los registros en su valor de \emph{reset} el mód
 dispara: el disparo por software también pasa por la máscara (es el bit 0 de
 \codigo{OR\_MASK}).
 
-\begin{table}[H]
-\centering
-\caption[Mapa de registros del multitrigger]{%
-Mapa de registros del multitrigger.\label{t:ap-mt-mapa}}
+\begingroup
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.13\textwidth}|c|l|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{0.15\textwidth}|}
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{0.13\textwidth}|c|l|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{0.15\textwidth}|}
+\caption[Mapa de registros del multitrigger]{%
+Mapa de registros del multitrigger.\label{t:ap-mt-mapa}}\\
+
 \hline
 \encabezado \textbf{\emph{Offset}} & \textbf{Acceso} & \textbf{Registro}
   & \textbf{Contenido} & \textbf{\emph{Reset}} \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline
+\encabezado \textbf{\emph{Offset}} & \textbf{Acceso} & \textbf{Registro}
+  & \textbf{Contenido} & \textbf{\emph{Reset}} \\ \hline
+\endhead
 \codigo{0x000} & R & \codigo{MAGIC}
-  & \codigo{0x4D545247} (\codigo{\textquotedbl MTRG\textquotedbl}) & constante \\ \hline
+  & \codigo{0x4D545247} (\codigo{\textquotedbl MTRG\textquotedbl}) & constante \\* \sincorte\hline
 \codigo{0x004} & R & \codigo{CAPS}
   & \codigo{\{HAS\_PZ[17], HAS\_SLOPE[16], SHIELD\_N[15:12], SRC\_W[11:4],
     N\_CH[3:0]\}} & constante \\ \hline
@@ -161,55 +168,61 @@ Mapa de registros del multitrigger.\label{t:ap-mt-mapa}}
 \codigo{0x0A0}~+~4$\cdot$ch & RW & \codigo{PZ\_MQ}
   & constante del polo-cero, $16 M$ \codigo{[19:0]} & \codigo{0} \\ \hline
 \codigo{0x0B0}~+~4$\cdot$ch & RW & \codigo{PZ\_THR}
-  & umbral del polo-cero \codigo{[17:0]} & \codigo{0} \\ \hline
+  & umbral del polo-cero \codigo{[17:0]} & \codigo{0} \\* \sincorte\hline
 \codigo{0x0C0}~+~4$\cdot$ch & RW & \codigo{PZ\_HYST}
   & histéresis del polo-cero \codigo{[17:0]} & \codigo{0} \\ \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+\endgroup
 
 \section{Verificación}
 \label{S:ap-mt-verificacion}
 
 En la Tabla~\ref{t:ap-mt-tests} se presentan los \emph{testbenches} del módulo. Los dos
 disparos con filtro se comparan contra un modelo de referencia (\emph{golden
-model})~\cite{Bergeron2003} en cada ciclo; el resto se verifica con casos
+model})~\cite{Bergeron2003} en cada ciclo, mientras que el resto se verifica con casos
 dirigidos, cada uno con su valor esperado. \codigo{tb\_mt\_top} prueba el módulo
 entero a través de su borde, es decir, el cableado entre los submódulos.
 
-\begin{table}[H]
-\centering
-\caption[\emph{Testbenches} del multitrigger]{%
-\emph{Testbenches} del multitrigger.\label{t:ap-mt-tests}}
+\begingroup
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.2\textwidth}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{0.2\textwidth}|}
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{0.2\textwidth}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{0.2\textwidth}|}
+\caption[\emph{Testbenches} del multitrigger]{%
+\emph{Testbenches} del multitrigger.\label{t:ap-mt-tests}}\\
+
 \hline
 \encabezado \textbf{\emph{Testbench}} & \textbf{Qué verifica} & \textbf{Referencia} \\ \hline
-\codigo{tb\_mt\_slope\_trig} & el filtro y los pulsos por escalón; que ni la
-  continua ni una rampa lenta disparen; el re-arranque al cambiar $L$ o $G$; la
-  señal de re-armado & modelo de suma directa \\ \hline
-\codigo{tb\_mt\_pz\_trig} & el trapecio y el comparador; el arranque con
-  continua; el re-arranque; pares de pulsos; la señal decimada; la señal de
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline
+\encabezado \textbf{\emph{Testbench}} & \textbf{Qué verifica} & \textbf{Referencia} \\ \hline
+\endhead
+\codigo{tb\_mt\_slope\_trig} & el filtro y los pulsos por escalón \newline que ni la
+  continua ni una rampa lenta disparen \newline el re-arranque al cambiar $L$ o $G$ \newline la
+  señal de re-armado & modelo de suma directa \\* \sincorte\hline
+\codigo{tb\_mt\_pz\_trig} & el trapecio y el comparador \newline el arranque con
+  continua \newline el re-arranque \newline pares de pulsos \newline la señal decimada \newline la señal de
   re-armado & modelo del trapecio y del comparador, bit a bit \\ \hline
-\codigo{tb\_mt\_trig\_src} & la máscara OR; el enganche \codigo{adc\_trg\_dis}
-  y su \emph{clear}; el disparo por software sujeto a \codigo{dly\_valp}; las fuentes
+\codigo{tb\_mt\_trig\_src} & la máscara OR \newline el enganche \codigo{adc\_trg\_dis}
+  y su \emph{clear} \newline el disparo por software sujeto a \codigo{dly\_valp} \newline las fuentes
   de pendiente y polo-cero & casos dirigidos \\ \hline
 \codigo{tb\_trigger\_shield} & el \emph{holdoff} de fuentes a destinos, con
   \codigo{dur = 0} y con \codigo{dur} $>$ 0 & casos dirigidos \\ \hline
-\codigo{tb\_mt\_event\_logic} & \codigo{trigger\_event} como OR de los canales;
-  el \emph{snapshot} (enganche, borrado, alineación con el evento); que un
-  \codigo{TRIG\_SW} dé un solo evento; \codigo{trig\_arm} con la máscara vacía,
+\codigo{tb\_mt\_event\_logic} & \codigo{trigger\_event} como OR de los canales \newline
+  el \emph{snapshot} (enganche, borrado, alineación con el evento) \newline que un
+  \codigo{TRIG\_SW} dé un solo evento \newline \codigo{trig\_arm} con la máscara vacía,
   fuentes fuera de la máscara, el re-armado y el enganche del escudo
   & casos dirigidos \\ \hline
-\codigo{tb\_mt\_cfg} & cada registro contra el mapa anterior; los accesos
-  heredados del bus del osciloscopio; el \emph{fan-out} entre canales; el contrato del
-  bus en todo su espacio de direcciones & mapa de registros anterior \\ \hline
+\codigo{tb\_mt\_cfg} & cada registro contra el mapa anterior \newline los accesos
+  heredados del bus del osciloscopio \newline el \emph{fan-out} entre canales \newline el contrato del
+  bus en todo su espacio de direcciones & mapa de registros anterior \\* \sincorte\hline
 \codigo{tb\_mt\_top} & cada tipo de disparo configurado por registros hasta
   \codigo{trigger\_event} (nivel, pendiente, polo-cero, externo, software,
-  cadena); el veto por nivel externo; el modo continuo; el lazo con la captura;
+  cadena) \newline el veto por nivel externo \newline el modo continuo \newline el lazo con la captura \newline
   \codigo{trig\_arm} & casos dirigidos \\ \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+\endgroup
 
 % Las figuras y tablas son más largas que el texto: sin el \clearpage flotan
 % detrás de las referencias.

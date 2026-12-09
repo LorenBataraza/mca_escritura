@@ -49,28 +49,34 @@ seguridad}''~\cite{ARN_AR422}. Un instrumento de medición que no forma parte de
 esos sistemas queda fuera de su alcance. Los criterios más cercanos a un MCA
 marcan el límite, Tabla~\ref{t:norm-criterios-ar422}.
 
-\begin{table}[H]
-\centering
+\begingroup
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{0.1\textwidth}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
 \caption[Criterios de la AR 4.2.2 más cercanos a un MCA]{%
 Criterios de la AR~4.2.2 más cercanos a un MCA. A modo de comparación, el
 criterio~34 exige a los sistemas de seguridad una tasa de falla por demanda
-inferior a $10^{-3}$.\label{t:norm-criterios-ar422}}
-\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{0.1\textwidth}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+inferior a $10^{-3}$.\label{t:norm-criterios-ar422}}\\
+
 \hline \encabezado \textbf{Criterio} & \textbf{Qué establece} &
   \textbf{Por qué no alcanza al MCA} \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline \encabezado \textbf{Criterio} & \textbf{Qué establece} &
+  \textbf{Por qué no alcanza al MCA} \\ \hline
+\endhead
 42 & un equipo con una función de seguridad se clasifica como parte del
-  sistema de seguridad & el MCA no tiene funciones de seguridad \\ \hline
+  sistema de seguridad & el MCA no tiene funciones de seguridad \\* \sincorte\hline
 50 & un sistema de calidad en el diseño que ``\emph{como mínimo, cubra los
   sistemas importantes para la seguridad}'' & el MCA no es uno de ellos \\ \hline
 77 & un sistema de monitoreo de radiaciones con sensores en el reactor y
   alarmas locales & el MCA no tiene alarmas ni integra ese sistema \\ \hline
 78 & tasa de falla de los sistemas de alarma y monitoreo de radiaciones
-  inferior a $10^{-2}$ por demanda & se aplica al sistema del criterio~77 \\ \hline
+  inferior a $10^{-2}$ por demanda & se aplica al sistema del criterio~77 \\* \sincorte\hline
 79 a 81 & diseño de los dispositivos experimentales que se introducen en el
-  reactor & tratan materiales, integridad estructural y confinamiento; el MCA
+  reactor & tratan materiales, integridad estructural y confinamiento, mientras que el MCA
   es electrónica de lectura, afuera \\ \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+\endgroup
 
 El MCA pasaría a ser importante para la seguridad si su salida alimentara una
 alarma o el sistema de monitoreo de radiaciones, interviniera en decisiones de
@@ -103,17 +109,23 @@ en HDL está definido en la IEC~62566-2~\cite{IEC62566-2}. El MCA no está
 obligado a cumplirla, pero sirve como vara para ubicar lo que se hizo y lo
 que no, Tabla~\ref{t:norm-ciclo-vida-62566}.
 
-\begin{table}[H]
-\centering
+\begingroup
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{0.25\textwidth}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{0.22\textwidth}|}
 \caption[Ciclo de vida de la IEC 62566-2 frente a este trabajo]{%
 Requisitos del ciclo de vida de la IEC~62566-2 frente a lo realizado en este
-trabajo.\label{t:norm-ciclo-vida-62566}}
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.25\textwidth}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{0.22\textwidth}|}
+trabajo.\label{t:norm-ciclo-vida-62566}}\\
+
 \hline \encabezado \textbf{Requisito} & \textbf{En este trabajo} &
   \textbf{Estado} \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline \encabezado \textbf{Requisito} & \textbf{En este trabajo} &
+  \textbf{Estado} \\ \hline
+\endhead
 especificación de requisitos & mapas de registros e interfaces de cada módulo,
   Sec.~\ref{S:ap-mca-mapa} &
-  cubierto, sin trazabilidad formal requisito $\rightarrow$ prueba \\ \hline
+  cubierto, sin trazabilidad formal requisito $\rightarrow$ prueba \\* \sincorte\hline
 verificación por simulación & \emph{testbenches} por módulo,
   Sec.~\ref{S:intro-hw-verificacion} & cubierto \\ \hline
 modelo de referencia independiente del RTL & modelo en Python comparado contra
@@ -123,12 +135,12 @@ verificación en el dispositivo & generación interna y externa controlada,
 validación con física real & medición con \emph{setup} experimental & pendiente
   \\ \hline
 verificación formal y análisis estático & --- & no realizado \\ \hline
-equivalencia RTL $\leftrightarrow$ netlist & --- & no realizado \\ \hline
+equivalencia RTL $\leftrightarrow$ netlist & --- & no realizado \\* \sincorte\hline
 evaluación de componentes pre-desarrollados & placa, Linux y sistema de Red
   Pitaya usados tal como vienen, Sec.~\ref{S:hw-red-pitaya} & no evaluable
   \\ \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+\endgroup
 
 La última fila deja una conclusión: la plataforma es adecuada para un
 instrumento de medición, pero \textbf{no se podría calificar} para una función
@@ -145,34 +157,40 @@ Estas normas no son obligatorias para un prototipo de investigación, pero
 definen qué tiene que medir bien un espectrómetro y cómo se informa,
 Tabla~\ref{t:norm-medicion}.
 
-\begin{table}[H]
-\centering
+\begingroup
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{0.3\textwidth}|}
 \caption[Normas de medición y de equipo que guían el diseño del MCA]{%
 Normas de medición y de equipo que guían el diseño del
-MCA.\label{t:norm-medicion}}
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{0.3\textwidth}|}
+MCA.\label{t:norm-medicion}}\\
+
 \hline \encabezado \textbf{Norma} & \textbf{Qué trata} &
   \textbf{Dónde se trata en este trabajo} \\ \hline
+\endfirsthead
+\caption[]{(continuación)}\\
+
+\hline \encabezado \textbf{Norma} & \textbf{Qué trata} &
+  \textbf{Dónde se trata en este trabajo} \\ \hline
+\endhead
 IEC 61452:2021~\cite{IEC61452} & calibración y uso de espectrómetros de
   germanio ($\approx$ \qty{45}{\kilo\electronvolt} a
-  \qty{3}{\mega\electronvolt}); la Ed.~2 incorpora electrónica digital, Monte
+  \qty{3}{\mega\electronvolt}). La Ed.~2 incorpora electrónica digital, Monte
   Carlo y límites de detección. Reemplaza a la ANSI/IEEE N42.14-1999,
   retirada~\cite{IEEEN4214} & Sec.~\ref{S:mca-tiempo-muerto},
   Sec.~\ref{S:mca-pileup},
   Sec.~\ref{S:implmca-perdidos},
   Sec.~\ref{S:implmca-particion}
-  \\ \hline
+  \\* \sincorte\hline
 IEC 62755 / ANSI N42.42~\cite{IEC62755} & formato XML del espectro y sus
   metadatos (detector, calibración, tiempo real y vivo) &
   Sec.~\ref{S:sw-guardado} \\ \hline
 GUM~\cite{GUM2008} & expresión de la incertidumbre de medición &
-  Cap.~\ref{C:resultados} \\ \hline
+  Cap.~\ref{C:resultados} \\* \sincorte\hline
 IEC 61010-1~\cite{IEC61010-1} e IEC 61326-1~\cite{IEC61326-1} & seguridad
   eléctrica y compatibilidad electromagnética de equipos de laboratorio & la
-  placa es un producto comercial; el trabajo cambia el \emph{bitstream} y el
+  placa es un producto comercial, y el trabajo cambia el \emph{bitstream} y el
   software, no el hardware \\ \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+\endgroup
 
 El riesgo eléctrico real del montaje es la alta tensión del detector, que no
 forma parte del MCA.

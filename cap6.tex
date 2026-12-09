@@ -40,8 +40,8 @@ presente. En este trabajo se propone un sistema electrónico capaz de medir esta
 \begin{enumerate}
   \item Procesar pulsos ultrarrápidos y superpuestos: puede haber cientos de
     miles o millones de detecciones por segundo superpuestas en el tiempo.
-  \item Agrupar mediciones: no basta con medir un único pulso de forma aislada;
-    es necesario clasificar estadísticamente miles o millones de eventos para
+  \item Agrupar mediciones: no basta con medir un único pulso de forma aislada.
+    Es necesario clasificar estadísticamente miles o millones de eventos para
     obtener esta ``huella''.
   \item Determinar con precisión el tiempo de medición: mientras el instrumento
     procesa un evento, queda temporalmente ``ciego'' para medir nuevos
@@ -92,7 +92,7 @@ otro instrumento, y varias fuentes pueden combinarse con una compuerta lógica
 
 Con estas piezas, el abordaje elegido fue repartir el trabajo según su
 exigencia temporal: en la PL, todo lo que debe ocurrir al ritmo de las muestras
-(disparo, medición de amplitud y forma, histograma y captura de trazas); en el
+(disparo, medición de amplitud y forma, histograma y captura de trazas), y en el
 PS, el control, la adquisición, el guardado y la interfaz con el usuario. Además
 del histograma del MCA, el sistema ofrece la traza completa de cada pulso
 mediante un \textbf{osciloscopio por eventos} (OSC), útil para estudiar
@@ -139,7 +139,7 @@ niveles de experiencia técnica.
 
 \textbf{Estudio inicial.} El trabajo comenzó con el estudio de la cadena de
 medición de radiación y del MCA, con el libro de Knoll~\cite{Knoll2010} como
-referencia principal; de ese estudio surgieron los requisitos del
+referencia principal. De ese estudio surgieron los requisitos del
 Cap.~\ref{C:mca}.
 
 \textbf{Primer acercamiento.} El primer sistema se construyó sobre el proyecto
@@ -150,7 +150,7 @@ arranque (\emph{bootloader}) y la descripción del hardware para el \emph{kernel
 y el PS por DMA. Esa transparencia lo hacía atractivo como punto de partida para
 alguien sin experiencia previa en procesamiento digital, sistemas embebidos y
 protocolos de comunicación. Sin embargo, aparecieron errores en la comunicación
-entre el PS y la PL que no pudieron aislarse; por brevedad, no se describen en
+entre el PS y la PL que no pudieron aislarse. Por brevedad, no se describen en
 detalle. De esa experiencia quedó la necesidad de \textbf{entender cómo se
 mueven los datos dentro de la plataforma}, desde la PL hasta la memoria del PS,
 y de \textbf{verificar cada uno de esos pasos por separado} antes de construir
@@ -170,7 +170,7 @@ cada uno surgió al intentar resolver una limitación de la etapa anterior.
 \begin{itemize}
   \item \textbf{Disparo.} El primer cambio fue darle a cada canal de datos la
     capacidad de tener en cuenta múltiples disparos a la vez, en lugar de una
-    única fuente seleccionada; la primera fuente nueva fue un disparo por
+    única fuente seleccionada. La primera fuente nueva fue un disparo por
     pendiente. Para combinar las fuentes se eligió una OR, porque es la única
     combinación que asegura al menos un disparo por pulso sin importar con qué
     desfase llegue cada fuente. Su costo es que un mismo pulso puede activar
