@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022/Debian) (preloaded format=pdflatex 2026.3.15)  9 DEC 2026 10:35
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022/Debian) (preloaded format=pdflatex 2026.3.15)  10 DEC 2026 11:21
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2774,7 +2774,7 @@ Package biblatex Info: Setting label 'refsection:10' on input line 2.
 File: figs/cap12//cap12_sistema_camino_datos.pdf Graphic file (type pdf)
 <use figs/cap12//cap12_sistema_camino_datos.pdf>
 Package pdftex.def Info: figs/cap12//cap12_sistema_camino_datos.pdf  used on in
-put line 25.
+put line 24.
 (pdftex.def)             Requested size: 483.70102pt x 167.06653pt.
 [70
 
@@ -2782,13 +2782,13 @@ put line 25.
 
 
  <./figs/cap12//cap12_sistema_camino_datos.pdf>]
-Underfull \hbox (badness 1057) in paragraph at lines 101--107
+Underfull \hbox (badness 1057) in paragraph at lines 100--106
 []\T1/lmr/m/n/12 El pro-yec-to ori-gi-nal de Red Pi-ta-ya (ver-sión 0.94) trae 
 un mó-du-lo de in-te-gra-ción,
  []
 
-LaTeX Info: Redefining \. on input line 107.
-LaTeX Info: Redefining \% on input line 107.
+LaTeX Info: Redefining \. on input line 106.
+LaTeX Info: Redefining \% on input line 106.
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -2798,8 +2798,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [71]
-LaTeX Info: Redefining \. on input line 159.
-LaTeX Info: Redefining \% on input line 159.
+LaTeX Info: Redefining \. on input line 158.
+LaTeX Info: Redefining \% on input line 158.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2814,10 +2814,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: figs/cap12//cap12_panorama_top.pdf Graphic file (type pdf)
 <use figs/cap12//cap12_panorama_top.pdf>
 Package pdftex.def Info: figs/cap12//cap12_panorama_top.pdf  used on input line
- 192.
+ 191.
 (pdftex.def)             Requested size: 483.69202pt x 313.44884pt.
-LaTeX Info: Redefining \. on input line 199.
-LaTeX Info: Redefining \% on input line 199.
+LaTeX Info: Redefining \. on input line 198.
+LaTeX Info: Redefining \% on input line 198.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2828,8 +2828,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [73]
-LaTeX Info: Redefining \. on input line 235.
-LaTeX Info: Redefining \% on input line 235.
+LaTeX Info: Redefining \. on input line 234.
+LaTeX Info: Redefining \% on input line 234.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2844,10 +2844,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: figs/cap12//cap12_estructura_sys_bus.pdf Graphic file (type pdf)
 <use figs/cap12//cap12_estructura_sys_bus.pdf>
 Package pdftex.def Info: figs/cap12//cap12_estructura_sys_bus.pdf  used on inpu
-t line 246.
+t line 245.
 (pdftex.def)             Requested size: 483.70071pt x 149.93303pt.
-LaTeX Info: Redefining \. on input line 304.
-LaTeX Info: Redefining \% on input line 304.
+LaTeX Info: Redefining \. on input line 303.
+LaTeX Info: Redefining \% on input line 303.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2862,10 +2862,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: figs/cap12//cap12_datapath_top.pdf Graphic file (type pdf)
 <use figs/cap12//cap12_datapath_top.pdf>
 Package pdftex.def Info: figs/cap12//cap12_datapath_top.pdf  used on input line
- 338.
+ 337.
 (pdftex.def)             Requested size: 483.72032pt x 288.35518pt.
-LaTeX Info: Redefining \. on input line 352.
-LaTeX Info: Redefining \% on input line 352.
+LaTeX Info: Redefining \. on input line 351.
+LaTeX Info: Redefining \% on input line 351.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2876,8 +2876,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [76]
-LaTeX Info: Redefining \. on input line 393.
-LaTeX Info: Redefining \% on input line 393.
+LaTeX Info: Redefining \. on input line 392.
+LaTeX Info: Redefining \% on input line 392.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2910,7 +2910,7 @@ Package biblatex Info: Reference section=0 on input line 2.
 Package biblatex Info: Reference section=11 on input line 2.
 Package biblatex Info: Setting label 'refsection:11' on input line 2.
 
-Underfull \hbox (badness 1783) in paragraph at lines 29--31
+Underfull \hbox (badness 1783) in paragraph at lines 28--30
 []\T1/lmr/m/n/12 El es-cu-da-do tie-ne fuen-tes, fi-ja-das por []\T1/lmtt/m/n/1
 2 SHIELD_SRC[]\T1/lmr/m/n/12 , y des-ti-nos, fi-ja-dos por
  []
@@ -2921,8 +2921,8 @@ Underfull \hbox (badness 1783) in paragraph at lines 29--31
 
 
 ]
-LaTeX Info: Redefining \. on input line 111.
-LaTeX Info: Redefining \% on input line 111.
+LaTeX Info: Redefining \. on input line 110.
+LaTeX Info: Redefining \% on input line 110.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2937,10 +2937,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: figs/cap3//cap3_mt_secuencia.pdf Graphic file (type pdf)
 <use figs/cap3//cap3_mt_secuencia.pdf>
 Package pdftex.def Info: figs/cap3//cap3_mt_secuencia.pdf  used on input line 1
-14.
+13.
 (pdftex.def)             Requested size: 483.72105pt x 299.56277pt.
-LaTeX Info: Redefining \. on input line 156.
-LaTeX Info: Redefining \% on input line 156.
+LaTeX Info: Redefining \. on input line 155.
+LaTeX Info: Redefining \% on input line 155.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2951,8 +2951,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [81 <./figs/cap3//cap3_mt_secuencia.pdf>]
-LaTeX Info: Redefining \. on input line 203.
-LaTeX Info: Redefining \% on input line 203.
+LaTeX Info: Redefining \. on input line 202.
+LaTeX Info: Redefining \% on input line 202.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2967,10 +2967,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: figs/cap3//cap3_panorama_mt.pdf Graphic file (type pdf)
 <use figs/cap3//cap3_panorama_mt.pdf>
 Package pdftex.def Info: figs/cap3//cap3_panorama_mt.pdf  used on input line 22
-2.
+1.
 (pdftex.def)             Requested size: 469.77937pt x 434.76585pt.
-LaTeX Info: Redefining \. on input line 273.
-LaTeX Info: Redefining \% on input line 273.
+LaTeX Info: Redefining \. on input line 272.
+LaTeX Info: Redefining \% on input line 272.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2981,8 +2981,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [83 <./figs/cap3//cap3_panorama_mt.pdf>]
-LaTeX Info: Redefining \. on input line 297.
-LaTeX Info: Redefining \% on input line 297.
+LaTeX Info: Redefining \. on input line 296.
+LaTeX Info: Redefining \% on input line 296.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2994,12 +2994,12 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [84]
 LaTeX Font Info:    Trying to load font information for OT1+lmtt on input line 
-339.
+338.
  (/usr/share/texmf/tex/latex/lm/ot1lmtt.fd
 File: ot1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Info: Redefining \. on input line 344.
-LaTeX Info: Redefining \% on input line 344.
+LaTeX Info: Redefining \. on input line 343.
+LaTeX Info: Redefining \% on input line 343.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -3041,10 +3041,10 @@ Package biblatex Info: Setting label 'refsection:12' on input line 5.
 File: figs/cap7//cap7_secuencia_mca.pdf Graphic file (type pdf)
 <use figs/cap7//cap7_secuencia_mca.pdf>
 Package pdftex.def Info: figs/cap7//cap7_secuencia_mca.pdf  used on input line 
-98.
+97.
 (pdftex.def)             Requested size: 483.71246pt x 368.03629pt.
-LaTeX Info: Redefining \. on input line 103.
-LaTeX Info: Redefining \% on input line 103.
+LaTeX Info: Redefining \. on input line 102.
+LaTeX Info: Redefining \% on input line 102.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -3055,8 +3055,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [88]
-LaTeX Info: Redefining \. on input line 131.
-LaTeX Info: Redefining \% on input line 131.
+LaTeX Info: Redefining \. on input line 130.
+LaTeX Info: Redefining \% on input line 130.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -3071,10 +3071,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: figs/cap7//cap7_panorama_mca.pdf Graphic file (type pdf)
 <use figs/cap7//cap7_panorama_mca.pdf>
 Package pdftex.def Info: figs/cap7//cap7_panorama_mca.pdf  used on input line 1
-82.
+81.
 (pdftex.def)             Requested size: 325.81169pt x 434.75777pt.
-LaTeX Info: Redefining \. on input line 193.
-LaTeX Info: Redefining \% on input line 193.
+LaTeX Info: Redefining \. on input line 192.
+LaTeX Info: Redefining \% on input line 192.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -3085,8 +3085,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [90]
-LaTeX Info: Redefining \. on input line 211.
-LaTeX Info: Redefining \% on input line 211.
+LaTeX Info: Redefining \. on input line 210.
+LaTeX Info: Redefining \% on input line 210.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -3101,10 +3101,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: figs/cap7//cap7_freno_descarte.pdf Graphic file (type pdf)
 <use figs/cap7//cap7_freno_descarte.pdf>
 Package pdftex.def Info: figs/cap7//cap7_freno_descarte.pdf  used on input line
- 225.
+ 224.
 (pdftex.def)             Requested size: 483.71326pt x 92.81812pt.
-LaTeX Info: Redefining \. on input line 267.
-LaTeX Info: Redefining \% on input line 267.
+LaTeX Info: Redefining \. on input line 266.
+LaTeX Info: Redefining \% on input line 266.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -3115,8 +3115,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [92 <./figs/cap7//cap7_freno_descarte.pdf>]
-LaTeX Info: Redefining \. on input line 328.
-LaTeX Info: Redefining \% on input line 328.
+LaTeX Info: Redefining \. on input line 327.
+LaTeX Info: Redefining \% on input line 327.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -3127,8 +3127,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [93]
-LaTeX Info: Redefining \. on input line 401.
-LaTeX Info: Redefining \% on input line 401.
+LaTeX Info: Redefining \. on input line 400.
+LaTeX Info: Redefining \% on input line 400.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -3139,8 +3139,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [94]
-LaTeX Info: Redefining \. on input line 453.
-LaTeX Info: Redefining \% on input line 453.
+LaTeX Info: Redefining \. on input line 452.
+LaTeX Info: Redefining \% on input line 452.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -3151,8 +3151,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [95]
-LaTeX Info: Redefining \. on input line 533.
-LaTeX Info: Redefining \% on input line 533.
+LaTeX Info: Redefining \. on input line 532.
+LaTeX Info: Redefining \% on input line 532.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -3163,8 +3163,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [96]
-LaTeX Info: Redefining \. on input line 568.
-LaTeX Info: Redefining \% on input line 568.
+LaTeX Info: Redefining \. on input line 567.
+LaTeX Info: Redefining \% on input line 567.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -3175,8 +3175,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [97]
-LaTeX Info: Redefining \. on input line 621.
-LaTeX Info: Redefining \% on input line 621.
+LaTeX Info: Redefining \. on input line 620.
+LaTeX Info: Redefining \% on input line 620.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -3187,8 +3187,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [98]
-LaTeX Info: Redefining \. on input line 675.
-LaTeX Info: Redefining \% on input line 675.
+LaTeX Info: Redefining \. on input line 674.
+LaTeX Info: Redefining \% on input line 674.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -3203,10 +3203,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: figs/cap7//cap7_trapecio_anatomia.pdf Graphic file (type pdf)
 <use figs/cap7//cap7_trapecio_anatomia.pdf>
 Package pdftex.def Info: figs/cap7//cap7_trapecio_anatomia.pdf  used on input l
-ine 713.
+ine 712.
 (pdftex.def)             Requested size: 290.2439pt x 169.36348pt.
-LaTeX Info: Redefining \. on input line 719.
-LaTeX Info: Redefining \% on input line 719.
+LaTeX Info: Redefining \. on input line 718.
+LaTeX Info: Redefining \% on input line 718.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -3221,10 +3221,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: figs/cap7//cap7_trap_deconvolucion.pdf Graphic file (type pdf)
 <use figs/cap7//cap7_trap_deconvolucion.pdf>
 Package pdftex.def Info: figs/cap7//cap7_trap_deconvolucion.pdf  used on input 
-line 730.
+line 729.
 (pdftex.def)             Requested size: 483.72102pt x 173.06145pt.
-LaTeX Info: Redefining \. on input line 752.
-LaTeX Info: Redefining \% on input line 752.
+LaTeX Info: Redefining \. on input line 751.
+LaTeX Info: Redefining \% on input line 751.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -3240,10 +3240,10 @@ ucion.pdf>]
 File: figs/cap7//cap7_banco_formas_par.pdf Graphic file (type pdf)
 <use figs/cap7//cap7_banco_formas_par.pdf>
 Package pdftex.def Info: figs/cap7//cap7_banco_formas_par.pdf  used on input li
-ne 789.
+ne 788.
 (pdftex.def)             Requested size: 483.69708pt x 180.76375pt.
-LaTeX Info: Redefining \. on input line 799.
-LaTeX Info: Redefining \% on input line 799.
+LaTeX Info: Redefining \. on input line 798.
+LaTeX Info: Redefining \% on input line 798.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -3257,11 +3257,11 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 <figs/cap7//cap7_banco_uso.pdf, id=3871, 432.0702pt x 232.83186pt>
 File: figs/cap7//cap7_banco_uso.pdf Graphic file (type pdf)
 <use figs/cap7//cap7_banco_uso.pdf>
-Package pdftex.def Info: figs/cap7//cap7_banco_uso.pdf  used on input line 813.
+Package pdftex.def Info: figs/cap7//cap7_banco_uso.pdf  used on input line 812.
 
 (pdftex.def)             Requested size: 483.69775pt x 260.65265pt.
-LaTeX Info: Redefining \. on input line 819.
-LaTeX Info: Redefining \% on input line 819.
+LaTeX Info: Redefining \. on input line 818.
+LaTeX Info: Redefining \% on input line 818.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -3272,8 +3272,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [103 <./figs/cap7//cap7_banco_formas_par.pdf>]
-LaTeX Info: Redefining \. on input line 863.
-LaTeX Info: Redefining \% on input line 863.
+LaTeX Info: Redefining \. on input line 862.
+LaTeX Info: Redefining \% on input line 862.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -3284,8 +3284,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [104 <./figs/cap7//cap7_banco_uso.pdf>]
-LaTeX Info: Redefining \. on input line 915.
-LaTeX Info: Redefining \% on input line 915.
+LaTeX Info: Redefining \. on input line 914.
+LaTeX Info: Redefining \% on input line 914.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -3296,8 +3296,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [105]
-LaTeX Info: Redefining \. on input line 963.
-LaTeX Info: Redefining \% on input line 963.
+LaTeX Info: Redefining \. on input line 962.
+LaTeX Info: Redefining \% on input line 962.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -3312,10 +3312,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: figs/cap7//cap7_panorama_window.pdf Graphic file (type pdf)
 <use figs/cap7//cap7_panorama_window.pdf>
 Package pdftex.def Info: figs/cap7//cap7_panorama_window.pdf  used on input lin
-e 1000.
+e 999.
 (pdftex.def)             Requested size: 483.70227pt x 365.71268pt.
-LaTeX Info: Redefining \. on input line 1010.
-LaTeX Info: Redefining \% on input line 1010.
+LaTeX Info: Redefining \. on input line 1009.
+LaTeX Info: Redefining \% on input line 1009.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -3326,8 +3326,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [107]
-LaTeX Info: Redefining \. on input line 1038.
-LaTeX Info: Redefining \% on input line 1038.
+LaTeX Info: Redefining \. on input line 1037.
+LaTeX Info: Redefining \% on input line 1037.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -3342,10 +3342,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: figs/cap7//cap7_panorama_slot.pdf Graphic file (type pdf)
 <use figs/cap7//cap7_panorama_slot.pdf>
 Package pdftex.def Info: figs/cap7//cap7_panorama_slot.pdf  used on input line 
-1068.
+1067.
 (pdftex.def)             Requested size: 383.0792pt x 434.77228pt.
-LaTeX Info: Redefining \. on input line 1076.
-LaTeX Info: Redefining \% on input line 1076.
+LaTeX Info: Redefining \. on input line 1075.
+LaTeX Info: Redefining \% on input line 1075.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -3360,10 +3360,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: figs/cap7//cap7_meseta_ranura.pdf Graphic file (type pdf)
 <use figs/cap7//cap7_meseta_ranura.pdf>
 Package pdftex.def Info: figs/cap7//cap7_meseta_ranura.pdf  used on input line 
-1085.
+1084.
 (pdftex.def)             Requested size: 483.7053pt x 211.34726pt.
-LaTeX Info: Redefining \. on input line 1093.
-LaTeX Info: Redefining \% on input line 1093.
+LaTeX Info: Redefining \. on input line 1092.
+LaTeX Info: Redefining \% on input line 1092.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -3374,8 +3374,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [110 <./figs/cap7//cap7_panorama_slot.pdf>]
-LaTeX Info: Redefining \. on input line 1132.
-LaTeX Info: Redefining \% on input line 1132.
+LaTeX Info: Redefining \. on input line 1131.
+LaTeX Info: Redefining \% on input line 1131.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -3390,16 +3390,16 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: figs/cap7//cap7_eleccion_forma.pdf Graphic file (type pdf)
 <use figs/cap7//cap7_eleccion_forma.pdf>
 Package pdftex.def Info: figs/cap7//cap7_eleccion_forma.pdf  used on input line
- 1134.
+ 1133.
 (pdftex.def)             Requested size: 362.7821pt x 204.7762pt.
 <figs/cap7//cap7_bus_features.pdf, id=4158, 611.34pt x 264.07257pt>
 File: figs/cap7//cap7_bus_features.pdf Graphic file (type pdf)
 <use figs/cap7//cap7_bus_features.pdf>
 Package pdftex.def Info: figs/cap7//cap7_bus_features.pdf  used on input line 1
-148.
+147.
 (pdftex.def)             Requested size: 483.7089pt x 208.94142pt.
-LaTeX Info: Redefining \. on input line 1165.
-LaTeX Info: Redefining \% on input line 1165.
+LaTeX Info: Redefining \. on input line 1164.
+LaTeX Info: Redefining \% on input line 1164.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -3411,8 +3411,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [112 <./figs/cap7//cap7_eleccion_forma.pdf> <./figs/cap7//cap7_bus_features.pdf
 >]
-LaTeX Info: Redefining \. on input line 1218.
-LaTeX Info: Redefining \% on input line 1218.
+LaTeX Info: Redefining \. on input line 1217.
+LaTeX Info: Redefining \% on input line 1217.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -3427,10 +3427,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: figs/cap7//cap7_zoom_ventanas.pdf Graphic file (type pdf)
 <use figs/cap7//cap7_zoom_ventanas.pdf>
 Package pdftex.def Info: figs/cap7//cap7_zoom_ventanas.pdf  used on input line 
-1220.
+1219.
 (pdftex.def)             Requested size: 483.70958pt x 282.99348pt.
-LaTeX Info: Redefining \. on input line 1260.
-LaTeX Info: Redefining \% on input line 1260.
+LaTeX Info: Redefining \. on input line 1259.
+LaTeX Info: Redefining \% on input line 1259.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -5181,11 +5181,11 @@ Package biblatex Info: Setting label 'refsection:25' on input line 3.
 <figs/cap10//cap10_amp_smp.pdf, id=6544, 613.33138pt x 387.36719pt>
 File: figs/cap10//cap10_amp_smp.pdf Graphic file (type pdf)
 <use figs/cap10//cap10_amp_smp.pdf>
-Package pdftex.def Info: figs/cap10//cap10_amp_smp.pdf  used on input line 103.
+Package pdftex.def Info: figs/cap10//cap10_amp_smp.pdf  used on input line 101.
 
 (pdftex.def)             Requested size: 483.70291pt x 305.49658pt.
-LaTeX Info: Redefining \. on input line 108.
-LaTeX Info: Redefining \% on input line 108.
+LaTeX Info: Redefining \. on input line 106.
+LaTeX Info: Redefining \% on input line 106.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -5200,10 +5200,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: figs/cap10//cap10_espectro_smp_amp.pdf Graphic file (type pdf)
 <use figs/cap10//cap10_espectro_smp_amp.pdf>
 Package pdftex.def Info: figs/cap10//cap10_espectro_smp_amp.pdf  used on input 
-line 114.
+line 112.
 (pdftex.def)             Requested size: 483.70099pt x 180.91106pt.
-LaTeX Info: Redefining \. on input line 129.
-LaTeX Info: Redefining \% on input line 129.
+LaTeX Info: Redefining \. on input line 127.
+LaTeX Info: Redefining \% on input line 127.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -5219,10 +5219,10 @@ f>]
 File: figs/cap10//cap10_kernel_linux.pdf Graphic file (type pdf)
 <use figs/cap10//cap10_kernel_linux.pdf>
 Package pdftex.def Info: figs/cap10//cap10_kernel_linux.pdf  used on input line
- 177.
+ 175.
 (pdftex.def)             Requested size: 398.90631pt x 434.77856pt.
-LaTeX Info: Redefining \. on input line 181.
-LaTeX Info: Redefining \% on input line 181.
+LaTeX Info: Redefining \. on input line 179.
+LaTeX Info: Redefining \% on input line 179.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -5233,8 +5233,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [231]
-LaTeX Info: Redefining \. on input line 200.
-LaTeX Info: Redefining \% on input line 200.
+LaTeX Info: Redefining \. on input line 198.
+LaTeX Info: Redefining \% on input line 198.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -5245,8 +5245,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [232 <./figs/cap10//cap10_kernel_linux.pdf>]
-LaTeX Info: Redefining \. on input line 261.
-LaTeX Info: Redefining \% on input line 261.
+LaTeX Info: Redefining \. on input line 259.
+LaTeX Info: Redefining \% on input line 259.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -5257,8 +5257,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [233]
-LaTeX Info: Redefining \. on input line 313.
-LaTeX Info: Redefining \% on input line 313.
+LaTeX Info: Redefining \. on input line 311.
+LaTeX Info: Redefining \% on input line 311.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -5272,13 +5272,13 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 <figs/cap10//cap10_niveles.pdf, id=6601, 685.56627pt x 329.19989pt>
 File: figs/cap10//cap10_niveles.pdf Graphic file (type pdf)
 <use figs/cap10//cap10_niveles.pdf>
-Package pdftex.def Info: figs/cap10//cap10_niveles.pdf  used on input line 321.
+Package pdftex.def Info: figs/cap10//cap10_niveles.pdf  used on input line 319.
 
 (pdftex.def)             Requested size: 483.69041pt x 232.26176pt.
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <17.28> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 343.
-LaTeX Info: Redefining \. on input line 355.
-LaTeX Info: Redefining \% on input line 355.
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 341.
+LaTeX Info: Redefining \. on input line 353.
+LaTeX Info: Redefining \% on input line 353.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -5293,10 +5293,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: figs/cap10//cap10_clases_bloque.pdf Graphic file (type pdf)
 <use figs/cap10//cap10_clases_bloque.pdf>
 Package pdftex.def Info: figs/cap10//cap10_clases_bloque.pdf  used on input lin
-e 390.
+e 388.
 (pdftex.def)             Requested size: 479.40779pt x 434.77695pt.
-LaTeX Info: Redefining \. on input line 395.
-LaTeX Info: Redefining \% on input line 395.
+LaTeX Info: Redefining \. on input line 393.
+LaTeX Info: Redefining \% on input line 393.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -5311,10 +5311,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: figs/cap10//cap10_clases_libmca.pdf Graphic file (type pdf)
 <use figs/cap10//cap10_clases_libmca.pdf>
 Package pdftex.def Info: figs/cap10//cap10_clases_libmca.pdf  used on input lin
-e 406.
+e 404.
 (pdftex.def)             Requested size: 483.7001pt x 380.54257pt.
-LaTeX Info: Redefining \. on input line 413.
-LaTeX Info: Redefining \% on input line 413.
+LaTeX Info: Redefining \. on input line 411.
+LaTeX Info: Redefining \% on input line 411.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -5325,8 +5325,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [237 <./figs/cap10//cap10_clases_bloque.pdf>]
-LaTeX Info: Redefining \. on input line 456.
-LaTeX Info: Redefining \% on input line 456.
+LaTeX Info: Redefining \. on input line 454.
+LaTeX Info: Redefining \% on input line 454.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -5341,10 +5341,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: figs/cap10//cap10_maquinas_estados.pdf Graphic file (type pdf)
 <use figs/cap10//cap10_maquinas_estados.pdf>
 Package pdftex.def Info: figs/cap10//cap10_maquinas_estados.pdf  used on input 
-line 466.
+line 464.
 (pdftex.def)             Requested size: 483.69756pt x 243.60988pt.
-LaTeX Info: Redefining \. on input line 488.
-LaTeX Info: Redefining \% on input line 488.
+LaTeX Info: Redefining \. on input line 486.
+LaTeX Info: Redefining \% on input line 486.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -5359,10 +5359,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: figs/cap10//cap10_clases_sesion.pdf Graphic file (type pdf)
 <use figs/cap10//cap10_clases_sesion.pdf>
 Package pdftex.def Info: figs/cap10//cap10_clases_sesion.pdf  used on input lin
-e 521.
+e 519.
 (pdftex.def)             Requested size: 483.69968pt x 416.39754pt.
-LaTeX Info: Redefining \. on input line 525.
-LaTeX Info: Redefining \% on input line 525.
+LaTeX Info: Redefining \. on input line 523.
+LaTeX Info: Redefining \% on input line 523.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -5373,8 +5373,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [240]
-LaTeX Info: Redefining \. on input line 550.
-LaTeX Info: Redefining \% on input line 550.
+LaTeX Info: Redefining \. on input line 548.
+LaTeX Info: Redefining \% on input line 548.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -5385,8 +5385,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [241 <./figs/cap10//cap10_clases_sesion.pdf>]
-LaTeX Info: Redefining \. on input line 611.
-LaTeX Info: Redefining \% on input line 611.
+LaTeX Info: Redefining \. on input line 609.
+LaTeX Info: Redefining \% on input line 609.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -5401,10 +5401,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: figs/cap10//cap10_esquema_evento.pdf Graphic file (type pdf)
 <use figs/cap10//cap10_esquema_evento.pdf>
 Package pdftex.def Info: figs/cap10//cap10_esquema_evento.pdf  used on input li
-ne 657.
+ne 655.
 (pdftex.def)             Requested size: 483.69865pt x 211.8514pt.
-LaTeX Info: Redefining \. on input line 662.
-LaTeX Info: Redefining \% on input line 662.
+LaTeX Info: Redefining \. on input line 660.
+LaTeX Info: Redefining \% on input line 660.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -5419,10 +5419,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: figs/cap10//cap10_escritura_corrida.pdf Graphic file (type pdf)
 <use figs/cap10//cap10_escritura_corrida.pdf>
 Package pdftex.def Info: figs/cap10//cap10_escritura_corrida.pdf  used on input
- line 689.
+ line 687.
 (pdftex.def)             Requested size: 483.7109pt x 208.54184pt.
-LaTeX Info: Redefining \. on input line 694.
-LaTeX Info: Redefining \% on input line 694.
+LaTeX Info: Redefining \. on input line 692.
+LaTeX Info: Redefining \% on input line 692.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -5436,10 +5436,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 <figs/cap10//cap10_hilos.pdf, id=6853, 488.31534pt x 379.50682pt>
 File: figs/cap10//cap10_hilos.pdf Graphic file (type pdf)
 <use figs/cap10//cap10_hilos.pdf>
-Package pdftex.def Info: figs/cap10//cap10_hilos.pdf  used on input line 731.
+Package pdftex.def Info: figs/cap10//cap10_hilos.pdf  used on input line 729.
 (pdftex.def)             Requested size: 483.69446pt x 375.91557pt.
-LaTeX Info: Redefining \. on input line 734.
-LaTeX Info: Redefining \% on input line 734.
+LaTeX Info: Redefining \. on input line 732.
+LaTeX Info: Redefining \% on input line 732.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -5450,8 +5450,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [245 <./figs/cap10//cap10_escritura_corrida.pdf>]
-LaTeX Info: Redefining \. on input line 769.
-LaTeX Info: Redefining \% on input line 769.
+LaTeX Info: Redefining \. on input line 767.
+LaTeX Info: Redefining \% on input line 767.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -5466,10 +5466,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: figs/cap10//cap10_pool_batches.pdf Graphic file (type pdf)
 <use figs/cap10//cap10_pool_batches.pdf>
 Package pdftex.def Info: figs/cap10//cap10_pool_batches.pdf  used on input line
- 788.
+ 786.
 (pdftex.def)             Requested size: 483.6937pt x 147.78271pt.
-LaTeX Info: Redefining \. on input line 814.
-LaTeX Info: Redefining \% on input line 814.
+LaTeX Info: Redefining \. on input line 812.
+LaTeX Info: Redefining \% on input line 812.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -5484,15 +5484,15 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: figs/cap10//cap10_flujo_sesion.pdf Graphic file (type pdf)
 <use figs/cap10//cap10_flujo_sesion.pdf>
 Package pdftex.def Info: figs/cap10//cap10_flujo_sesion.pdf  used on input line
- 837.
+ 835.
 (pdftex.def)             Requested size: 483.70218pt x 393.09723pt.
 <figs/cap10//cap10_trama.pdf, id=6965, 544.13689pt x 219.41272pt>
 File: figs/cap10//cap10_trama.pdf Graphic file (type pdf)
 <use figs/cap10//cap10_trama.pdf>
-Package pdftex.def Info: figs/cap10//cap10_trama.pdf  used on input line 855.
+Package pdftex.def Info: figs/cap10//cap10_trama.pdf  used on input line 853.
 (pdftex.def)             Requested size: 483.69911pt x 195.04233pt.
-LaTeX Info: Redefining \. on input line 861.
-LaTeX Info: Redefining \% on input line 861.
+LaTeX Info: Redefining \. on input line 859.
+LaTeX Info: Redefining \% on input line 859.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -5507,17 +5507,17 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: figs/cap10//cap10_trama_flujo.pdf Graphic file (type pdf)
 <use figs/cap10//cap10_trama_flujo.pdf>
 Package pdftex.def Info: figs/cap10//cap10_trama_flujo.pdf  used on input line 
-870.
+868.
 (pdftex.def)             Requested size: 483.70729pt x 87.8283pt.
 <figs/cap10//cap10_escritura_archivos_por_red.pdf, id=7011, 567.56041pt x 215.5
 8241pt>
 File: figs/cap10//cap10_escritura_archivos_por_red.pdf Graphic file (type pdf)
 <use figs/cap10//cap10_escritura_archivos_por_red.pdf>
 Package pdftex.def Info: figs/cap10//cap10_escritura_archivos_por_red.pdf  used
- on input line 894.
+ on input line 892.
 (pdftex.def)             Requested size: 483.71901pt x 183.73604pt.
-LaTeX Info: Redefining \. on input line 904.
-LaTeX Info: Redefining \% on input line 904.
+LaTeX Info: Redefining \. on input line 902.
+LaTeX Info: Redefining \% on input line 902.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -5528,8 +5528,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [249 <./figs/cap10//cap10_trama.pdf> <./figs/cap10//cap10_trama_flujo.pdf>]
-LaTeX Info: Redefining \. on input line 950.
-LaTeX Info: Redefining \% on input line 950.
+LaTeX Info: Redefining \. on input line 948.
+LaTeX Info: Redefining \% on input line 948.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -5540,8 +5540,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [250 <./figs/cap10//cap10_escritura_archivos_por_red.pdf>]
-LaTeX Info: Redefining \. on input line 1010.
-LaTeX Info: Redefining \% on input line 1010.
+LaTeX Info: Redefining \. on input line 1008.
+LaTeX Info: Redefining \% on input line 1008.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -5556,10 +5556,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: figs/cap10//cap10_bench_sd_red.pdf Graphic file (type pdf)
 <use figs/cap10//cap10_bench_sd_red.pdf>
 Package pdftex.def Info: figs/cap10//cap10_bench_sd_red.pdf  used on input line
- 1012.
+ 1010.
 (pdftex.def)             Requested size: 483.71638pt x 189.33714pt.
-LaTeX Info: Redefining \. on input line 1086.
-LaTeX Info: Redefining \% on input line 1086.
+LaTeX Info: Redefining \. on input line 1084.
+LaTeX Info: Redefining \% on input line 1084.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -5570,8 +5570,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [252 <./figs/cap10//cap10_bench_sd_red.pdf>]
-LaTeX Info: Redefining \. on input line 1086.
-LaTeX Info: Redefining \% on input line 1086.
+LaTeX Info: Redefining \. on input line 1084.
+LaTeX Info: Redefining \% on input line 1084.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -5582,8 +5582,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [253]
-LaTeX Info: Redefining \. on input line 1095.
-LaTeX Info: Redefining \% on input line 1095.
+LaTeX Info: Redefining \. on input line 1093.
+LaTeX Info: Redefining \% on input line 1093.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -5598,10 +5598,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: figs/apendices//apE_hilos_captura.pdf Graphic file (type pdf)
 <use figs/apendices//apE_hilos_captura.pdf>
 Package pdftex.def Info: figs/apendices//apE_hilos_captura.pdf  used on input l
-ine 1097.
+ine 1095.
 (pdftex.def)             Requested size: 478.4039pt x 434.76694pt.
-LaTeX Info: Redefining \. on input line 1111.
-LaTeX Info: Redefining \% on input line 1111.
+LaTeX Info: Redefining \. on input line 1109.
+LaTeX Info: Redefining \% on input line 1109.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -5770,7 +5770,7 @@ ic/lm/lmtt8.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt9.pfb></usr/share/t
 exmf/fonts/type1/public/lm/lmtti10.pfb></usr/share/texlive/texmf-dist/fonts/typ
 e1/public/amsfonts/symbols/msam7.pfb></usr/share/texlive/texmf-dist/fonts/type1
 /urw/zapfding/uzdr.pfb>
-Output written on template.pdf (290 pages, 8513004 bytes).
+Output written on template.pdf (290 pages, 8512640 bytes).
 PDF statistics:
  7763 PDF objects out of 8907 (max. 8388607)
  6226 compressed objects within 63 object streams

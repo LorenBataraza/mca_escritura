@@ -9,20 +9,18 @@
 
 \begin{destacado}
 En este apéndice se desarrolla el software que corre en el procesador de la
-placa y en la PC. (1) Se parte de la diferenciación primordial entre el espacio
+placa y en la PC. Se parte de la diferenciación primordial entre el espacio
 del \emph{kernel} y el espacio de usuario, y de la elección del sistema operativo: como
 los requerimientos de latencia quedaron en la PL, se usó el Linux de
 la distribución de Red Pitaya, y todo el software corre en el espacio de
-usuario, sobre \ruta{/dev/mem}, evitando los modos de falla del bus. (2)
-Se presenta la API en seis capas, desde el mapeo crudo de la memoria hasta las
+usuario, sobre \ruta{/dev/mem}, evitando los modos de falla del bus. Se presenta la API en seis capas, desde el mapeo crudo de la memoria hasta las
 aplicaciones, y su núcleo en C, \codigo{libmca}, con un \emph{handle} por cada bloque
-de la PL y un \emph{binding} a Python. (3) Se describe cómo se guardan las adquisiciones:
+de la PL y un \emph{binding} a Python. Se describe cómo se guardan las adquisiciones:
 los espectros del MCA en \ruta{.csv}, N42.42 o \ruta{.npz}, y las trazas del
 osciloscopio en archivos de un \emph{batch} cada uno, que la sesión de captura escribe
-con dos hilos, un lector y un escritor, que se pasan un \emph{pool} de \emph{batches}. (4)
-Se presenta el protocolo de red entre la placa y la PC, y el modo de exportación
+con dos hilos, un lector y un escritor, que se pasan un \emph{pool} de \emph{batches}. Se presenta el protocolo de red entre la placa y la PC, y el modo de exportación
 del \emph{ring}, en el que la placa manda los eventos por TCP y la PC arma los
-archivos. (5) Por último, se mide el costo de las llamadas a \codigo{libmca} y
+archivos. Por último, se mide el costo de las llamadas a \codigo{libmca} y
 la escritura persistente de trazas: por red pasan entre 2,2 y 3,5 veces más
 eventos que a la SD de la placa.
 \end{destacado}
